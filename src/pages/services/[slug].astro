@@ -4,9 +4,11 @@ import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { SERVICES } from '../../data/services.mjs';
 import { LAYERS } from '../../data/stage.mjs';
+import { getCollection } from 'astro:content';
 export function getStaticPaths() { return SERVICES.map(s => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
 const layer = LAYERS.find(l => l.slug === s.layer);
+const posts = (await getCollection('blog', (p: any) => !p.data.draft)).filter((p: any) => (p.body || '').includes(`/services/${s.slug}/`)).slice(0, 3);
 const related = s.related.map((r: string) => SERVICES.find(x => x.slug === r)).filter(Boolean);
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.desc, areaServed: 'US',
@@ -57,6 +59,13 @@ const ld = [
       <div class="faq">{s.faq.map((f: any) => <details><summary>{f.q}</summary><p class="ans">{f.a}</p></details>)}</div>
     </div>
   </section>
+
+  {posts.length > 0 && <section class="sec" aria-labelledby="readh">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Further reading</p><h2 id="readh">More on {s.name.toLowerCase()}.</h2></div>
+      <div class="grid g3 rv" style="margin-top:40px">{posts.map((p: any) => <article class="card post"><p class="meta">{p.data.tags[0]}</p><h3><a class="stretch" href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p></article>)}</div>
+    </div>
+  </section>}
 
   <Conversation heading={`Tell us what you want from ${s.name.toLowerCase()}.`} band={false} />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />

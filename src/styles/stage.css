@@ -415,3 +415,11 @@
 .layers.glass .cta-tile p{color:rgba(255,255,255,.92)}
 .layers.glass .cta-tile h3{color:#fff}
 .layers.glass a.cta-tile:hover{border-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 28px 60px rgba(210,114,50,.5)}
+.card.specialty{grid-column:1/-1;display:block;position:relative;overflow:hidden;color:#fff;border:1px solid rgba(255,214,160,.5);
+  background:radial-gradient(80% 140% at 100% 100%,rgba(246,194,122,.35),rgba(246,194,122,0) 60%),linear-gradient(150deg,#1B2550,#2E2F5E);box-shadow:0 22px 50px -20px rgba(10,22,40,.45)}
+.card.specialty .eyebrow{color:#F6C27A}
+.card.specialty h3{font:500 clamp(28px,3vw,38px)/1.15 var(--display);color:#fff;max-width:22ch}
+.card.specialty p{color:rgba(244,239,230,.86);max-width:70ch;margin-top:14px}
+.card.specialty .go{color:#F6C27A;font-weight:500;margin-top:20px}
+.card.specialty:hover{border-color:#F6C27A}
+.chip.specialty-chip{background:var(--accent);border-color:var(--accent);color:#fff}

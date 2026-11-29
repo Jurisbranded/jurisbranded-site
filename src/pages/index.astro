@@ -147,9 +147,9 @@ import { ARTICLES } from '../data/stage-more.mjs';
       <div class="narrow center rv">
         <p class="eyebrow">Who we serve</p>
         <h2 id="s8">Focused firms with a clear practice.</h2>
-        <p class="lead">Usually ten to fifty attorneys. Established, respected, and mostly built on referrals.</p>
+        <p class="lead">Usually ten to fifty attorneys. Established, respected, and mostly built on referrals. These are practices we know well, and we are eager to champion yours, whatever it is.</p>
         <div class="chips">
-          {PRACTICES.map((p, i) => <a class={`chip${i === 0 ? ' lead-chip' : ''}`} href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}
+          {PRACTICES.map((p, i) => <a class={`chip${i === 0 ? ' lead-chip' : ''}`} href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a class="chip specialty-chip" href="/talk/">Your specialty →</a>
         </div>
         <a class="textlink" href="/who-we-serve/marketing-team/">Already have a marketing lead? Here's how we work with them →</a>
       </div>

@@ -5,7 +5,7 @@ import Conversation from '../../components/stage/Conversation.astro';
 import { PRACTICES } from '../../data/stage.mjs';
 ---
 <Stage title="Who we serve | JurisBranded" description="Managed Brand Infrastructure for focused law firms with a clear practice.">
-  <PageHero eyebrow="Who we serve" title="Focused firms with a clear practice." lead="Usually ten to fifty attorneys. Established, respected, and mostly built on referrals." />
+  <PageHero eyebrow="Who we serve" title="Focused firms with a clear practice." lead="Usually ten to fifty attorneys, established, respected and mostly built on referrals. The practices below are ones we know well. They are where we started, not where we stop." />
   <section class="sec band" aria-label="Practices">
     <div class="wrap">
       <div class="grid g3 rv">
@@ -13,9 +13,15 @@ import { PRACTICES } from '../../data/stage.mjs';
           <a class="card" href={`/who-we-serve/${p.slug}/`} style="display:block">
             <h3 style="font:500 28px/1.15 var(--display)">{p.title}</h3>
             <p>{p.lead}</p>
-            <p class="go" style="margin-top:16px;font-weight:500;color:var(--navy)">See how we work with {p.title.toLowerCase()} firms →</p>
+            <p class="go" style="margin-top:16px;font-weight:500;color:var(--navy)">See our {p.title.toLowerCase()} page →</p>
           </a>
         ))}
+        <a class="card specialty" href="/talk/">
+          <p class="eyebrow">Your specialty</p>
+          <h3>Whatever your firm does best, we want to make it known.</h3>
+          <p>Admiralty, aviation, elder law, immigration, intellectual property, health care, municipal law, or something rarer still. A focused specialty is a gift to promote: it gives every layer something sharp to say and a clear audience to say it to. We would be glad to learn yours.</p>
+          <p class="go">Tell us about your specialty →</p>
+        </a>
       </div>
     </div>
   </section>
@@ -27,5 +33,5 @@ import { PRACTICES } from '../../data/stage.mjs';
       <a class="textlink" href="/who-we-serve/marketing-team/">Working with your marketing team →</a>
     </div>
   </section>
-  <Conversation heading="Don't see your practice?" lead="If you are a focused firm with a clear practice, tell us about it. We'll say plainly whether we are the right fit." />
+  <Conversation heading="Tell us what your firm does best." lead="The more specific the practice, the more we can do with it. Start with what you want more of." />
 </Stage>

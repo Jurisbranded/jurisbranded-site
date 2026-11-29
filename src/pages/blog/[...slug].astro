@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', p => !p.data.draft);
+  return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), author: { '@type': 'Person', name: post.data.author }, publisher: { '@type': 'Organization', name: 'JurisBranded' } };
+---
+<Stage title={`${post.data.title} | Blog | JurisBranded`} description={post.data.description}>
+  <PageHero crumbs={[{ label: 'Blog', href: '/blog/' }]} eyebrow={`${date} · ${post.data.author}`} title={post.data.title} lead={post.data.description} />
+  <section class="sec band" aria-label="Post">
+    <article class="prose rv"><Content /></article>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </section>
+  <Conversation heading="Got a reaction? We'd love it." lead="Agree, disagree, or have a story of your own. A real person reads every one." band={false} />
+</Stage>

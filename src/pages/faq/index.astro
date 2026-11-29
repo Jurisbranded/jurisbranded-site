@@ -7,7 +7,7 @@ const all = FAQ_FULL.flatMap(g => g.items);
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map(i => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
 ---
 <Stage title="Questions | JurisBranded" description="Straight answers about JurisBranded: fit, price, the work, approvals, AI, moving your site and who owns what.">
-  <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="Questions" title="Straight answers." lead="The questions managing partners ask us first, answered plainly. If yours isn't here, ask it." />
+  <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="Questions" title="Straight answers." lead="The questions managing partners ask us first, answered plainly. Including the one about the goat." />
   <section class="sec band" aria-label="Questions and answers">
     <div class="narrow rv">
       {FAQ_FULL.map(g => (

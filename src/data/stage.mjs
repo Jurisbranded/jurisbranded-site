@@ -6,10 +6,14 @@ export const NAV = [
   { label: 'The Infrastructure', href: '/infrastructure/', children: 'layers' },
   { label: 'Who we serve', href: '/who-we-serve/', children: 'practices' },
   { label: 'Results', href: '/results/' },
-  { label: 'Insights', href: '/insights/' },
+  { label: 'Blog', href: '/blog/', children: [
+    { label: 'The blog', href: '/blog/' },
+    { label: 'Insights', href: '/insights/' },
+  ] },
   { label: 'About', href: '/about/', children: [
     { label: 'Our story', href: '/about/' },
     { label: 'The founder', href: '/about/founder/' },
+    { label: 'Tanngrisnir\'s story', href: '/about/tanngrisnir/' },
     { label: 'How we work', href: '/about/#code' },
     { label: 'Questions', href: '/faq/' },
   ] },

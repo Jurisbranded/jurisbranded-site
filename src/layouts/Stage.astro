@@ -63,12 +63,12 @@ const path = Astro.url.pathname;
 
 <footer>
   <div class="foot">
-    <div><a class="brand" href="/"><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
+    <div><a class="brand" href="/"><img src="/media/stage/jb-goat.webp" width="222" height="192" alt=""><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
       <p style="margin-top:12px;max-width:320px">Managed Brand Infrastructure for law firms. St. Petersburg, Florida.</p>
       <p style="margin-top:12px"><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p></div>
     <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a><a href="/how-it-works/">How it works</a></div>
     <div><h4>Who we serve</h4>{PRACTICES.slice(0, 4).map(p => <a href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a href="/who-we-serve/">All practices</a></div>
-    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
+    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/blog/">Blog</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/about/tanngrisnir/">Tanngrisnir's story</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
   </div>
   <p class="fine">© JurisBranded, Inc. Stage site, not for distribution.</p>
 </footer>

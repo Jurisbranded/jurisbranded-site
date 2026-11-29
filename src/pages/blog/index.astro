@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import { ARTICLES } from '../../data/stage-more.mjs';
+const posts = (await getCollection('blog', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Stage title="Blog | JurisBranded" description="The JurisBranded blog: what we're building, what we're learning, and what's working for law firms right now.">
+  <PageHero eyebrow="The blog" title="Fresh every week." lead="What we're building, what we're learning, and what's working for law firms right now. Less polished than Insights. More often." />
+  <section class="sec band" aria-labelledby="latest">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Latest</p><h2 id="latest">From the blog.</h2></div>
+      <div class="grid g3 rv" style="margin-top:40px">
+        {posts.map(p => (
+          <article class="card post"><p class="meta">{fmt(p.data.date)}{p.data.tags[0] ? ` · ${p.data.tags[0]}` : ''}</p>
+            <h3><a class="stretch" href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.description}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="ins">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Insights</p><h2 id="ins">The longer reads.</h2></div>
+      <div class="grid g3 rv" style="margin-top:40px">
+        {ARTICLES.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3><a class="stretch" href={`/insights/${p.slug}/`}>{p.title}</a></h3><p>{p.dek}</p></article>)}
+      </div>
+    </div>
+  </section>
+</Stage>

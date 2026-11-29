@@ -1,0 +1,60 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+---
+<Stage title="Tanngrisnir's story | JurisBranded" description="Why a law firm marketing company has a goat in a pinstripe suit, and what Thor's goat has to do with compounding.">
+  <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="Tanngrisnir's story" title="Yes, there is a goat." lead="Every serious firm needs one member of the team who never takes himself too seriously. Ours wears pinstripes." />
+
+  <section class="sec dawnfield" aria-labelledby="meet">
+    <div class="wrap grid g2 rv tg-meet" style="align-items:center;gap:56px">
+      <div class="tg-stage">
+        <img id="tgStill" src="/media/stage/tg_wink_first.webp" width="960" height="960" alt="Tanngrisnir, the JurisBranded goat, in a pinstripe suit, mid-wink">
+        <video id="tgWink" muted playsinline preload="none" aria-hidden="true"><source data-src="/media/stage/tg_wink.webm" type="video/webm"></video>
+      </div>
+      <div>
+        <p class="eyebrow">Meet the GOAT</p>
+        <h2 id="meet">Tanngrisnir. Senior Partner, Wink Division.</h2>
+        <p class="lead">In Norse legend, Tanngrisnir was one of the two goats that pulled Thor's chariot across the sky. His name means, roughly, "the one who bares his teeth." He was not built for subtlety.</p>
+        <p class="lead">He is also, of course, a GOAT: the greatest of all time. Which is exactly what we want your firm to be in its market.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="aha">
+    <div class="narrow center rv">
+      <p class="eyebrow">The part nobody expects</p>
+      <h2 id="aha">Thor ate his goats for dinner. By morning, they were back.</h2>
+      <p class="lead">That's the legend. Thor would cook his goats at night, keep the bones whole, and raise them good as new at dawn. Every single day, renewed and ready to pull the chariot again.</p>
+      <p class="lead">Which is, it turns out, the best description of Managed Brand Infrastructure we've ever heard. The work gets used every day, and every morning it's still there, a little stronger than before. Campaigns get eaten. Infrastructure comes back.</p>
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="film">
+    <div class="narrow center rv">
+      <p class="eyebrow">The film</p>
+      <h2 id="film">Tanngrisnir, in his own words.</h2>
+      <div class="tg-film"><p>His film is on its way.</p><span class="wf">Pending: Jeff's Tanngrisnir video</span></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="why">
+    <div class="narrow rv">
+      <p class="eyebrow">Why a goat</p>
+      <h2 id="why">Because "If you know, you know."</h2>
+      <p class="lead">Law firm marketing has a way of taking itself very seriously and producing very little. Tanngrisnir is our reminder to do the opposite: take the work seriously, ourselves a little less, and leave clients with a grin when the weekly report lands.</p>
+      <p class="lead">The wink means we know something. Mostly, that consistency beats cleverness, and that being the GOAT is a habit, not a campaign.</p>
+    </div>
+  </section>
+
+  <Conversation heading="Want a GOAT of your own?" lead="The goat is ours. The position in your market can be yours. Tell us where you'd like it." />
+  <script is:inline slot="scripts">
+  (() => { const v = document.getElementById('tgWink'), s = document.getElementById('tgStill'); if (!v) return;
+    const ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|Firefox|FxiOS)\//.test(ua);
+    if (safari || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
+      v.querySelectorAll('source[data-src]').forEach(x => x.src = x.dataset.src); v.load();
+      v.addEventListener('canplaythrough', () => { v.play().then(() => v.parentNode.classList.add('live')).catch(() => {}); }, { once: true }); }, { threshold: .4 });
+    io.observe(v); })();
+  </script>
+</Stage>

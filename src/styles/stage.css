@@ -423,3 +423,33 @@
 .card.specialty .go{color:#F6C27A;font-weight:500;margin-top:20px}
 .card.specialty:hover{border-color:#F6C27A}
 .chip.specialty-chip{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Goat: focal, not overwhelming */
+.nav .brand img{height:50px}
+.nav .brand{gap:12px}
+@media (max-width:900px){.nav .brand img{height:42px}}
+.foot .brand img{height:64px;width:auto}
+/* Tanngrisnir page */
+.tg-stage{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
+.tg-stage img,.tg-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.tg-stage video{opacity:0;transition:opacity .25s}
+.tg-stage.live video{opacity:1}.tg-stage.live img{opacity:0}
+.tg-film{margin:36px auto 0;max-width:720px;aspect-ratio:16/9;border-radius:18px;display:grid;place-items:center;gap:8px;align-content:center;
+  background:linear-gradient(150deg,#0A1628,#2E2F5E);color:#F4EFE6;box-shadow:0 30px 60px -30px rgba(10,22,40,.6)}
+.tg-film p{font:500 italic 22px/1.4 var(--display);padding:0 24px}
+/* A little colour in every page header */
+.phero{position:relative;isolation:isolate;overflow:hidden}
+.phero::before{content:"";position:absolute;z-index:-1;right:-12vw;top:-18vw;width:58vw;height:58vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(210,114,50,.20),rgba(91,79,140,.14) 45%,rgba(91,79,140,0) 70%)}
+/* Fun band */
+.funband{position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  background:radial-gradient(60% 80% at 100% 0%,rgba(246,194,122,.55),rgba(246,194,122,0) 60%),linear-gradient(135deg,#8F4618 0%,#B05A20 40%,#5B4F8C 100%)}
+.funband .eyebrow{color:#FFE2B8}.funband h2{color:#fff}.funband .lead{color:rgba(255,255,255,.92)}
+.week{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.week li{border-radius:16px;padding:20px 18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.week b{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FFE2B8}
+.week p{margin-top:10px;font-size:16px;line-height:1.5;color:#fff}
+.funband .wink{margin-top:36px;font:500 italic clamp(20px,2.2vw,26px)/1.4 var(--display);color:#fff}
+@media (max-width:900px){.week{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.week{grid-template-columns:1fr}}
+.prose a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}

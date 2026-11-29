@@ -112,6 +112,9 @@ export const FAQ_FULL = [
     { q: 'Will we lose what our current site has earned?', a: 'No. We map every page of the old site to the new one before launch, so search standing, links and bookmarks carry over.' },
     { q: 'Who owns the website and the work?', a: 'Your firm\'s name, domain, content and accounts are yours. If you ever leave, you leave with them, and we help with the handoff.' },
   ] },
+  { group: 'And the goat', items: [
+    { q: 'Why is there a goat?', a: 'Because Thor\'s goat came back stronger every morning, and so does good infrastructure. Also, he looks great in pinstripes. His full story is on the About page.' },
+  ] },
 ];
 
 // The line from the first web editors to JurisBranded. Years left out until Jeff confirms them.
@@ -144,7 +147,7 @@ export const ARTICLES = [
         'Tricks. Stuffing pages with phrases, buying links or publishing thin pages by the hundred tends to backfire, with search engines and with the people who read the result. The firms that appear consistently are the ones that are simply well documented.',
       ] },
       { h: 'Where to start', p: [
-        'Ask the questions yourself. Open ChatGPT, Gemini and Google, and ask who handles your kind of matter in your city. Note who is named and why. Then look at your own site and profiles and ask whether a stranger could tell, in thirty seconds, exactly what your firm does and where.',
+        'Ask the questions yourself. Open ChatGPT, Gemini and Google, and ask who handles your kind of matter in your city. Try not to take the answer personally. Note who is named and why. Then look at your own site and profiles and ask whether a stranger could tell, in thirty seconds, exactly what your firm does and where.',
         'This is the work our Visibility and Authority layers do every week. It is not a one-time fix, because the answers change as the web changes. It compounds, because every clear page and every confirmed fact makes the next answer easier to give.',
       ] },
     ],
@@ -162,7 +165,7 @@ export const ARTICLES = [
       { h: 'What they look at', p: [
         'The attorney\'s page. Usually the first click. A photograph, a plain account of what the attorney does and for whom, and some sign of depth: articles, talks, matters they can describe.',
         'Reviews. Even a warm referral reads them. A handful of thoughtful reviews from people in similar situations does more than a long list of awards.',
-        'Whether the firm looks current. An outdated site, a broken page on a phone, or a news section that stopped three years ago reads as a firm that has slowed down, even when it has not.',
+        'Whether the firm looks current. An outdated site, a broken page on a phone, or a news section that stopped three years ago reads as a firm that has slowed down, even when it has not. Nobody has ever been reassured by a "Copyright 2019" footer.',
         'How easy it is to start. A phone number they can tap, a short form, a way to ask a question at night. The referral has done the hard part. Do not make the last step difficult.',
       ] },
       { h: 'The referrer is watching too', p: [
@@ -187,7 +190,7 @@ export const ARTICLES = [
       ] },
       { h: 'What to leave out', p: [
         'Numbers without context. A traffic figure means little without last month beside it. Vanity counts, such as impressions in the millions, tend to impress for a meeting and mean nothing to the practice.',
-        'Jargon. If a term needs a glossary, it does not belong in the report. "Ranks on the first page for construction lien attorney in Tampa" is better than any acronym.',
+        'Jargon. If a report needs a glossary, it is not a report. It is homework. "Ranks on the first page for construction lien attorney in Tampa" is better than any acronym.',
       ] },
       { h: 'Why weekly', p: [
         'A weekly note keeps the work visible and small enough to read. Problems show up while they are still easy to fix, and the partners see the system working instead of being told about it once a quarter.',

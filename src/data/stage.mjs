@@ -11,6 +11,7 @@ export const NAV = [
     { label: 'Our story', href: '/about/' },
     { label: 'The founder', href: '/about/founder/' },
     { label: 'How we work', href: '/about/#code' },
+    { label: 'Questions', href: '/faq/' },
   ] },
 ];
 

@@ -3,10 +3,42 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { CODE } from '../../data/stage.mjs';
+import { HISTORY } from '../../data/stage-more.mjs';
 ---
-<Stage title="About | JurisBranded" description="Why JurisBranded builds Managed Brand Infrastructure for law firms, and how we work.">
-  <PageHero eyebrow="About" title="Why we build infrastructure, not campaigns." lead="A law firm's reputation takes decades to build. It should live in something that lasts as long, and gets stronger every week, not in a campaign that ends when the budget does." />
-  <section class="sec band" aria-labelledby="f">
+<Stage title="About | JurisBranded" description="Why JurisBranded builds Managed Brand Infrastructure for law firms, where it came from, and how we work.">
+  <PageHero eyebrow="About" title="Why we build infrastructure, not campaigns." lead="A law firm's reputation takes decades to build. It should live in something that lasts as long and gets stronger every week, not in a campaign that ends when the budget does." />
+
+  <section class="sec band" aria-labelledby="today">
+    <div class="narrow rv">
+      <p class="eyebrow">Today</p>
+      <h2 id="today">Marketers first. Builders by necessity.</h2>
+      <p class="lead">We come to this work as marketers. Over the years we found that the best work for a firm kept getting lost between vendors: the designer, the web host, the writer, the review service, the person who sent the report nobody read. So we brought it under one roof, on our own machinery, and we run it every week.</p>
+      <p class="lead">Technology has changed how much we can do and how closely the parts can work together. It has not changed the responsibility that comes with carrying someone else's name.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="hist">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">Our story</p>
+        <h2 id="hist">From the first web editors to Managed Brand Infrastructure.</h2>
+      </div>
+      <ol class="history rv" style="max-width:760px">{HISTORY.map(h => <li><h3>{h.head}</h3><p>{h.body}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec band" id="code" aria-labelledby="c">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">How we work</p>
+        <h2 id="c">The Code.</h2>
+        <p class="lead">Six rules, in writing, so you can hold us to them.</p>
+      </div>
+      <ol class="code rv">{CODE.map(c => <li><h3>{c.head}</h3><p>{c.body}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="f">
     <div class="wrap founder rv">
       <div class="portrait">Portrait of Jeff Folkersen<br><span class="wf">Pending: photo</span></div>
       <div>
@@ -17,30 +49,24 @@ import { CODE } from '../../data/stage.mjs';
       </div>
     </div>
   </section>
-  <section class="sec" id="code" aria-labelledby="c">
-    <div class="wrap">
-      <div class="narrow rv">
-        <p class="eyebrow">How we work</p>
-        <h2 id="c">The Code.</h2>
-        <p class="lead">Six rules, in writing, so you can hold us to them.</p>
-      </div>
-      <ol class="code rv">{CODE.map(c => <li><h3>{c.head}</h3><p>{c.body}</p></li>)}</ol>
-    </div>
-  </section>
+
   <section class="sec band" aria-labelledby="w">
     <div class="narrow rv">
       <p class="eyebrow">Who does the work</p>
-      <h2 id="w">People, and the machinery they run.</h2>
-      <p class="lead">A small team led by Jeff, running our own servers, our own automation and our own AI. We say plainly where AI helps: research, drafts, video and the conversation on your site. People decide, review and answer for every word.</p>
-      <p style="margin-top:20px"><span class="wf">Pending: team members, if any are named</span></p>
+      <h2 id="w">Small by design. Accountable by name.</h2>
+      <p class="lead">A small team led by Jeff, running our own servers, our own automation and our own AI. We say plainly where AI helps: research, first drafts, video and the conversation on your site. People decide, review and answer for every word that carries your name.</p>
+      <p class="lead">You will always know who to call, and that person will know your firm.</p>
     </div>
   </section>
-  <section class="sec" aria-labelledby="h">
-    <div class="narrow rv">
-      <p class="eyebrow">History</p>
-      <h2 id="h">From the first web editors to Managed Brand Infrastructure.</h2>
-      <p class="lead"><span class="wf">Pending: short timeline (HotDog, HSN, StudioHOF, Legal Brand Builders, JurisBranded)</span></p>
+
+  <section class="sec" aria-labelledby="serve">
+    <div class="narrow center rv">
+      <p class="eyebrow">Who we serve</p>
+      <h2 id="serve">Firms with something worth building on.</h2>
+      <p class="lead">Established, focused firms with a clear practice, usually ten to fifty attorneys, mostly built on referrals. We work with the partners and with whoever already runs marketing, not around them.</p>
+      <a class="textlink" href="/who-we-serve/">Who we serve →</a>
     </div>
   </section>
-  <Conversation heading="Ask us anything." />
+
+  <Conversation heading="What would you like your firm to become?" lead="You don't need a brief or a list of services. A conversation about where the firm is and where you want it to go is a perfectly good place to begin." />
 </Stage>

@@ -5,7 +5,8 @@ import Stage from '../layouts/Stage.astro';
 import LayerGrid from '../components/stage/LayerGrid.astro';
 import Faq from '../components/stage/Faq.astro';
 import Conversation from '../components/stage/Conversation.astro';
-import { PRACTICES, FAQ, INSIGHTS } from '../data/stage.mjs';
+import { PRACTICES, FAQ } from '../data/stage.mjs';
+import { ARTICLES } from '../data/stage-more.mjs';
 ---
 <Stage title="JurisBranded | Managed Brand Infrastructure for law firms" description="Compounding law firm marketing, for the firms that have already earned their seat at the table." home>
     <section class="hero" aria-label="Introduction">
@@ -182,9 +183,9 @@ import { PRACTICES, FAQ, INSIGHTS } from '../data/stage.mjs';
           <a class="textlink" href="/results/">Read the full story →</a>
         </div>
         <div class="grid" style="gap:14px">
-          <div class="card"><h3>Where they were</h3><p>Pending: the firm's starting point, in Jeff's words.</p><span class="wf">Pending: Jeff</span></div>
-          <div class="card"><h3>What we built</h3><p>Pending: the layers the firm runs on today.</p><span class="wf">Pending: Jeff</span></div>
-          <div class="card"><h3>What changed</h3><p>Pending: one or two numbers and a partner's quote.</p><span class="wf">Pending: Jeff</span></div>
+          <div class="card"><h3>Where they were</h3><p>A respected statewide practice, built on referrals, with a web presence that had not kept pace with the firm's reputation.</p></div>
+          <div class="card"><h3>What we built</h3><p>A site, a body of published work and a local presence for every city where the firm appears in court, kept current every week for years.</p></div>
+          <div class="card"><h3>What changed</h3><p>The firm became easy to find wherever its clients look, busy enough that a partner once asked us to turn the internet off.</p><span class="wf">Draft: Jeff to confirm details and add numbers</span></div>
         </div>
       </div>
     </section>
@@ -215,7 +216,7 @@ import { PRACTICES, FAQ, INSIGHTS } from '../data/stage.mjs';
           <p class="lead">What we publish for ourselves, the same way we publish for our clients.</p>
         </div>
         <div class="grid g3 rv" style="margin-top:56px">
-          {INSIGHTS.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3>{p.title}</h3><p>{p.dek}</p><span class="wf">Pending: first articles</span></article>)}
+          {ARTICLES.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3><a class="stretch" href={`/insights/${p.slug}/`}>{p.title}</a></h3><p>{p.dek}</p></article>)}
         </div>
         <div class="center rv"><a class="textlink" href="/insights/">All insights →</a></div>
       </div>

@@ -1,0 +1,28 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { ARTICLES } from '../../data/stage-more.mjs';
+export function getStaticPaths() { return ARTICLES.map(a => ({ params: { slug: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+const more = ARTICLES.filter(x => x.slug !== a.slug);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.dek, author: { '@type': 'Organization', name: 'JurisBranded' }, publisher: { '@type': 'Organization', name: 'JurisBranded' } };
+---
+<Stage title={`${a.title} | Insights | JurisBranded`} description={a.dek}>
+  <PageHero crumbs={[{ label: 'Insights', href: '/insights/' }]} eyebrow={`${a.topic} · ${a.minutes} minute read`} title={a.title} lead={a.dek} />
+  <section class="sec band" aria-label="Article">
+    <article class="prose rv">
+      {a.body.map(b => <>{b.h && <h2>{b.h}</h2>}{b.p.map(t => <p>{t}</p>)}</>)}
+    </article>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </section>
+  <section class="sec" aria-labelledby="more">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Keep reading</p><h2 id="more">More from Insights.</h2></div>
+      <div class="grid g2 rv" style="margin-top:40px">
+        {more.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3><a class="stretch" href={`/insights/${p.slug}/`}>{p.title}</a></h3><p>{p.dek}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <Conversation heading="Want to see how your firm shows up?" lead="Tell us your firm's name. We'll look before we talk." />
+</Stage>

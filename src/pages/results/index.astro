@@ -3,15 +3,16 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 ---
-<Stage title="Results | JurisBranded" description="Client stories from firms that run on Managed Brand Infrastructure.">
-  <PageHero eyebrow="Results" title="Proof, in plain numbers and plain words." lead="What firms looked like when we started, what we built, and what changed. Results vary; every firm and every market is different." />
+<Stage title="Results | JurisBranded" description="What firms that run on Managed Brand Infrastructure have to show for it, and how we measure it honestly.">
+  <PageHero eyebrow="Results" title="The work is the introduction." lead="There is only so much a marketing company can say about itself. At some point the work has to speak. Results vary; every firm and every market is different." />
   <section class="pstrip" aria-label="Headline numbers">
     <div class="wrap">
-      <div class="pcell"><div class="num">Decades</div><p>Our longest client relationship, still compounding.</p></div>
+      <div class="pcell"><div class="num">Decades</div><p>Our longest current client relationship, still compounding.</p></div>
       <div class="pcell"><div class="num">27 years</div><p>The client who stayed until the founder retired.</p></div>
-      <div class="pcell"><div class="num">[ # ]</div><p>Average mobile speed score across client sites.</p><span class="wf">Pending: PageSpeed</span></div>
+      <div class="pcell"><div class="num">Weekly</div><p>A plain-English report to every client, every week.</p></div>
     </div>
   </section>
+
   <section class="sec" aria-labelledby="feat">
     <div class="wrap grid g2 rv" style="gap:56px;align-items:start">
       <div>
@@ -20,34 +21,44 @@ import Conversation from '../../components/stage/Conversation.astro';
         <p class="lead">They show up for their work in every city across Florida, and a partner once asked us to "turn the internet off" so they could catch up.</p>
       </div>
       <div class="grid" style="gap:14px">
-        <div class="card"><h3>Where they were</h3><p><span class="wf">Pending: Jeff</span></p></div>
-        <div class="card"><h3>What we built</h3><p><span class="wf">Pending: Jeff</span></p></div>
-        <div class="card"><h3>What changed</h3><p><span class="wf">Pending: numbers and a partner's quote</span></p></div>
+        <div class="card"><h3>Where they were</h3><p>A respected statewide practice, built on referrals, with a web presence that had not kept pace with the firm's reputation.</p></div>
+        <div class="card"><h3>What we built</h3><p>A site, a body of published work and a local presence for every city where the firm appears in court, kept current every week for years.</p></div>
+        <div class="card"><h3>What changed</h3><p>The firm became easy to find wherever its clients look. The work kept compounding long after any campaign would have ended.</p><span class="wf">Draft: Jeff to confirm details and add numbers</span></div>
       </div>
     </div>
   </section>
-  <section class="sec band" aria-labelledby="stories">
+
+  <section class="sec band" aria-labelledby="measure">
     <div class="wrap">
-      <div class="narrow rv"><p class="eyebrow">Client stories</p><h2 id="stories">By practice.</h2></div>
+      <div class="narrow rv">
+        <p class="eyebrow">How we measure</p>
+        <h2 id="measure">What we can show, and what we won't claim.</h2>
+        <p class="lead">We separate what can be observed from what it means for the practice, and we never blur the two.</p>
+      </div>
       <div class="grid g3 rv" style="margin-top:44px">
-        {['Creditors\' rights', 'Business law', 'Family law'].map(t => <div class="card"><p class="eyebrow" style="margin-bottom:10px">{t}</p><h3>Client story</h3><p>Where they were, what we built, what changed, and a quote.</p><span class="wf">Pending: story</span></div>)}
+        <div class="card"><h3>What we measure</h3><p>Visibility for the matters you want, in the places you serve. Speed and health of the site. Reviews. Conversations started, and where they came from.</p></div>
+        <div class="card"><h3>What we report</h3><p>Every week, in plain English: what was done, where it went and what moved. Each quarter, a conversation with the partners about where to aim next.</p></div>
+        <div class="card"><h3>What we won't claim</h3><p>Guaranteed rankings, guaranteed leads or anything about the outcome of a legal matter. Nobody can promise those honestly, so we don't.</p></div>
       </div>
     </div>
   </section>
-  <section class="sec" aria-labelledby="ba">
-    <div class="narrow center rv">
-      <p class="eyebrow">Before and after</p>
-      <h2 id="ba">The old site, and the one we built.</h2>
-      <p class="lead"><span class="wf">Pending: side-by-side screenshots and speed scores</span></p>
-    </div>
-  </section>
-  <section class="sec band" aria-labelledby="rep">
+
+  <section class="sec" aria-labelledby="rep">
     <div class="narrow center rv">
       <p class="eyebrow">How we report</p>
-      <h2 id="rep">A real weekly report, names removed.</h2>
-      <p class="lead">What was done, where it went, how things moved. This is what lands in your inbox every week.</p>
-      <p style="margin-top:20px"><span class="wf">Pending: redacted sample report</span></p>
+      <h2 id="rep">What lands in your inbox every Monday.</h2>
+      <p class="lead">Short enough to read aloud in a partners' meeting.</p>
+    </div>
+    <div class="report rv" role="img" aria-label="Sample weekly report with sections for what was done, where it went and what moved.">
+      <div class="rh"><strong>Your firm, week of the 9th</strong><span>Sample report, illustrative</span></div>
+      <h3>What was done</h3>
+      <ul><li>Published one article on lien deadlines, in the managing partner's voice</li><li>Corrected the suite number on two directory listings</li><li>Answered three new reviews, with your approval</li></ul>
+      <h3>Where it went</h3>
+      <ul><li>Article shared to LinkedIn and sent in the monthly note to referrers</li><li>Short video cut from the article, scheduled for Thursday</li></ul>
+      <h3>What moved</h3>
+      <ul><li>Now on the first page for the firm's top matter in two more cities</li><li>Four conversations started on the site, two from the new article</li></ul>
     </div>
   </section>
-  <Conversation heading="What would you want your story to say?" band={false} />
+
+  <Conversation heading="What would you want your story to say?" />
 </Stage>

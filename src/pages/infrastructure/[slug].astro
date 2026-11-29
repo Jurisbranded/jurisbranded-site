@@ -3,12 +3,13 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { LAYERS } from '../../data/stage.mjs';
+import { LAYER_EXAMPLE } from '../../data/stage-more.mjs';
 export function getStaticPaths() { return LAYERS.map((l, i) => ({ params: { slug: l.slug }, props: { layer: l, index: i } })); }
 const { layer, index } = Astro.props;
 const others = LAYERS.filter(l => l.slug !== layer.slug);
 ---
 <Stage title={`${layer.title} | The Infrastructure | JurisBranded`} description={`${layer.title}: ${layer.does} ${layer.lead}`}>
-  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of 6`} title={`${layer.title}. ${layer.does}`} lead={layer.lead} />
+  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead} />
 
   <section class="sec band" aria-labelledby="caps">
     <div class="wrap">
@@ -40,9 +41,9 @@ const others = LAYERS.filter(l => l.slug !== layer.slug);
 
   <section class="sec band" aria-labelledby="ex">
     <div class="narrow rv">
-      <p class="eyebrow" id="ex">An example</p>
-      <p class="quote">How one client runs on the {layer.title.toLowerCase()} layer.</p>
-      <p class="cite"><span class="wf">Pending: a client example for this layer</span></p>
+      <p class="eyebrow">In practice</p>
+      <h2 id="ex">What a typical month looks like.</h2>
+      <p class="lead">{LAYER_EXAMPLE[layer.slug]}</p>
     </div>
   </section>
 

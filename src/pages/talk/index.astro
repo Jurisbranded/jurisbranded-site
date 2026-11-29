@@ -3,6 +3,7 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import AskBox from '../../components/stage/AskBox.astro';
 import { PRACTICES } from '../../data/stage.mjs';
+import { CONTACT } from '../../data/stage-more.mjs';
 ---
 <Stage title="Talk with us | JurisBranded" description="Start a conversation with JurisBranded: type it, say it, or call.">
   <PageHero eyebrow="Talk with us" title="Start wherever you like." lead="Type it, say it, or pick up the phone. A real person reads every message, and the first conversation is with the founder, not a sales team.">
@@ -22,8 +23,8 @@ import { PRACTICES } from '../../data/stage.mjs';
     <div class="wrap">
       <div class="narrow rv"><p class="eyebrow">Other ways in</p><h2 id="ways">Whatever you prefer.</h2></div>
       <div class="contacts rv">
-        <div class="card"><h3>Call</h3><p><span class="wf">Pending: phone number</span></p></div>
-        <div class="card"><h3>Email</h3><p><span class="wf">Pending: email address</span></p></div>
+        <div class="card"><h3>Call</h3><p><a class="textlink" href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p><p>Business hours, Eastern time. Leave a message after hours and we call back the next business day.</p></div>
+        <div class="card"><h3>Email</h3><p><a class="textlink" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p><p>Write as much or as little as you like.</p></div>
         <div class="card"><h3>Talk out loud</h3><p>Use the voice button in the box above to have a spoken conversation. It's AI, and every word is written out as you go.</p></div>
       </div>
     </div>

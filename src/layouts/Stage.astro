@@ -3,11 +3,12 @@
 // Light sections, one idea per screen, scroll reveal. Shared menu, footer, chat panel and film player.
 import '../styles/stage.css';
 import { NAV, LAYERS, PRACTICES } from '../data/stage.mjs';
+import { CONTACT } from '../data/stage-more.mjs';
 
 interface Props { title: string; description: string; home?: boolean; }
 const { title, description, home = false } = Astro.props;
 const kids = (c: unknown) => c === 'layers'
-  ? LAYERS.map(x => ({ label: x.title, href: `/infrastructure/${x.slug}/` }))
+  ? [...LAYERS.map(x => ({ label: x.title, href: `/infrastructure/${x.slug}/` })), { label: 'How it works', href: '/how-it-works/' }]
   : c === 'practices'
     ? [...PRACTICES.map(x => ({ label: x.title, href: `/who-we-serve/${x.slug}/` })), { label: 'For your marketing team', href: '/who-we-serve/marketing-team/' }]
     : (c as { label: string; href: string }[] | undefined);
@@ -63,10 +64,11 @@ const path = Astro.url.pathname;
 <footer>
   <div class="foot">
     <div><a class="brand" href="/"><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
-      <p style="margin-top:12px;max-width:320px">Managed Brand Infrastructure for law firms. St. Petersburg, Florida.</p></div>
-    <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a></div>
+      <p style="margin-top:12px;max-width:320px">Managed Brand Infrastructure for law firms. St. Petersburg, Florida.</p>
+      <p style="margin-top:12px"><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p></div>
+    <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a><a href="/how-it-works/">How it works</a></div>
     <div><h4>Who we serve</h4>{PRACTICES.slice(0, 4).map(p => <a href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a href="/who-we-serve/">All practices</a></div>
-    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
+    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
   </div>
   <p class="fine">© JurisBranded, Inc. Stage site, not for distribution.</p>
 </footer>

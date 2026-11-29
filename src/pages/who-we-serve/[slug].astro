@@ -3,8 +3,10 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { PRACTICES, LAYERS } from '../../data/stage.mjs';
+import { PRACTICE_DETAIL } from '../../data/stage-more.mjs';
 export function getStaticPaths() { return PRACTICES.map(p => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
+const d = PRACTICE_DETAIL[p.slug];
 ---
 <Stage title={`${p.title} firms | Who we serve | JurisBranded`} description={`Managed Brand Infrastructure for ${p.title.toLowerCase()} firms. ${p.lead}`}>
   <PageHero crumbs={[{ label: 'Who we serve', href: '/who-we-serve/' }]} eyebrow="Who we serve" title={`For ${p.title.toLowerCase()} firms.`} lead={p.lead} />
@@ -12,7 +14,11 @@ const { p } = Astro.props;
     <div class="narrow rv">
       <p class="eyebrow">What they look for</p>
       <h2 id="look">What clients and referrers in {p.title.toLowerCase()} look for before they call.</h2>
-      <p class="lead"><span class="wf">Pending: research brief for this practice (searches, AI questions, referral sources)</span></p>
+      <p class="lead">{d.who}</p>
+      <ul class="ticks">{d.look.map(x => <li>{x}</li>)}</ul>
+      <p class="eyebrow" style="margin-top:40px">What they type, and ask</p>
+      <div class="chips" style="justify-content:flex-start">{d.asks.map(a => <span class="chip">{a}</span>)}</div>
+      <p class="note">Typical searches and AI questions. Your own research brief is part of the Intelligence layer.</p>
     </div>
   </section>
   <section class="sec" aria-labelledby="build">
@@ -34,9 +40,9 @@ const { p } = Astro.props;
   </section>
   <section class="sec band" aria-labelledby="pp">
     <div class="narrow rv">
-      <p class="eyebrow" id="pp">Proof</p>
-      <p class="quote">A {p.title.toLowerCase()} firm that runs on it.</p>
-      <p class="cite"><span class="wf">Pending: client example in this practice</span></p>
+      <p class="eyebrow">Where we would start</p>
+      <h2 id="pp">The first three things we would build.</h2>
+      <ol class="firsts">{d.first.map(x => <li>{x}</li>)}</ol>
     </div>
   </section>
   <Conversation heading={`Tell us about your ${p.title.toLowerCase()} practice.`} band={false} />

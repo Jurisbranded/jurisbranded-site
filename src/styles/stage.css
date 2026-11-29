@@ -467,3 +467,6 @@
 .svcchips .chips{justify-content:center}
 .dawnfield .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#F4EFE6}
 .dawnfield .chip:hover{border-color:#F6C27A;color:#fff}
+/* Services dropdown: two columns side by side */
+.ddin.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4px;min-width:520px}
+.ddin.two a.all{grid-column:1/-1;margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-weight:500;color:var(--navy)}

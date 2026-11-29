@@ -45,7 +45,7 @@ const path = Astro.url.pathname;
     {nav.map(n => (
       <div class="mi">
         <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
-        {n.kids && <div class="dd"><div class="ddin">{n.kids.map(k => <a href={k.href}>{k.label}</a>)}</div></div>}
+        {n.kids && <div class="dd"><div class={n.children === 'services' ? 'ddin two' : 'ddin'}>{n.kids.map(k => <a href={k.href} class={k.href === '/services/' ? 'all' : undefined}>{k.label}</a>)}</div></div>}
       </div>
     ))}
   </nav>

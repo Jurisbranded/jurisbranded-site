@@ -1,9 +1,20 @@
 ---
+// The seven layers as glass tiles on the dawn field (glass after the CGH bento and the Kass hero panel).
 import { LAYERS } from '../../data/stage.mjs';
+const ICONS: Record<string, string> = {
+  brand: '<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/>',
+  foundation: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2.5 10L12 3.5 21.5 10"/>',
+  visibility: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  authority: '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+  reputation: '<path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19c1.2 0 2 1 1.8 2.2l-1.3 6.2c-.2 1-1 1.6-2 1.6H7"/>',
+  intake: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  intelligence: '<path d="M4 20V4M4 20h16"/><path d="M7.5 15l3.5-4 3 2.5 5-6.5"/>',
+};
 ---
-<div class="grid g4 layers rv" style="margin-top:56px">
+<div class="grid g4 layers glass rv" style="margin-top:56px">
   {LAYERS.map((l, i) => (
-    <a class="card" href={`/infrastructure/${l.slug}/`}>
+    <a class="card" href={`/infrastructure/${l.slug}/`} style={`--i:${i}`}>
+      <span class="gic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICONS[l.slug] ?? ''} /></span>
       <span class="n">Layer {i + 1}</span>
       <h3>{l.title}</h3>
       <p>{l.does}</p>
@@ -11,4 +22,10 @@ import { LAYERS } from '../../data/stage.mjs';
       <span class="go">See the {l.title.toLowerCase()} layer →</span>
     </a>
   ))}
+  <a class="card cta-tile" href="/talk/" style={`--i:${LAYERS.length}`}>
+    <span class="n">One price</span>
+    <h3>All seven, run for you.</h3>
+    <p>Nothing à la carte, no upsells. Your only job is approval.</p>
+    <span class="go">Talk with us →</span>
+  </a>
 </div>

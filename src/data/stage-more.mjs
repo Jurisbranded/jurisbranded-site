@@ -102,8 +102,8 @@ export const FAQ_FULL = [
     { q: 'Do we have to use every layer?', a: 'Every layer is included, and they work best together. We pace them to what your firm needs first, and we never leave a layer running that is not earning its place.' },
   ] },
   { group: 'The work', items: [
-    { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys review when they want to and never start from a blank page.' },
-    { q: 'Does anything go live without our approval?', a: 'No. Every article, post, video and page waits for your yes.' },
+    { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys can review any piece before it goes out, and never start from a blank page.' },
+    { q: 'Do we have to approve everything?', a: 'No. You always see what is coming a week, two weeks and a month ahead, and you can approve, edit or reject any piece we publish on your behalf. Most firms look when they want to, and the work keeps running in their voice. Anything that carries your license gets your explicit sign-off.' },
     { q: 'How do you handle bar advertising rules?', a: 'We check advertising rules, disclaimers and privacy notices before anything goes live, and we flag anything that needs your judgment. The final say on anything carrying your license is always yours.' },
     { q: 'Where does AI come in?', a: 'AI helps with research, first drafts, video and the conversation on your site. People decide, review and answer for every word that carries your name.' },
   ] },

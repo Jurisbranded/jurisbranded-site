@@ -24,7 +24,7 @@ export const LAYERS = [
       { name: 'Firm and attorney identity', we: 'Shape how the firm and each attorney are presented, so they read as one firm.', you: 'Approve the direction.' },
       { name: 'Voice and messaging', we: 'Write the firm\'s voice down, so every page, post and email sounds like you.', you: 'Tell us when something doesn\'t sound like you.' },
       { name: 'Visual identity', we: 'Refine or create the logo, colors, type and photography that carry the reputation.', you: 'Approve the design.' },
-      { name: 'Video and the signature film', we: 'Produce the firm\'s film and short videos from its work.', you: 'Approve each one.' },
+      { name: 'Video and the signature film', we: 'Produce the firm\'s film and short videos from its work.', you: 'Approve the film. Short videos appear on your calendar ahead of time.' },
       { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Tell us what the firm sounds like.' },
     ],
     feeds: 'Brand comes first because everything else carries it. The site expresses it, Authority speaks in its voice, Reputation proves it.',
@@ -57,7 +57,7 @@ export const LAYERS = [
     slug: 'authority', title: 'Authority', does: 'Shows the expertise before the first call.',
     lead: 'Larger matters look for firms that look ready for them. Authority is the body of work that proves it before anyone picks up the phone.',
     caps: [
-      { name: 'Publishing', we: 'Research and write substantive articles every week, in your firm\'s voice.', you: 'Review when you want to. Nothing goes live without your yes.' },
+      { name: 'Publishing', we: 'Research and write substantive articles every week, in your firm\'s voice.', you: 'See everything a week, two weeks and a month ahead. Approve, edit or reject any piece, or let it run.' },
       { name: 'Your firm\'s book', we: 'Turn the firm\'s knowledge into a professionally written book in its name.', you: 'A few conversations, and approval of the manuscript.' },
       { name: 'Podcasts', we: 'Produce a show that puts your attorneys\' expertise in people\'s ears.', you: 'Show up and talk about what you know.' },
       { name: 'Webinars', we: 'Plan, promote and run webinars for clients and referrers.', you: 'Present, if you like.' },
@@ -70,8 +70,8 @@ export const LAYERS = [
     lead: 'What clients say about you does more than anything we could write. This layer gathers it, shows it, and keeps the firm in front of the people who refer.',
     caps: [
       { name: 'Reviews and reputation', we: 'Make it easy for satisfied clients to review you, show reviews verbatim, and alert you to every new one.', you: 'Decide who to ask, and answer in your own words if you like.' },
-      { name: 'Social media', we: 'Keep every channel active with the firm\'s own work, shaped for each one.', you: 'Nothing beyond approving the work itself.' },
-      { name: 'Email to clients and referrers', we: 'Send a regular note that keeps the firm top of mind with the people who send you work.', you: 'Approve the first one. We take it from there.' },
+      { name: 'Social media', we: 'Keep every channel active with the firm\'s own work, shaped for each one.', you: 'Nothing required. Every post is on your calendar ahead of time to edit or stop.' },
+      { name: 'Email to clients and referrers', we: 'Send a regular note that keeps the firm top of mind with the people who send you work.', you: 'Approve the first one. After that, each one is on your calendar ahead of time.' },
     ],
     feeds: 'Reviews appear on the site and every local profile. Email and social bring people back to what Authority publishes.',
   },
@@ -109,8 +109,8 @@ export const PRACTICES = [
 export const FAQ = [
   { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We build and run your firm\'s brand infrastructure: the website, local presence, reviews, publishing and reporting, as one system that gains value every week it runs.' },
   { q: 'What does it cost?', a: 'One bundled price that covers everything. Nothing is sold à la carte and there are no upsells. We are not the cheapest, and we say so up front.' },
-  { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys review when they want to and never start from a blank page.' },
-  { q: 'Does anything go live without our approval?', a: 'No. Every article, post and page waits for your yes.' },
+  { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys can review any piece before it goes out, and never start from a blank page.' },
+  { q: 'Do we have to approve everything?', a: 'No. You always see what is coming a week, two weeks and a month ahead, and you can approve, edit or reject any piece. If you are busy, the work keeps running in your voice and to your standards. Anything that carries your license gets your explicit sign-off.' },
   { q: 'How long until it is running?', a: 'Fully running in four weeks. Accounts in week one, the site in weeks two to four, publishing from week three.' },
   { q: 'We already have a marketing person. Does this replace them?', a: 'No. Your marketing lead keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
 ];
@@ -127,7 +127,7 @@ export const CODE = [
   { head: 'We report in plain English.', body: 'Every week: what was done, where it went, and what it did. Written to be read aloud to the partners.' },
   { head: 'One price. Everything in it.', body: 'All seven layers. We will never call you with an upsell.' },
   { head: 'We are not the cheapest.', body: 'We are built to be the last firm you hire for this. Our longest client stayed twenty-seven years and left only to retire.' },
-  { head: 'Nothing goes live without your yes.', body: 'Every article, post, video and page passes your approval first. Your name, your license, your call.' },
+  { head: 'You always see it coming.', body: 'Every piece we publish on your behalf is on your calendar a week, two weeks and a month ahead. Approve it, edit it or reject it. Your name, your license, your call.' },
   { head: 'We own our machinery.', body: 'Our servers, our automation, our AI. When a platform changes the rules, you never notice.' },
   { head: 'We tell you when we are not the right fit.', body: 'If what you need is a campaign, we will say so, and point you somewhere better.' },
 ];

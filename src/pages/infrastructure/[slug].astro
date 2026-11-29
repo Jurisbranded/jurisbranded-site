@@ -1,0 +1,50 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { LAYERS } from '../../data/stage.mjs';
+export function getStaticPaths() { return LAYERS.map((l, i) => ({ params: { slug: l.slug }, props: { layer: l, index: i } })); }
+const { layer, index } = Astro.props;
+const others = LAYERS.filter(l => l.slug !== layer.slug);
+---
+<Stage title={`${layer.title} | The Infrastructure | JurisBranded`} description={`${layer.title}: ${layer.does} ${layer.lead}`}>
+  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of 6`} title={`${layer.title}. ${layer.does}`} lead={layer.lead} />
+
+  <section class="sec band" aria-labelledby="caps">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">What's in it</p>
+        <h2 id="caps">What we do, and what you do.</h2>
+        <p class="lead">Your only job is approval. Nothing goes live without your yes.</p>
+      </div>
+      <div class="caplist rv">
+        {layer.caps.map(c => (
+          <div class="cap">
+            <h3>{c.name}</h3>
+            <div><span class="lbl">We</span><p>{c.we}</p></div>
+            <div><span class="lbl">You</span><p>{c.you}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="feeds">
+    <div class="narrow center rv">
+      <p class="eyebrow">How it connects</p>
+      <h2 id="feeds">One layer of six.</h2>
+      <p class="lead">{layer.feeds}</p>
+      <div class="chips">{others.map(o => <a class="chip" href={`/infrastructure/${o.slug}/`}>{o.title}</a>)}</div>
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="ex">
+    <div class="narrow rv">
+      <p class="eyebrow" id="ex">An example</p>
+      <p class="quote">How one client runs on the {layer.title.toLowerCase()} layer.</p>
+      <p class="cite"><span class="wf">Pending: a client example for this layer</span></p>
+    </div>
+  </section>
+
+  <Conversation heading={`Where does your ${layer.title.toLowerCase()} stand today?`} band={false} />
+</Stage>

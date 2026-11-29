@@ -1,0 +1,121 @@
+// STAGE site data (new arc: Managed Brand Infrastructure). One place for the menu, the six layers,
+// the practice areas and the shared FAQ, so every page reads from the same facts.
+// Facts marked PENDING in page copy are waiting on Jeff; see the "Site Arc and Page Skeleton" doc.
+
+export const NAV = [
+  { label: 'The Infrastructure', href: '/infrastructure/', children: 'layers' },
+  { label: 'Who we serve', href: '/who-we-serve/', children: 'practices' },
+  { label: 'Results', href: '/results/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'About', href: '/about/', children: [
+    { label: 'Our story', href: '/about/' },
+    { label: 'The founder', href: '/about/founder/' },
+    { label: 'How we work', href: '/about/#code' },
+  ] },
+];
+
+export const LAYERS = [
+  {
+    slug: 'foundation', title: 'Foundation', does: 'Gives the reputation a home the firm owns.',
+    lead: 'Everything else points here. A site that is fast on every phone, secure, compliant and kept current, so the first impression matches the reputation you have earned.',
+    caps: [
+      { name: 'Website', we: 'Design and build it in your firm\'s voice, and keep it current every week.', you: 'Approve the design and every page.' },
+      { name: 'Hosting on our own servers', we: 'Run it on our machinery, not a shared host, so it stays fast and secure.', you: 'Nothing.' },
+      { name: 'Landing pages', we: 'Build focused pages for a single matter, event or campaign.', you: 'Tell us what you want more of.' },
+      { name: 'Conversion optimization', we: 'Watch where visitors hesitate and remove the friction.', you: 'Nothing.' },
+      { name: 'Bar-rule and privacy compliance', we: 'Check advertising rules, disclaimers and privacy notices before anything goes live.', you: 'Final say on anything that carries your license.' },
+    ],
+    feeds: 'Every other layer sends people here. Visibility brings them, Authority keeps them reading, Intake starts the conversation.',
+  },
+  {
+    slug: 'visibility', title: 'Visibility', does: 'Puts the firm where people look.',
+    lead: 'People check search, AI answers and maps before they call anyone. The firm should be there in each of them, for the matters it wants more of.',
+    caps: [
+      { name: 'Search', we: 'Make the site rank for the matters you want, in the places you serve.', you: 'Tell us which matters matter most.' },
+      { name: 'AI answers', we: 'Make sure ChatGPT, Gemini and Google\'s AI have the facts to name your firm.', you: 'Nothing.' },
+      { name: 'Local presence', we: 'Keep every office profile current on maps and search.', you: 'Tell us when an office opens, moves or changes hours.' },
+      { name: 'Citations and directories', we: 'Keep the firm\'s name, address and phone identical everywhere it is listed.', you: 'Nothing.' },
+      { name: 'Paid search', we: 'Run ads only where they earn their keep, and say so when they don\'t.', you: 'Approve any ad spend.' },
+    ],
+    feeds: 'Visibility depends on the other layers: Authority gives search something to rank, Reputation gives maps something to show.',
+  },
+  {
+    slug: 'authority', title: 'Authority', does: 'Shows the expertise before the first call.',
+    lead: 'Larger matters look for firms that look ready for them. Authority is the body of work that proves it before anyone picks up the phone.',
+    caps: [
+      { name: 'Publishing', we: 'Research and write substantive articles every week, in your firm\'s voice.', you: 'Review when you want to. Nothing goes live without your yes.' },
+      { name: 'Your firm\'s book', we: 'Turn the firm\'s knowledge into a professionally written book in its name.', you: 'A few conversations, and approval of the manuscript.' },
+      { name: 'Video and the signature film', we: 'Produce the firm\'s film and short videos from its work.', you: 'Approve each one.' },
+      { name: 'Podcasts', we: 'Produce a show that puts your attorneys\' expertise in people\'s ears.', you: 'Show up and talk about what you know.' },
+      { name: 'Webinars', we: 'Plan, promote and run webinars for clients and referrers.', you: 'Present, if you like.' },
+      { name: 'Press', we: 'Write and place releases when the firm has news worth telling.', you: 'Approve each release.' },
+      { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Tell us what the firm sounds like.' },
+    ],
+    feeds: 'Every piece feeds the rest: search ranks it, social carries it, email delivers it, the weekly report counts it.',
+  },
+  {
+    slug: 'reputation', title: 'Reputation', does: 'Lets clients and referrers speak for the firm.',
+    lead: 'What clients say about you does more than anything we could write. This layer gathers it, shows it, and keeps the firm in front of the people who refer.',
+    caps: [
+      { name: 'Reviews and reputation', we: 'Make it easy for satisfied clients to review you, show reviews verbatim, and alert you to every new one.', you: 'Decide who to ask, and answer in your own words if you like.' },
+      { name: 'Social media', we: 'Keep every channel active with the firm\'s own work, shaped for each one.', you: 'Nothing beyond approving the work itself.' },
+      { name: 'Email to clients and referrers', we: 'Send a regular note that keeps the firm top of mind with the people who send you work.', you: 'Approve the first one. We take it from there.' },
+    ],
+    feeds: 'Reviews appear on the site and every local profile. Email and social bring people back to what Authority publishes.',
+  },
+  {
+    slug: 'intake', title: 'Intake', does: 'Turns interest into a conversation.',
+    lead: 'The moment someone is ready, the firm should be easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
+    caps: [
+      { name: 'The conversation', we: 'Put a chat and voice conversation on the site that answers questions and gathers what your team needs.', you: 'Tell us what a good first conversation covers.' },
+      { name: 'Client relationship system', we: 'Keep every inquiry, client and referrer in one place.', you: 'Use it, or let us run it for you.' },
+      { name: 'Follow-up automation', we: 'Follow up with every inquiry promptly and politely, so no one slips away.', you: 'Approve the messages once.' },
+    ],
+    feeds: 'Intake is where the other layers pay off. Intelligence shows which layer each conversation came from.',
+  },
+  {
+    slug: 'intelligence', title: 'Intelligence', does: 'Shows what\'s working, in plain English.',
+    lead: 'You should always know what was done, where it went, and what it did. Plain enough to read aloud in a partners\' meeting.',
+    caps: [
+      { name: 'Market research', we: 'Study your market, your competitors and what your clients search for.', you: 'Nothing.' },
+      { name: 'Analytics', we: 'Measure traffic, visibility and inquiries across every layer.', you: 'Nothing.' },
+      { name: 'Weekly reporting', we: 'Send a plain report every week: what was published, where it went, how things moved.', you: 'Read it. Forward it to the partners if you like.' },
+    ],
+    feeds: 'Intelligence tells every other layer where to aim next.',
+  },
+];
+
+export const PRACTICES = [
+  { slug: 'creditors-rights', title: 'Creditors\' rights', lead: 'Creditors\' rights is our longest-running practice. One firm has been with us for decades.' },
+  { slug: 'business-law', title: 'Business law', lead: 'Business owners and general counsel do their homework before they call. What they find shapes the first conversation.' },
+  { slug: 'construction', title: 'Construction', lead: 'Contractors, owners and sureties look for counsel who already speak the language of the job site.' },
+  { slug: 'oil-and-gas', title: 'Oil and gas', lead: 'Operators and landowners look for firms that know the field, the leases and the regulators.' },
+  { slug: 'family-law', title: 'Family law', lead: 'Families look for someone they can trust on the hardest day of their year. They look long before they call.' },
+  { slug: 'community-associations', title: 'Community associations', lead: 'Boards and managers look for counsel that understands how associations actually run.' },
+];
+
+export const FAQ = [
+  { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We build and run your firm\'s brand infrastructure: the website, local presence, reviews, publishing and reporting, as one system that gains value every week it runs.' },
+  { q: 'What does it cost?', a: 'One bundled price that covers everything. Nothing is sold à la carte and there are no upsells. We are not the cheapest, and we say so up front.' },
+  { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys review when they want to and never start from a blank page.' },
+  { q: 'Does anything go live without our approval?', a: 'No. Every article, post and page waits for your yes.' },
+  { q: 'How long until it is running?', a: 'Fully running in four weeks. Accounts in week one, the site in weeks two to four, publishing from week three.' },
+  { q: 'We already have a marketing person. Does this replace them?', a: 'No. Your marketing lead keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
+];
+
+// Insights: topics planned until the first articles are published.
+export const INSIGHTS = [
+  { topic: 'AI answers', title: 'When a client asks ChatGPT for a lawyer, who does it name?', dek: 'How AI answers choose firms, and what makes yours one of them.' },
+  { topic: 'Referrals', title: 'The referral checks you out before they call.', dek: 'What a referred client looks for in the first ten minutes.' },
+  { topic: 'Reporting', title: 'A marketing report you can read aloud to the partners.', dek: 'What belongs in a weekly report, and what is just noise.' },
+];
+
+// The Code: how we work, in writing (adapted from the first build for the new arc).
+export const CODE = [
+  { head: 'We report in plain English.', body: 'Every week: what was done, where it went, and what it did. Written to be read aloud to the partners.' },
+  { head: 'One price. Everything in it.', body: 'All six layers. We will never call you with an upsell.' },
+  { head: 'We are not the cheapest.', body: 'We are built to be the last firm you hire for this. Our longest client stayed twenty-seven years and left only to retire.' },
+  { head: 'Nothing goes live without your yes.', body: 'Every article, post, video and page passes your approval first. Your name, your license, your call.' },
+  { head: 'We own our machinery.', body: 'Our servers, our automation, our AI. When a platform changes the rules, you never notice.' },
+  { head: 'We tell you when we are not the right fit.', body: 'If what you need is a campaign, we will say so, and point you somewhere better.' },
+];

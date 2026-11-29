@@ -1,0 +1,36 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+---
+<Stage title="Jeff Folkersen, founder | JurisBranded" description="Jeff Folkersen, founder of JurisBranded: fifty years building on the web, seventeen running HSN's retail systems.">
+  <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="The founder" title="Fifty years in. Still early." lead="Jeff Folkersen was there when the web began, and he is still building on it." />
+  <section class="sec band" aria-labelledby="s1">
+    <div class="wrap founder rv">
+      <div class="portrait">Portrait of Jeff Folkersen<br><span class="wf">Pending: photo</span></div>
+      <div>
+        <h2 id="s1">The first web editors.</h2>
+        <p class="lead">He wrote documentation for HotDog, one of the first visual web editors, back when most firms didn't have a website at all.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="s2">
+    <div class="narrow rv">
+      <h2 id="s2">Seventeen years at HSN.</h2>
+      <p class="lead">He spent seventeen years running the retail systems behind HSN, and sat across the table from Google over the hsn.com product feed. Systems that had to work every hour of every day, at a scale few firms will ever need.</p>
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="s3">
+    <div class="narrow rv">
+      <h2 id="s3">Twenty-seven years with one client.</h2>
+      <p class="lead">His longest client stayed twenty-seven years, and left only to retire. That is the relationship JurisBranded is built for.</p>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="s4">
+    <div class="narrow rv">
+      <h2 id="s4">Why law firms.</h2>
+      <p class="lead"><span class="wf">Pending: Jeff, in his own words, on why he chose law firms</span></p>
+    </div>
+  </section>
+  <Conversation heading="Talk with Jeff." lead="One conversation with the founder, not a sales team." />
+</Stage>

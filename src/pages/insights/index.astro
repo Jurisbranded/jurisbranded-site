@@ -1,0 +1,36 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import { INSIGHTS } from '../../data/stage.mjs';
+---
+<Stage title="Insights | JurisBranded" description="What JurisBranded publishes about law firm visibility, AI answers, referrals and reporting.">
+  <PageHero eyebrow="Insights" title="What we're seeing." lead="Notes on how clients find law firms now: search, AI answers, referrals and the rest. Published the same way we publish for our clients." />
+  <section class="sec band" aria-labelledby="feat">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Featured</p><h2 id="feat">{INSIGHTS[0].title}</h2><p class="lead">{INSIGHTS[0].dek}</p><p style="margin-top:16px"><span class="wf">Pending: first articles</span></p></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="all">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">All insights</p><h2 id="all">By topic.</h2>
+        <div class="chips" style="justify-content:flex-start">{['All', 'AI answers', 'Search', 'Referrals', 'Reputation', 'Reporting'].map((t, i) => <span class={`chip${i === 0 ? ' lead-chip' : ''}`}>{t}</span>)}</div>
+      </div>
+      <div class="grid g3 rv" style="margin-top:44px">
+        {INSIGHTS.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3>{p.title}</h3><p>{p.dek}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="nl">
+    <div class="narrow center rv">
+      <h2 id="nl">One note a month. Worth reading.</h2>
+      <p class="lead">What changed in how clients find law firms, and what to do about it.</p>
+      <form class="form" method="post" action="/api/contact" data-form style="max-width:520px;margin:32px auto 0;grid-template-columns:1fr auto;align-items:end">
+        <input type="hidden" name="form" value="newsletter"><input type="hidden" name="_req" value="email"><input type="hidden" name="ts" value="">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div><label for="nle">Email</label><input id="nle" name="email" type="email" autocomplete="email" required></div>
+        <button class="pill" type="submit">Subscribe</button>
+        <p data-form-status aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Stage>

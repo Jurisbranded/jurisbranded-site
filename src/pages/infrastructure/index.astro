@@ -1,0 +1,57 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import LayerGrid from '../../components/stage/LayerGrid.astro';
+import Faq from '../../components/stage/Faq.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { FAQ } from '../../data/stage.mjs';
+---
+<Stage title="The Infrastructure | JurisBranded" description="Managed Brand Infrastructure: six layers that let a law firm's reputation be found, believed and chosen, built and run for one price.">
+  <PageHero eyebrow="The Infrastructure" title="Managed Brand Infrastructure." lead="Everything your firm's reputation lives in, built by us and run by us every week: the site, the visibility, the body of work, the reviews, the conversations and the reporting. It gains value the longer it runs." />
+
+  <section class="sec band" aria-labelledby="for">
+    <div class="narrow center rv">
+      <p class="eyebrow">Who it's for</p>
+      <h2 id="for">For firms that have already earned their seat at the table.</h2>
+      <p class="lead">Focused firms, usually ten to fifty attorneys, with a reputation built on years of good work. You don't need to be discovered. You need to be found, by the right people, every time they look.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="six">
+    <div class="wrap">
+      <div class="narrow center rv">
+        <p class="eyebrow">The six layers</p>
+        <h2 id="six">Found, believed, chosen.</h2>
+        <p class="lead">Each layer does one job. Together they work as one system.</p>
+      </div>
+      <LayerGrid />
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="feed">
+    <div class="narrow center rv">
+      <p class="eyebrow">How the parts feed each other</p>
+      <h2 id="feed">The website is the center. Everything else points to it.</h2>
+      <p class="lead">Authority gives Visibility something to rank. Reputation gives it something to show. Intake turns the attention into a conversation, and Intelligence tells every layer where to aim next. Pull one out and the rest work less well, which is why we don't sell them separately.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="price">
+    <div class="narrow center rv">
+      <p class="eyebrow">One price</p>
+      <h2 id="price">Everything in it. Nothing à la carte.</h2>
+      <p class="lead">One bundled price covers all six layers. We will never call you with an upsell. We are not the cheapest, and we say so up front.</p>
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="pq">
+    <div class="narrow rv">
+      <p class="eyebrow" id="pq">Proof</p>
+      <p class="quote">Decades with one firm. A partner once asked us to <em>"turn the internet off"</em> so they could catch up.</p>
+      <p class="cite">A Florida creditors' rights firm, client for decades. Name withheld pending permission.</p>
+    </div>
+  </section>
+
+  <Faq items={FAQ.slice(0, 5)} />
+  <Conversation heading="Which layer is your firm missing?" lead="Tell us what you have today and where it falls short. We'll tell you plainly what we'd build." />
+</Stage>

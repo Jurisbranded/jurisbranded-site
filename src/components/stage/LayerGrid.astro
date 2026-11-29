@@ -1,0 +1,14 @@
+---
+import { LAYERS } from '../../data/stage.mjs';
+---
+<div class="grid g3 layers rv" style="margin-top:56px">
+  {LAYERS.map((l, i) => (
+    <a class="card" href={`/infrastructure/${l.slug}/`}>
+      <span class="n">Layer {i + 1}</span>
+      <h3>{l.title}</h3>
+      <p>{l.does}</p>
+      <p class="caps">{l.caps.map(c => c.name).join(' · ')}</p>
+      <span class="go">See the {l.title.toLowerCase()} layer →</span>
+    </a>
+  ))}
+</div>

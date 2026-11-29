@@ -1,0 +1,46 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { CODE } from '../../data/stage.mjs';
+---
+<Stage title="About | JurisBranded" description="Why JurisBranded builds Managed Brand Infrastructure for law firms, and how we work.">
+  <PageHero eyebrow="About" title="Why we build infrastructure, not campaigns." lead="A law firm's reputation takes decades to build. It should live in something that lasts as long, and gets stronger every week, not in a campaign that ends when the budget does." />
+  <section class="sec band" aria-labelledby="f">
+    <div class="wrap founder rv">
+      <div class="portrait">Portrait of Jeff Folkersen<br><span class="wf">Pending: photo</span></div>
+      <div>
+        <p class="eyebrow">The founder</p>
+        <h2 id="f">Fifty years in. Still early.</h2>
+        <p class="lead">Jeff Folkersen has been building on the web since it began, from HotDog, one of the first visual web editors, to seventeen years running the retail systems behind HSN.</p>
+        <a class="textlink" href="/about/founder/">Jeff's story →</a>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="code" aria-labelledby="c">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">How we work</p>
+        <h2 id="c">The Code.</h2>
+        <p class="lead">Six rules, in writing, so you can hold us to them.</p>
+      </div>
+      <ol class="code rv">{CODE.map(c => <li><h3>{c.head}</h3><p>{c.body}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="w">
+    <div class="narrow rv">
+      <p class="eyebrow">Who does the work</p>
+      <h2 id="w">People, and the machinery they run.</h2>
+      <p class="lead">A small team led by Jeff, running our own servers, our own automation and our own AI. We say plainly where AI helps: research, drafts, video and the conversation on your site. People decide, review and answer for every word.</p>
+      <p style="margin-top:20px"><span class="wf">Pending: team members, if any are named</span></p>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="h">
+    <div class="narrow rv">
+      <p class="eyebrow">History</p>
+      <h2 id="h">From the first web editors to Managed Brand Infrastructure.</h2>
+      <p class="lead"><span class="wf">Pending: short timeline (HotDog, HSN, StudioHOF, Legal Brand Builders, JurisBranded)</span></p>
+    </div>
+  </section>
+  <Conversation heading="Ask us anything." />
+</Stage>

@@ -1,0 +1,54 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import AskBox from '../../components/stage/AskBox.astro';
+import { PRACTICES } from '../../data/stage.mjs';
+---
+<Stage title="Talk with us | JurisBranded" description="Start a conversation with JurisBranded: type it, say it, or call.">
+  <PageHero eyebrow="Talk with us" title="Start wherever you like." lead="Type it, say it, or pick up the phone. A real person reads every message, and the first conversation is with the founder, not a sales team.">
+    <div style="max-width:640px;margin-top:36px"><AskBox id="ask" label="In a perfect world, what were you hoping we could do for your firm?" placeholder="Type it in your own words." /></div>
+  </PageHero>
+  <section class="sec band" aria-labelledby="next">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">What happens next</p><h2 id="next">Three steps, no pressure.</h2></div>
+      <div class="next rv">
+        <div class="card"><h3>We read it</h3><p>A person reads what you wrote, the same day on business days.</p></div>
+        <div class="card"><h3>We look at your firm</h3><p>Your site, your visibility and your market, so the first conversation is about you.</p></div>
+        <div class="card"><h3>We talk</h3><p>Straight answers, including the ones you won't like. If we're not the right fit, we'll say so.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="ways">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Other ways in</p><h2 id="ways">Whatever you prefer.</h2></div>
+      <div class="contacts rv">
+        <div class="card"><h3>Call</h3><p><span class="wf">Pending: phone number</span></p></div>
+        <div class="card"><h3>Email</h3><p><span class="wf">Pending: email address</span></p></div>
+        <div class="card"><h3>Talk out loud</h3><p>Use the voice button in the box above to have a spoken conversation. It's AI, and every word is written out as you go.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec band" id="site" aria-labelledby="formh">
+    <div class="narrow rv">
+      <p class="eyebrow">Prefer a form?</p>
+      <h2 id="formh">Tell us about the firm. We'll look at your site first.</h2>
+      <form class="form" method="post" action="/api/contact" data-form>
+        <input type="hidden" name="form" value="talk"><input type="hidden" name="_req" value="name,firm,email"><input type="hidden" name="ts" value="">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name" required></div>
+        <div><label for="ff">Firm</label><input id="ff" name="firm" autocomplete="organization" required></div>
+        <div><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fp">Phone</label><input id="fp" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="full"><label for="fs">Firm website</label><input id="fs" name="site_url" type="url" placeholder="https://" autocomplete="url"></div>
+        <div><label for="fpr">Practice</label><select id="fpr" name="practice"><option value="">Choose one</option>{PRACTICES.map(p => <option>{p.title}</option>)}<option>Other</option></select></div>
+        <div><label for="fz">Attorneys</label><select id="fz" name="size"><option value="">Choose one</option><option>1 to 9</option><option>10 to 49</option><option>50 or more</option></select></div>
+        <div class="full"><label for="fm">Anything else?</label><textarea id="fm" name="message"></textarea></div>
+        <div class="full"><button class="pill" type="submit">Send</button></div>
+        <p data-form-status aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="off">
+    <div class="narrow center rv"><p class="eyebrow">Office</p><h2 id="off">St. Petersburg, Florida.</h2><p class="lead">Serving firms across Florida and beyond.</p></div>
+  </section>
+</Stage>

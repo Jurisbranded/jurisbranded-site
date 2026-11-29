@@ -1,0 +1,14 @@
+---
+// Closing conversation: every page ends here. Heading and lead vary so it never reads as the same form six times.
+import AskBox from './AskBox.astro';
+interface Props { heading?: string; lead?: string; band?: boolean; siteCheck?: boolean; }
+const { heading = "What's on your mind?", lead = "The thing that's working, the thing that isn't, or where you want the firm to be in five years.", band = true, siteCheck = true } = Astro.props;
+---
+<section class={`sec${band ? ' band' : ''}`} aria-labelledby="convo">
+  <div class="narrow center rv">
+    <h2 id="convo">{heading}</h2>
+    <p class="lead">{lead}</p>
+    <div style="max-width:640px;margin:40px auto 0"><AskBox /></div>
+    {siteCheck && <a class="alt" href="/talk/#site">Or see what we found on your firm's site →</a>}
+  </div>
+</section>

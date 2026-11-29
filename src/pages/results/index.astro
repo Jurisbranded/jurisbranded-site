@@ -1,0 +1,53 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+---
+<Stage title="Results | JurisBranded" description="Client stories from firms that run on Managed Brand Infrastructure.">
+  <PageHero eyebrow="Results" title="Proof, in plain numbers and plain words." lead="What firms looked like when we started, what we built, and what changed. Results vary; every firm and every market is different." />
+  <section class="pstrip" aria-label="Headline numbers">
+    <div class="wrap">
+      <div class="pcell"><div class="num">Decades</div><p>Our longest client relationship, still compounding.</p></div>
+      <div class="pcell"><div class="num">27 years</div><p>The client who stayed until the founder retired.</p></div>
+      <div class="pcell"><div class="num">[ # ]</div><p>Average mobile speed score across client sites.</p><span class="wf">Pending: PageSpeed</span></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="feat">
+    <div class="wrap grid g2 rv" style="gap:56px;align-items:start">
+      <div>
+        <p class="eyebrow">Featured story</p>
+        <h2 id="feat">A Florida creditors' rights firm, decades in.</h2>
+        <p class="lead">They show up for their work in every city across Florida, and a partner once asked us to "turn the internet off" so they could catch up.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="card"><h3>Where they were</h3><p><span class="wf">Pending: Jeff</span></p></div>
+        <div class="card"><h3>What we built</h3><p><span class="wf">Pending: Jeff</span></p></div>
+        <div class="card"><h3>What changed</h3><p><span class="wf">Pending: numbers and a partner's quote</span></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="stories">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">Client stories</p><h2 id="stories">By practice.</h2></div>
+      <div class="grid g3 rv" style="margin-top:44px">
+        {['Creditors\' rights', 'Business law', 'Family law'].map(t => <div class="card"><p class="eyebrow" style="margin-bottom:10px">{t}</p><h3>Client story</h3><p>Where they were, what we built, what changed, and a quote.</p><span class="wf">Pending: story</span></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="ba">
+    <div class="narrow center rv">
+      <p class="eyebrow">Before and after</p>
+      <h2 id="ba">The old site, and the one we built.</h2>
+      <p class="lead"><span class="wf">Pending: side-by-side screenshots and speed scores</span></p>
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="rep">
+    <div class="narrow center rv">
+      <p class="eyebrow">How we report</p>
+      <h2 id="rep">A real weekly report, names removed.</h2>
+      <p class="lead">What was done, where it went, how things moved. This is what lands in your inbox every week.</p>
+      <p style="margin-top:20px"><span class="wf">Pending: redacted sample report</span></p>
+    </div>
+  </section>
+  <Conversation heading="What would you want your story to say?" band={false} />
+</Stage>

@@ -1,0 +1,110 @@
+---
+// STAGE layout for the new arc (Managed Brand Infrastructure, guided by Google Antigravity).
+// Light sections, one idea per screen, scroll reveal. Shared menu, footer, chat panel and film player.
+import '../styles/stage.css';
+import { NAV, LAYERS, PRACTICES } from '../data/stage.mjs';
+
+interface Props { title: string; description: string; home?: boolean; }
+const { title, description, home = false } = Astro.props;
+const kids = (c: unknown) => c === 'layers'
+  ? LAYERS.map(x => ({ label: x.title, href: `/infrastructure/${x.slug}/` }))
+  : c === 'practices'
+    ? [...PRACTICES.map(x => ({ label: x.title, href: `/who-we-serve/${x.slug}/` })), { label: 'For your marketing team', href: '/who-we-serve/marketing-team/' }]
+    : (c as { label: string; href: string }[] | undefined);
+const nav = NAV.map(n => ({ ...n, kids: kids(n.children) }));
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content="/media/stage/jb-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="/" aria-label="JurisBranded home"><img src="/media/stage/jb-goat.webp" width="222" height="192" alt=""><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
+  <nav class="links" aria-label="Main">
+    {nav.map(n => (
+      <div class="mi">
+        <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+        {n.kids && <div class="dd"><div class="ddin">{n.kids.map(k => <a href={k.href}>{k.label}</a>)}</div></div>}
+      </div>
+    ))}
+  </nav>
+  <div class="navr">
+    <a class="pill small" href="/talk/">Talk with us</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    {nav.map(n => (
+      <div class="mgroup"><a class="mtop" href={n.href}>{n.label}</a>
+        {n.kids && <div class="msub">{n.kids.map(k => <a href={k.href}>{k.label}</a>)}</div>}
+      </div>
+    ))}
+  </nav>
+  <a class="pill mcta" href="/talk/">Talk with us</a>
+</div>
+
+<main id="main" class={home ? 'home' : 'inner'}><slot /></main>
+
+<footer>
+  <div class="foot">
+    <div><a class="brand" href="/"><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
+      <p style="margin-top:12px;max-width:320px">Managed Brand Infrastructure for law firms. St. Petersburg, Florida.</p></div>
+    <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a></div>
+    <div><h4>Who we serve</h4>{PRACTICES.slice(0, 4).map(p => <a href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a href="/who-we-serve/">All practices</a></div>
+    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
+  </div>
+  <p class="fine">© JurisBranded, Inc. Stage site, not for distribution.</p>
+</footer>
+
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="JurisBranded film">
+  <button class="film-x" id="filmClose" aria-label="Close film">×</button>
+  <video id="filmVid" src="/media/stage/jb-film.mp4" poster="/media/stage/jb-poster.jpg" controls playsinline preload="none"></video>
+</div>
+<div class="chat" id="chat" role="dialog" aria-label="Conversation" aria-modal="false">
+  <button type="button" class="chat-x" aria-label="Close conversation" title="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="log" aria-live="polite"></div>
+  <p class="vh" id="voiceStatus" aria-live="polite"></p>
+  <input type="text" placeholder="Keep going…" aria-label="Your message">
+</div>
+<script is:inline src="/js/stage.js"></script>
+<script is:inline>
+/* Mobile menu */
+(() => {
+  const b = document.querySelector('.burger'), m = document.getElementById('mmenu');
+  const set = open => { b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    m.hidden = !open; document.body.classList.toggle('menu-open', open); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+})();
+/* Film player: any [data-film] button opens it */
+(() => {
+  const film = document.getElementById('film'), vid = document.getElementById('filmVid');
+  const loop = document.getElementById('stageLoop'); let opener = null;
+  const close = () => { vid.pause(); film.classList.remove('open'); if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) loop.play().catch(() => {}); opener?.focus(); };
+  document.querySelectorAll('[data-film]').forEach(b => b.addEventListener('click', () => {
+    opener = b; loop?.pause(); film.classList.add('open'); vid.currentTime = 0; vid.play().catch(() => {}); document.getElementById('filmClose').focus();
+  }));
+  document.getElementById('filmClose').addEventListener('click', close);
+  film.addEventListener('click', e => { if (e.target === film) close(); });
+  vid.addEventListener('ended', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && film.classList.contains('open')) close(); });
+})();
+</script>
+<slot name="scripts" />
+</body>
+</html>

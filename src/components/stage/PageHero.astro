@@ -1,0 +1,13 @@
+---
+interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: { label: string; href: string }[]; }
+const { eyebrow, title, lead, crumbs } = Astro.props;
+---
+<section class="phero">
+  <div class="narrow">
+    {crumbs && <p class="crumbs">{crumbs.map((c, i) => <>{i > 0 && ' / '}<a href={c.href}>{c.label}</a></>)}</p>}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

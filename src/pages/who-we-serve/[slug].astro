@@ -1,0 +1,43 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { PRACTICES, LAYERS } from '../../data/stage.mjs';
+export function getStaticPaths() { return PRACTICES.map(p => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+---
+<Stage title={`${p.title} firms | Who we serve | JurisBranded`} description={`Managed Brand Infrastructure for ${p.title.toLowerCase()} firms. ${p.lead}`}>
+  <PageHero crumbs={[{ label: 'Who we serve', href: '/who-we-serve/' }]} eyebrow="Who we serve" title={`For ${p.title.toLowerCase()} firms.`} lead={p.lead} />
+  <section class="sec band" aria-labelledby="look">
+    <div class="narrow rv">
+      <p class="eyebrow">What they look for</p>
+      <h2 id="look">What clients and referrers in {p.title.toLowerCase()} look for before they call.</h2>
+      <p class="lead"><span class="wf">Pending: research brief for this practice (searches, AI questions, referral sources)</span></p>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="build">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">What we build</p>
+        <h2 id="build">All six layers, aimed at your practice.</h2>
+      </div>
+      <div class="caplist rv">
+        {LAYERS.map(l => (
+          <div class="cap">
+            <h3><a href={`/infrastructure/${l.slug}/`}>{l.title}</a></h3>
+            <div><span class="lbl">Does</span><p>{l.does}</p></div>
+            <div><span class="lbl">Includes</span><p>{l.caps.map(c => c.name).join(', ')}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="pp">
+    <div class="narrow rv">
+      <p class="eyebrow" id="pp">Proof</p>
+      <p class="quote">A {p.title.toLowerCase()} firm that runs on it.</p>
+      <p class="cite"><span class="wf">Pending: client example in this practice</span></p>
+    </div>
+  </section>
+  <Conversation heading={`Tell us about your ${p.title.toLowerCase()} practice.`} band={false} />
+</Stage>

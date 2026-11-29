@@ -1,4 +1,4 @@
-// STAGE site data (new arc: Managed Brand Infrastructure). One place for the menu, the six layers,
+// STAGE site data (new arc: Managed Brand Infrastructure). One place for the menu, the seven layers,
 // the practice areas and the shared FAQ, so every page reads from the same facts.
 // Facts marked PENDING in page copy are waiting on Jeff; see the "Site Arc and Page Skeleton" doc.
 
@@ -15,6 +15,19 @@ export const NAV = [
 ];
 
 export const LAYERS = [
+  {
+    slug: 'brand', title: 'Brand', does: 'Defines what the firm stands for, and how it sounds and looks.',
+    lead: 'Before anything is built or published, the firm needs a clear answer to why it is worth choosing. This layer finds that answer and gives it a voice, a look and a sound that every other layer carries.',
+    caps: [
+      { name: 'Positioning', we: 'Study where the firm stands in its market and define what sets it apart.', you: 'A few honest conversations about where the firm is going.' },
+      { name: 'Firm and attorney identity', we: 'Shape how the firm and each attorney are presented, so they read as one firm.', you: 'Approve the direction.' },
+      { name: 'Voice and messaging', we: 'Write the firm\'s voice down, so every page, post and email sounds like you.', you: 'Tell us when something doesn\'t sound like you.' },
+      { name: 'Visual identity', we: 'Refine or create the logo, colors, type and photography that carry the reputation.', you: 'Approve the design.' },
+      { name: 'Video and the signature film', we: 'Produce the firm\'s film and short videos from its work.', you: 'Approve each one.' },
+      { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Tell us what the firm sounds like.' },
+    ],
+    feeds: 'Brand comes first because everything else carries it. The site expresses it, Authority speaks in its voice, Reputation proves it.',
+  },
   {
     slug: 'foundation', title: 'Foundation', does: 'Gives the reputation a home the firm owns.',
     lead: 'Everything else points here. A site that is fast on every phone, secure, compliant and kept current, so the first impression matches the reputation you have earned.',
@@ -45,11 +58,9 @@ export const LAYERS = [
     caps: [
       { name: 'Publishing', we: 'Research and write substantive articles every week, in your firm\'s voice.', you: 'Review when you want to. Nothing goes live without your yes.' },
       { name: 'Your firm\'s book', we: 'Turn the firm\'s knowledge into a professionally written book in its name.', you: 'A few conversations, and approval of the manuscript.' },
-      { name: 'Video and the signature film', we: 'Produce the firm\'s film and short videos from its work.', you: 'Approve each one.' },
       { name: 'Podcasts', we: 'Produce a show that puts your attorneys\' expertise in people\'s ears.', you: 'Show up and talk about what you know.' },
       { name: 'Webinars', we: 'Plan, promote and run webinars for clients and referrers.', you: 'Present, if you like.' },
       { name: 'Press', we: 'Write and place releases when the firm has news worth telling.', you: 'Approve each release.' },
-      { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Tell us what the firm sounds like.' },
     ],
     feeds: 'Every piece feeds the rest: search ranks it, social carries it, email delivers it, the weekly report counts it.',
   },
@@ -113,7 +124,7 @@ export const INSIGHTS = [
 // The Code: how we work, in writing (adapted from the first build for the new arc).
 export const CODE = [
   { head: 'We report in plain English.', body: 'Every week: what was done, where it went, and what it did. Written to be read aloud to the partners.' },
-  { head: 'One price. Everything in it.', body: 'All six layers. We will never call you with an upsell.' },
+  { head: 'One price. Everything in it.', body: 'All seven layers. We will never call you with an upsell.' },
   { head: 'We are not the cheapest.', body: 'We are built to be the last firm you hire for this. Our longest client stayed twenty-seven years and left only to retire.' },
   { head: 'Nothing goes live without your yes.', body: 'Every article, post, video and page passes your approval first. Your name, your license, your call.' },
   { head: 'We own our machinery.', body: 'Our servers, our automation, our AI. When a platform changes the rules, you never notice.' },

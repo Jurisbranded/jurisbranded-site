@@ -8,7 +8,7 @@ export function getStaticPaths() { return PRACTICES.map(p => ({ params: { slug: 
 const { p } = Astro.props;
 const d = PRACTICE_DETAIL[p.slug];
 ---
-<Stage title={`${p.title} firms | Who we serve | JurisBranded`} description={`Managed Brand Infrastructure for ${p.title.toLowerCase()} firms. ${p.lead}`}>
+<Stage title={`Marketing for ${p.title} Law Firms | Websites, SEO & Branding | JurisBranded`} description={`Law firm marketing for ${p.title.toLowerCase()} firms: websites, SEO, branding, publishing and reviews aimed at your practice. ${p.lead}`}>
   <PageHero crumbs={[{ label: 'Who we serve', href: '/who-we-serve/' }]} eyebrow="Who we serve" title={`For ${p.title.toLowerCase()} firms.`} lead={p.lead} />
   <section class="sec band" aria-labelledby="look">
     <div class="narrow rv">

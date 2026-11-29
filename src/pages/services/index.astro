@@ -1,0 +1,49 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { SERVICES } from '../../data/services.mjs';
+import { LAYERS } from '../../data/stage.mjs';
+const groups = [
+  ...LAYERS.map(l => ({ title: l.title, slug: l.slug, items: SERVICES.filter(s => s.layer === l.slug) })).filter(g => g.items.length),
+];
+const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Law firm marketing services', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `https://jurisbranded.com/services/${s.slug}/` })) };
+---
+<Stage title="Law Firm Marketing Services: Websites, SEO, Branding, Video & More | JurisBranded" description="Every law firm marketing service you would shop for separately, from website design and SEO to video, podcasts, PR and a book, run as one system for one price.">
+  <PageHero eyebrow="Services" title="Every law firm marketing service. One system." lead="Website design, SEO, branding, video, podcasts, PR, social, intake and a book with your name on it. Here is everything firms usually shop for separately, and how it works when one team runs all of it." />
+  <section class="sec band" aria-labelledby="all">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">All services</p>
+        <h2 id="all">Shop by name. Buy the whole system.</h2>
+        <p class="lead">You probably searched for one of these. Every one is included, for one price, because each works better with the others running.</p>
+      </div>
+      <div class="svcgroups rv">
+        {groups.map(g => (
+          <div class="svcgroup">
+            <p class="eyebrow"><a href={`/infrastructure/${g.slug}/`}>{g.title} layer</a></p>
+            <div class="grid g3">
+              {g.items.map(s => <a class="card svc" href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.lead}</p><span class="go">{s.name} →</span></a>)}
+            </div>
+          </div>
+        ))}
+        <div class="svcgroup">
+          <p class="eyebrow">All seven layers</p>
+          <div class="grid g3">
+            {SERVICES.filter(s => !s.layer).map(s => <a class="card svc" href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.lead}</p><span class="go">{s.name} →</span></a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="why">
+    <div class="narrow center rv">
+      <p class="eyebrow">Why one system</p>
+      <h2 id="why">Twelve vendors, twelve invoices, zero compounding.</h2>
+      <p class="lead">Buy these services separately and each one starts from scratch. Run them together and every piece feeds the next: the article becomes the video, the video becomes the post, the post brings the review, the review lifts the search. That is Managed Brand Infrastructure.</p>
+      <a class="textlink" href="/infrastructure/">See how the seven layers fit together →</a>
+    </div>
+  </section>
+  <Conversation heading="Which one brought you here?" lead="Tell us what you were looking for. We'll tell you what else it needs to really work." />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Stage>

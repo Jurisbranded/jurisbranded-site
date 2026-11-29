@@ -4,6 +4,7 @@
 
 export const NAV = [
   { label: 'The Infrastructure', href: '/infrastructure/', children: 'layers' },
+  { label: 'Services', href: '/services/', children: 'services' },
   { label: 'Who we serve', href: '/who-we-serve/', children: 'practices' },
   { label: 'Results', href: '/results/' },
   { label: 'Blog', href: '/blog/', children: [

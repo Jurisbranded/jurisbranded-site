@@ -4,11 +4,14 @@
 import '../styles/stage.css';
 import { NAV, LAYERS, PRACTICES } from '../data/stage.mjs';
 import { CONTACT } from '../data/stage-more.mjs';
+import { SERVICES } from '../data/services.mjs';
 
 interface Props { title: string; description: string; home?: boolean; }
 const { title, description, home = false } = Astro.props;
 const kids = (c: unknown) => c === 'layers'
   ? [...LAYERS.map(x => ({ label: x.title, href: `/infrastructure/${x.slug}/` })), { label: 'How it works', href: '/how-it-works/' }]
+  : c === 'services'
+    ? [...SERVICES.map(x => ({ label: x.name, href: `/services/${x.slug}/` })), { label: 'All services', href: '/services/' }]
   : c === 'practices'
     ? [...PRACTICES.map(x => ({ label: x.title, href: `/who-we-serve/${x.slug}/` })), { label: 'For your marketing team', href: '/who-we-serve/marketing-team/' }]
     : (c as { label: string; href: string }[] | undefined);
@@ -27,6 +30,9 @@ const path = Astro.url.pathname;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content="/media/stage/jb-poster.jpg">
+<meta property="og:image:alt" content="JurisBranded: law firm marketing, websites and SEO run as Managed Brand Infrastructure">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -67,6 +73,7 @@ const path = Astro.url.pathname;
       <p style="margin-top:12px;max-width:320px">Managed Brand Infrastructure for law firms. St. Petersburg, Florida.</p>
       <p style="margin-top:12px"><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p></div>
     <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a><a href="/how-it-works/">How it works</a></div>
+    <div><h4>Services</h4>{SERVICES.slice(0, 7).map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}<a href="/services/">All services</a></div>
     <div><h4>Who we serve</h4>{PRACTICES.slice(0, 4).map(p => <a href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a href="/who-we-serve/">All practices</a></div>
     <div><h4>Firm</h4><a href="/results/">Results</a><a href="/blog/">Blog</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/about/tanngrisnir/">Tanngrisnir's story</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
   </div>

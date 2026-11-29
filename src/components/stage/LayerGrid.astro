@@ -1,6 +1,7 @@
 ---
 // The seven layers as glass tiles on the dawn field (glass after the CGH bento and the Kass hero panel).
 import { LAYERS } from '../../data/stage.mjs';
+import { SERVICES } from '../../data/services.mjs';
 const ICONS: Record<string, string> = {
   brand: '<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/>',
   foundation: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2.5 10L12 3.5 21.5 10"/>',
@@ -28,4 +29,8 @@ const ICONS: Record<string, string> = {
     <p>Nothing à la carte, no upsells. You see every piece a month ahead, and the say on all of it is yours.</p>
     <span class="go">Talk with us →</span>
   </a>
+</div>
+<div class="svcchips rv">
+  <p class="eyebrow">Looking for something specific?</p>
+  <div class="chips">{SERVICES.map(s => <a class="chip" href={`/services/${s.slug}/`}>{s.name}</a>)}</div>
 </div>

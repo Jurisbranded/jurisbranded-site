@@ -1,0 +1,63 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { SERVICES } from '../../data/services.mjs';
+import { LAYERS } from '../../data/stage.mjs';
+export function getStaticPaths() { return SERVICES.map(s => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const layer = LAYERS.find(l => l.slug === s.layer);
+const related = s.related.map((r: string) => SERVICES.find(x => x.slug === r)).filter(Boolean);
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.desc, areaServed: 'US',
+    provider: { '@type': 'Organization', name: 'JurisBranded', url: 'https://jurisbranded.com/' }, audience: { '@type': 'Audience', audienceType: 'Law firms' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Services', item: 'https://jurisbranded.com/services/' },
+    { '@type': 'ListItem', position: 2, name: s.name, item: `https://jurisbranded.com/services/${s.slug}/` } ] },
+];
+---
+<Stage title={s.seoTitle} description={s.desc}>
+  <PageHero crumbs={[{ label: 'Services', href: '/services/' }]} eyebrow={s.name} title={s.h1} lead={s.lead} />
+
+  <section class="sec band" aria-labelledby="diff">
+    <div class="wrap grid g2 rv" style="gap:48px;align-items:start">
+      <div class="card"><p class="eyebrow">What firms usually get</p><p class="lead" style="margin-top:12px">{s.usual}</p></div>
+      <div class="card svc-ours"><p class="eyebrow">What you get from us</p><h2 id="diff" style="margin-top:10px;font-size:clamp(26px,2.6vw,32px)">{s.name}, done as infrastructure.</h2><p class="lead" style="margin-top:12px">{s.ours}</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="inc">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">What's included</p><h2 id="inc">{s.name}, the way it should work.</h2></div>
+      <div class="grid g2 rv" style="margin-top:40px">
+        {s.includes.map((x: any) => <div class="card"><h3>{x.h}</h3><p>{x.p}</p></div>)}
+      </div>
+      <p class="wink rv">{s.wink}</p>
+    </div>
+  </section>
+
+  <section class="sec dawnfield" aria-labelledby="sys">
+    <div class="narrow center rv">
+      <p class="eyebrow">Part of something bigger</p>
+      <h2 id="sys">{layer ? `${s.name} lives in the ${layer.title} layer.` : 'This is all seven layers at once.'}</h2>
+      <p class="lead">{layer ? layer.feeds : 'Brand, Foundation, Visibility, Authority, Reputation, Intake and Intelligence, run as one system for one price.'} Everything on this page is included in one bundled price, alongside every other layer.</p>
+      <div class="chips">
+        {layer && <a class="chip" href={`/infrastructure/${layer.slug}/`}>The {layer.title} layer</a>}
+        {related.map((r: any) => <a class="chip" href={`/services/${r.slug}/`}>{r.name}</a>)}
+        <a class="chip" href="/services/">All services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="faqh">
+    <div class="narrow rv">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faqh">{s.name}: straight answers.</h2>
+      <div class="faq">{s.faq.map((f: any) => <details><summary>{f.q}</summary><p class="ans">{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <Conversation heading={`Tell us what you want from ${s.name.toLowerCase()}.`} band={false} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Stage>

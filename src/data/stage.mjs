@@ -98,7 +98,7 @@ export const LAYERS = [
 ];
 
 export const PRACTICES = [
-  { slug: 'creditors-rights', title: 'Creditors\' rights', lead: 'Creditors\' rights is our longest-running practice. One firm has been with us for decades.' },
+  { slug: 'creditors-rights', title: 'Creditors\' rights', lead: 'Creditors\' rights is our longest-running practice. One firm has been with us for thirty years.' },
   { slug: 'business-law', title: 'Business law', lead: 'Business owners and general counsel do their homework before they call. What they find shapes the first conversation.' },
   { slug: 'construction', title: 'Construction', lead: 'Contractors, owners and sureties look for counsel who already speak the language of the job site.' },
   { slug: 'oil-and-gas', title: 'Oil and gas', lead: 'Operators and landowners look for firms that know the field, the leases and the regulators.' },

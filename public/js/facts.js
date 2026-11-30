@@ -25,6 +25,8 @@
     card.querySelector('.ft-a').textContent = f.a;
     card.querySelector('.ft-b').textContent = f.body;
     var a = card.querySelector('.ft-src a'); a.textContent = f.src; a.href = f.url;
+    var s2 = card.querySelector('.ft-src2'), a2 = s2.querySelector('a');
+    s2.hidden = !f.src2; a2.textContent = f.src2 || ''; a2.href = f.url2 || '#';
   }
   function draw() {
     cards.forEach(function (c) { fill(c, pool[order[cursor % order.length]]); cursor++; });

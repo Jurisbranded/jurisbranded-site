@@ -30,11 +30,13 @@ export const FACTOIDS = [
     url: 'https://www.americanbar.org/groups/law_practice/resources/tech-report/2023/2023-websites-and-marketing-techreport/',
   },
   {
-    q: 'Can a website really bring in a client on its own?',
-    a: 'At 35% of firms, it already has.',
-    body: '35% of lawyers reported a client retaining their firm directly through its website, up from 25% the year before.',
-    src: 'American Bar Association, 2023 Websites & Marketing TechReport',
-    url: 'https://www.americanbar.org/groups/law_practice/resources/tech-report/2023/2023-websites-and-marketing-techreport/',
+    q: 'Where do most clients really come from?',
+    a: 'A referral. 62% ask friends or family first.',
+    body: 'Only 37% start with a search engine. Then 61% of the people who get a referral look the attorney up anyway. Your site does not have to close the deal. It has to confirm what they were already told.',
+    src: 'Clio, Legal Trends Report 2017',
+    url: 'https://www.legalevolution.org/wp-content/uploads/sites/262/2020/03/2017-Legal-Trends-Report.pdf',
+    src2: 'Martindale-Avvo, Understanding the Legal Consumer, 2024',
+    url2: 'https://www.martindale-avvo.com/academy/research/understanding-the-legal-consumer-2024/',
   },
   {
     q: 'Can prospects book a consultation on most law firm websites?',

@@ -85,7 +85,7 @@ import { FACTOIDS } from '../data/factoids.mjs';
                   <p class="ft-bq">{f.q}</p>
                   <p class="ft-a">{f.a}</p>
                   <p class="ft-b">{f.body}</p>
-                  <p class="ft-src">Source: <a href={f.url} target="_blank" rel="noopener">{f.src}</a></p>
+                  <p class="ft-src">Source: <a href={f.url} target="_blank" rel="noopener">{f.src}</a><span class="ft-src2" hidden={!f.src2}>; <a href={f.url2 || '#'} target="_blank" rel="noopener">{f.src2}</a></span></p>
                   <button class="ft-back-btn" type="button">Turn back</button>
                 </div>
               </div>

@@ -3,7 +3,8 @@
 // Light sections, one idea per screen, scroll reveal. Shared menu, footer, chat panel and film player.
 import '../styles/stage.css';
 import { NAV, LAYERS, PRACTICES } from '../data/stage.mjs';
-import { CONTACT } from '../data/stage-more.mjs';
+import { CONTACT, SOCIAL } from '../data/stage-more.mjs';
+import AskBox from '../components/stage/AskBox.astro';
 import { SERVICES } from '../data/services.mjs';
 
 interface Props { title: string; description: string; home?: boolean; }
@@ -39,6 +40,18 @@ const path = Astro.url.pathname;
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="decks">
+<div class="ribbon" role="region" aria-label="Contact JurisBranded">
+  <div class="rib-l">
+    <a href={`tel:${CONTACT.tel}`} class="rib-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.8.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>{CONTACT.phone}</span></a>
+    <a href={`mailto:${CONTACT.hello}`} class="rib-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><span class="rib-mail">{CONTACT.hello}</span></a>
+  </div>
+  <div class="rib-r">
+    <span class="rib-soc">{SOCIAL.map(x => <a href={x.url || '#'} aria-label={x.url ? `JurisBranded on ${x.name}` : `${x.name} (link pending)`} title={x.url ? x.name : `${x.name}: link pending`} data-pending={x.url ? undefined : ''} target={x.url ? '_blank' : undefined} rel={x.url ? 'noopener' : undefined}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.d}/></svg></a>)}</span>
+    <button type="button" class="rib-a rib-btn" data-chat><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button>
+    <button type="button" class="rib-a rib-btn" data-drawer aria-controls="drawer" aria-expanded="false"><span>Contact</span></button>
+  </div>
+</div>
 <header class="nav">
   <a class="brand" href="/" aria-label="JurisBranded home"><img src="/media/stage/jb-goat.webp" width="222" height="192" alt=""><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
   <nav class="links" aria-label="Main">
@@ -54,6 +67,7 @@ const path = Astro.url.pathname;
     <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
+</div>
 <div class="mmenu" id="mmenu" hidden>
   <nav aria-label="Mobile">
     {nav.map(n => (
@@ -75,11 +89,38 @@ const path = Astro.url.pathname;
     <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a><a href="/how-it-works/">How it works</a></div>
     <div><h4>Services</h4>{SERVICES.slice(0, 7).map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}<a href="/services/">All services</a></div>
     <div><h4>Who we serve</h4>{PRACTICES.slice(0, 4).map(p => <a href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a href="/who-we-serve/">All practices</a></div>
-    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/blog/">Blog</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/about/tanngrisnir/">Tanngrisnir's story</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a></div>
+    <div><h4>Firm</h4><a href="/results/">Results</a><a href="/blog/">Blog</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/about/tanngrisnir/">Tanngrisnir's story</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a><a href="/privacy-center/ai/">How we use AI</a></div>
   </div>
   <p class="fine">© JurisBranded, Inc. Stage site, not for distribution.</p>
 </footer>
 
+<button type="button" class="edge-tab" data-drawer aria-controls="drawer" aria-expanded="false">Contact</button>
+<div class="drawer-veil" data-drawer-close hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h" hidden>
+  <button type="button" class="drawer-x" data-drawer-close aria-label="Close contact panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="eyebrow">Reach us your way</p>
+  <h2 id="drawer-h">Talk with JurisBranded</h2>
+  <div class="dr-contacts">
+    <a href={`tel:${CONTACT.tel}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.8.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{CONTACT.phone}</a>
+    <a href={`mailto:${CONTACT.hello}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>{CONTACT.hello}</a>
+  </div>
+  <div class="dr-soc">{SOCIAL.map(x => <a href={x.url || '#'} aria-label={x.url ? `JurisBranded on ${x.name}` : `${x.name} (link pending)`} title={x.url ? x.name : `${x.name}: link pending`} data-pending={x.url ? undefined : ''}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.d}/></svg></a>)}</div>
+  <h3>Chat now</h3>
+  <AskBox id="drawerAsk" placeholder="Ask anything. A real person reads every one." />
+  <h3>Or send a note</h3>
+  <form class="form dr-form" method="post" action="/api/contact" data-form>
+    <input type="hidden" name="form" value="drawer"><input type="hidden" name="_req" value="name,email"><input type="hidden" name="ts" value="">
+    <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="full"><label for="dn">Your name</label><input id="dn" name="name" autocomplete="name" required></div>
+    <div><label for="dfirm">Firm</label><input id="dfirm" name="firm" autocomplete="organization"></div>
+    <div><label for="dp">Phone</label><input id="dp" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="full"><label for="de">Email</label><input id="de" name="email" type="email" autocomplete="email" required></div>
+    <div class="full"><label for="dm">How can we help?</label><textarea id="dm" name="message" rows="3"></textarea></div>
+    <div class="full"><button class="pill" type="submit">Send</button></div>
+    <p data-form-status aria-live="polite"></p>
+  </form>
+  <p class="dr-fine">We answer within one business day. See our <a href="/privacy-center/">Privacy Center</a>.</p>
+</aside>
 <div class="film" id="film" role="dialog" aria-modal="true" aria-label="JurisBranded film">
   <button class="film-x" id="filmClose" aria-label="Close film">×</button>
   <video id="filmVid" src="/media/stage/jb-film.mp4" poster="/media/stage/jb-poster.jpg" controls playsinline preload="none"></video>
@@ -92,10 +133,23 @@ const path = Astro.url.pathname;
 </div>
 <script is:inline src="/js/stage.js"></script>
 <script is:inline>
+/* Contact drawer: ribbon "Contact" and the edge tab open it */
+(() => {
+  const d = document.getElementById('drawer'), veil = document.querySelector('.drawer-veil'); let opener = null;
+  const set = (open, refocus = true) => { d.hidden = veil.hidden = !open; requestAnimationFrame(() => d.classList.toggle('open', open));
+    document.querySelectorAll('[data-drawer]').forEach(b => b.setAttribute('aria-expanded', open));
+    document.body.classList.toggle('drawer-open', open);
+    if (open) d.querySelector('.drawer-x').focus(); else if (refocus) opener?.focus(); };
+  document.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', () => { opener = b; set(true); }));
+  document.querySelectorAll('[data-drawer-close]').forEach(b => b.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) set(false); });
+  d.querySelector('.askForm')?.addEventListener('submit', () => set(false, false));
+  document.querySelectorAll('[data-pending]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+})();
 /* Mobile menu */
 (() => {
   const b = document.querySelector('.burger'), m = document.getElementById('mmenu');
-  const set = open => { b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  const set = (open, refocus = true) => { b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     m.hidden = !open; document.body.classList.toggle('menu-open', open); };
   b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });

@@ -1,0 +1,36 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+const M = 'support@jurisbranded.com';
+const mail = (s: string) => `mailto:${M}?subject=${encodeURIComponent(s)}`;
+const groups = [
+  { h: 'How we use AI', p: 'Openly, and always managed by people.', tiles: [
+    { href: '/privacy-center/ai/', t: 'How we use AI', s: 'Where AI helps, what people always do, and what AI never does here', feat: true } ] },
+  { h: 'Our policies', p: 'One privacy policy and one cookie policy apply to everyone, wherever you are.', tiles: [
+    { href: '/privacy-center/privacy-policy/', t: 'Privacy Policy', s: 'What we collect, including texts and chats, and why' },
+    { href: '/privacy-center/cookie-policy/', t: 'Cookie Policy', s: 'The cookies this site uses and how to control them' },
+    { href: '/privacy-center/opt-out-preferences/', t: 'Opt-Out Preferences', s: 'We do not sell or share your information' } ] },
+  { h: 'Notices', p: 'Who we are and the terms we work under.', tiles: [
+    { href: '/privacy-center/disclaimer/', t: 'Disclaimer', s: 'A marketing company, not a law firm' },
+    { href: '/privacy-center/terms-and-conditions/', t: 'Terms and Conditions', s: 'Including our text-message terms' },
+    { href: '/privacy-center/imprint/', t: 'Imprint', s: 'Who is responsible for this site' },
+    { href: '/privacy-center/media-credits/', t: 'Media Credits', s: 'Where our imagery, film and narration come from' } ] },
+];
+const rights = ['Forget me', 'Request my data', 'Correct my data', 'Unsubscribe', 'Delete my chat messages', 'DMCA notice', 'Ask our privacy team'];
+---
+<Stage title="Privacy Center | JurisBranded" description="The JurisBranded Privacy Center: our policies, your privacy choices, our notices, and an open account of how we use AI.">
+  <PageHero eyebrow="Privacy Center" title="Your information, handled the way we would want ours handled." lead="Everything about how this site, our email, our booking calendar, our texts and our social conversations treat your information, in one place. Plus an honest account of how we use AI." />
+  <section class="sec" style="padding-top:0">
+    <div class="narrow legal">
+      {groups.map(g => (<>
+        <h2>{g.h}</h2><p>{g.p}</p>
+        <div class="pc-grid">{g.tiles.map(x => <a class={x.feat ? 'pc-tile feat' : 'pc-tile'} href={x.href}><strong>{x.t}</strong><span>{x.s}</span></a>)}</div>
+      </>))}
+      <h2>Exercise your privacy rights</h2>
+      <p>Each button opens an email to our privacy team. Tell us your name and what you need, and we answer within 30 days.</p>
+      <div class="pc-btns">{rights.map(r => <a class="pill ghost small" href={mail(r)}>{r}</a>)}</div>
+      <p style="margin-top:24px">Texting us? Reply STOP to any text to stop receiving messages, or HELP for help.</p>
+      <p class="jb-pc-updated" style="margin-top:24px">JurisBranded is a brand of HOF, Inc., together with Legal Brand Builders, Local Legal Marketing, StudioHOF and Be The 20. St. Petersburg, Florida.</p>
+    </div>
+  </section>
+</Stage>

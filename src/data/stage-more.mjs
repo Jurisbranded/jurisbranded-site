@@ -2,7 +2,15 @@
 // the history line and the first Insights articles. Written in the JurisBranded voice:
 // second person, plain, steady, no hype, no invented numbers.
 
-export const CONTACT = { phone: '(727) 607-0123', tel: '+17276070123', email: 'support@jurisbranded.com', city: 'St. Petersburg, Florida' };
+export const CONTACT = { phone: '(727) 607-0123', tel: '+17276070123', email: 'support@jurisbranded.com', hello: 'hello@jurisbranded.com', city: 'St. Petersburg, Florida' };
+// Social profiles for the ribbon and drawer. Empty url = link pending (shown, marked pending).
+export const SOCIAL = [
+  { name: 'LinkedIn', url: '', d: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z' },
+  { name: 'Facebook', url: '', d: 'M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.5 2 14.3 2 11.7 2 10 3.6 10 6.4v2.1H7.3v3.7H10V22h4v-9.8h2.8l.4-3.7z' },
+  { name: 'Instagram', url: '', d: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .06 2.7.12 4 1.4 4.1 4.1.05 1 .06 1.3.06 4s0 3-.06 4c-.12 2.7-1.4 4-4.1 4.1-1 .05-1.3.06-4 .06s-3 0-4-.06c-2.7-.12-4-1.4-4.1-4.1C3.8 15 3.8 14.7 3.8 12s0-3 .06-4C4 5.3 5.3 4 8 3.9c1-.05 1.3-.06 4-.06z' },
+  { name: 'YouTube', url: '', d: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z' },
+  { name: 'TikTok', url: '', d: 'M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z' },
+];
 
 // What a typical month looks like in each layer. Illustrative, not a client claim.
 export const LAYER_EXAMPLE = {

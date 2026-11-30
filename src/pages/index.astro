@@ -31,6 +31,7 @@ import { ARTICLES } from '../data/stage-more.mjs';
     </section>
 <!-- SIGNATURE VIDEO: 15s silent loop + click-to-play film -->
     <section class="stage" id="film-band" aria-label="JurisBranded film">
+      <div class="stage-row">
       <div class="tg-stage tg-home" id="tgHome">
         <img id="tgStill" src="/media/stage/tg_wink_first.webp" width="960" height="960" alt="Tanngrisnir, the JurisBranded goat, in a pinstripe suit">
         <video id="tgWink" muted playsinline preload="none" aria-hidden="true"><source data-src="/media/stage/tg_wink.webm" type="video/webm"></video>
@@ -38,9 +39,10 @@ import { ARTICLES } from '../data/stage-more.mjs';
       <div class="stage-frame">
         <video id="stageLoop" src="/media/stage/jb-loop.mp4" poster="/media/stage/jb-poster.jpg" muted loop playsinline preload="auto" aria-label="Short silent preview of the JurisBranded film"></video>
       </div>
+      </div>
       <div class="stage-bar">
         <button class="pill" id="filmOpen" data-film><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch the film · 1:50</button>
-        <span class="stage-note">Sound on. Made with AI.</span>
+        <span class="stage-note">Sound on. <a href="/privacy-center/ai/" style="text-decoration:underline">Made with AI.</a></span>
       </div>
     </section>
 
@@ -260,7 +262,7 @@ import { ARTICLES } from '../data/stage-more.mjs';
     if (safari || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
       v.querySelectorAll('source[data-src]').forEach(x => x.src = x.dataset.src); v.load();
-      v.addEventListener('canplaythrough', () => setTimeout(() => { v.play().then(() => v.parentNode.classList.add('live')).catch(() => {}); }, 300), { once: true }); }, { threshold: .6 });
+      v.addEventListener('canplaythrough', () => setTimeout(() => { v.play().then(() => v.parentNode.classList.add('live')).catch(() => {}); }, 900), { once: true }); }, { threshold: .6 });
     io.observe(v); })();
   </script>
 </Stage>

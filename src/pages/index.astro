@@ -168,9 +168,18 @@ const code = [
     let started = false;
     const go = () => {
       if (started) return; started = true;
-      setTimeout(() => { tg.play().then(() => gw.classList.add('live')).catch(() => {}); }, 900);
+      setTimeout(() => { tg.play().then(() => gw.classList.add('live')).catch(() => {}); }, 400);
     };
-    if (tg.readyState >= 3) go(); else tg.addEventListener('canplaythrough', go, { once: true });
+    // Play once, when the visitor gets to him. On phones he sits under the headline,
+    // so wait for the visitor's first scroll there; on desktop he is the hero, so play on view.
+    const ready = () => { if (tg.readyState >= 3) go(); else tg.addEventListener('canplaythrough', go, { once: true }); };
+    const phone = window.matchMedia('(max-width: 900px)').matches;
+    let scrolled = !phone, seen = false;
+    const tryGo = () => { if (scrolled && seen) { io.disconnect(); removeEventListener('scroll', onScroll); ready(); } };
+    const onScroll = () => { if (scrollY > 40) { scrolled = true; tryGo(); } };
+    const io = new IntersectionObserver((es) => { seen = es.some((e) => e.intersectionRatio >= 0.6); tryGo(); }, { threshold: [0, 0.6, 1] });
+    io.observe(gw);
+    if (phone) addEventListener('scroll', onScroll, { passive: true });
   }
 
   // Subtle parallax between the goat and the room.

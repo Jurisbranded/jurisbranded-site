@@ -585,3 +585,10 @@ h1 .hl2{font-style:italic;color:var(--orange)}
 @media (max-width:480px){.ask .tools .send.send-pill{font-size:19px;padding:0 16px}}
 /* 5. The wink: no top padding on the film band */
 #film-band{padding-top:0}
+/* Meet Ralph: the thirty-year client */
+.ralph{align-items:center;gap:clamp(32px,5vw,72px)}
+.ralph-photo{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,#E9E3D6,#D9CFBC);display:grid;place-items:center;max-width:460px;width:100%;margin:0 auto}
+.ralph h2{margin-top:6px}
+.ralph .lead{margin-top:18px}
+.ralph-q{margin-top:28px;font-size:clamp(28px,3vw,40px)}
+@media (max-width:820px){.ralph-photo{max-width:320px}}

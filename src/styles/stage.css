@@ -489,3 +489,7 @@
 .seedfilm{margin:48px auto 0;max-width:960px}
 .seedfilm video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:20px;background:#0A1628;box-shadow:0 30px 60px -30px rgba(10,22,40,.45)}
 .seedfilm figcaption{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}
+/* Tanngrisnir opens the film band: winks once when he comes into view */
+.tg-home{max-width:300px;margin:0 auto 28px}
+.tg-home img,.tg-home video{filter:drop-shadow(0 24px 40px rgba(210,114,50,.28))}
+@media (max-width:600px){.tg-home{max-width:220px}}

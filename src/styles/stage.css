@@ -625,3 +625,4 @@ h1 .hl2{font-style:italic;color:var(--orange)}
 .naming-q blockquote{font-family:var(--display);font-style:italic;font-size:clamp(20px,2vw,24px);line-height:1.35;color:var(--ink)}
 .naming-q figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
 .naming-q cite{font-style:italic}
+.naming-d{margin-top:10px;font-size:17px;color:var(--body)}

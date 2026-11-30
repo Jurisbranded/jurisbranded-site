@@ -18,6 +18,20 @@ const kids = (c: unknown) => c === 'layers'
     : (c as { label: string; href: string }[] | undefined);
 const nav = NAV.map(n => ({ ...n, kids: kids(n.children) }));
 const path = Astro.url.pathname;
+const orgLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "JurisBranded",
+  url: "https://jurisbranded.com/",
+  logo: "https://jurisbranded.com/favicon.svg",
+  slogan: "The Managed Brand Infrastructure System",
+  description: "Managed Brand Infrastructure, engineered specifically for law firms. JurisBranded builds and runs the Managed Brand Infrastructure System: brand, website, SEO and AI search visibility, publishing, reputation, intake and reporting, run every week for one price.",
+  telephone: CONTACT.tel,
+  email: CONTACT.hello,
+  areaServed: "US",
+  address: { "@type": "PostalAddress", addressLocality: "St. Petersburg", addressRegion: "FL", addressCountry: "US" },
+  knowsAbout: ["Law firm marketing", "Attorney websites", "Law firm SEO", "AI search optimization", "Managed Brand Infrastructure"],
+});
 ---
 <!doctype html>
 <html lang="en">
@@ -31,7 +45,9 @@ const path = Astro.url.pathname;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content="/media/stage/jb-poster.jpg">
-<meta property="og:image:alt" content="JurisBranded: law firm marketing, websites and SEO run as a Managed Brand Infrastructure System">
+<meta property="og:image:alt" content="JurisBranded: Managed Brand Infrastructure, engineered specifically for law firms">
+<meta property="og:site_name" content="JurisBranded">
+<script type="application/ld+json" is:inline set:html={orgLd}></script>
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -485,3 +485,7 @@
 .fun-phone figcaption{margin-top:12px;text-align:center;font-size:14px;color:rgba(255,255,255,.85)}
 @media (max-width:900px){.fun-top{grid-template-columns:1fr;gap:36px}.fun-phone{max-width:280px}}
 .tg-anthem{margin:36px auto 0}.tg-anthem video{border-color:var(--line)}.tg-anthem figcaption{color:var(--muted)}
+/* Home: "From a seed" film in the one-idea section */
+.seedfilm{margin:48px auto 0;max-width:960px}
+.seedfilm video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:20px;background:#0A1628;box-shadow:0 30px 60px -30px rgba(10,22,40,.45)}
+.seedfilm figcaption{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}

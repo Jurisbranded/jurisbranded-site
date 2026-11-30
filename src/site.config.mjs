@@ -4,7 +4,7 @@ export const SITE = {
   domain: 'jurisbranded.com',
   name: 'JurisBranded',
   legalName: 'JurisBranded',
-  tagline: 'Every town has one GOAT. Might as well be you.',
+  tagline: 'Infrastructure compounds. Campaigns expire.',
   lang: 'en-US',
   logo: '',
   favicon: '/favicon.svg',

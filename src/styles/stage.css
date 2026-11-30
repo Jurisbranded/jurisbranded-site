@@ -470,3 +470,10 @@
 /* Services dropdown: two columns side by side */
 .ddin.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4px;min-width:520px}
 .ddin.two a.all{grid-column:1/-1;margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-weight:500;color:var(--navy)}
+/* Tanngrisnir and Tanngnjóstr: Monday / Friday */
+.tg-bro{display:flex;flex-direction:column;gap:6px}
+.tg-meme{aspect-ratio:4/3;border-radius:12px;margin-bottom:14px;display:grid;place-items:center;border:1px dashed #CFC8B8}
+.tg-bro.mon .tg-meme{background:radial-gradient(circle at 30% 25%,rgba(210,114,50,.28),transparent 60%),linear-gradient(150deg,#384676,#1E2A4F)}
+.tg-bro.fri .tg-meme{background:linear-gradient(160deg,#5E6472,#3A4252)}
+.tg-bro.mon .meta{color:var(--accent)}
+.tg-bros{max-width:880px;margin-left:auto;margin-right:auto}

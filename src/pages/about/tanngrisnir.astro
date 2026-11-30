@@ -3,7 +3,7 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 ---
-<Stage title="Tanngrisnir's story | JurisBranded" description="Why a law firm marketing company has a goat in a pinstripe suit, and what Thor's goat has to do with compounding.">
+<Stage title="Tanngrisnir's story | JurisBranded" description="Why a law firm marketing company has a goat in a pinstripe suit, his brother Tanngnjóstr, and what Thor's goats have to do with compounding.">
   <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="Tanngrisnir's story" title="Yes, there is a goat." lead="Every serious firm needs one member of the team who never takes himself too seriously. Ours wears pinstripes." />
 
   <section class="sec dawnfield" aria-labelledby="meet">
@@ -30,7 +30,33 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <section class="sec band" aria-labelledby="film">
+  <section class="sec band" aria-labelledby="bros">
+    <div class="wrap">
+      <div class="narrow center rv">
+        <p class="eyebrow">He has a brother</p>
+        <h2 id="bros">Two goats pulled the chariot. Only one of them seized the day.</h2>
+        <p class="lead">Thor had two goats, and both were strong and loyal. Tanngrisnir bares his teeth. He snarls like a wolf guarding what's his. His brother Tanngnjóstr gnashes his. He's still strong and still on duty, but he frets, worries and grinds his teeth at the week ahead.</p>
+        <p class="lead">It isn't his fault. A farmer's boy broke the one rule, cracked a bone for the marrow, and Tanngnjóstr has walked with a limp ever since. The old sagas don't say which goat it was. We decided. We get to tell the story.</p>
+      </div>
+      <div class="grid g2 rv tg-bros" style="margin-top:48px">
+        <article class="card tg-bro mon">
+          <div class="tg-meme" role="img" aria-label="Monday: Tanngrisnir meme, artwork coming soon"><span class="wf">Pending: Monday graphic</span></div>
+          <p class="meta">Mondays</p>
+          <h3>Tanngrisnir opens the week.</h3>
+          <p>The week ahead, argued like a closing statement.</p>
+        </article>
+        <article class="card tg-bro fri">
+          <div class="tg-meme" role="img" aria-label="Friday: Tanngnjóstr meme, artwork coming soon"><span class="wf">Pending: Friday graphic</span></div>
+          <p class="meta">Fridays</p>
+          <h3>Tanngnjóstr closes it.</h3>
+          <p>He has a few thoughts on the Yellow Pages. Mostly that it was enough.</p>
+        </article>
+      </div>
+      <p class="center rv" style="margin-top:36px;color:var(--muted)">Every week, one goat wins. If you're curious which, you're our kind of client.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="film">
     <div class="narrow center rv">
       <p class="eyebrow">The film</p>
       <h2 id="film">Tanngrisnir, in his own words.</h2>
@@ -38,7 +64,7 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="why">
+  <section class="sec band" aria-labelledby="why">
     <div class="narrow rv">
       <p class="eyebrow">Why a goat</p>
       <h2 id="why">Because "If you know, you know."</h2>
@@ -47,7 +73,7 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <Conversation heading="Want a GOAT of your own?" lead="The goat is ours. The position in your market can be yours. Tell us where you'd like it." />
+  <Conversation heading="Want a GOAT of your own?" lead="The goat is ours. The position in your market can be yours. Tell us where you'd like it." band={false} />
   <script is:inline slot="scripts">
   (() => { const v = document.getElementById('tgWink'), s = document.getElementById('tgStill'); if (!v) return;
     const ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|Firefox|FxiOS)\//.test(ua);

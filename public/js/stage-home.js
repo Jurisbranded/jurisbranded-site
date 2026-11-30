@@ -1,10 +1,12 @@
 /* Headline: per-word reveal, real text stays intact for screen readers */
 (() => {
   const h = document.getElementById('headline');
-  const words = h.textContent.trim().split(/\s+/);
-  h.setAttribute('aria-label', h.textContent.trim());
-  h.innerHTML = words.map((w, i) =>
-    `<span class="w" aria-hidden="true" style="transition-delay:${i * 90}ms">${w}</span>`).join(' ');
+  h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
+  let i = 0;
+  const wrap = el => el.textContent.trim().split(/\s+/).map(w =>
+    `<span class="w" aria-hidden="true" style="transition-delay:${i++ * 90}ms">${w}</span>`).join(' ');
+  const lines = h.querySelectorAll('.hl');
+  if (lines.length) lines.forEach(l => { l.innerHTML = wrap(l); }); else h.innerHTML = wrap(h);
   requestAnimationFrame(() => requestAnimationFrame(() => { document.querySelector('.lockup')?.classList.add('in'); h.classList.add('in'); }));
 })();
 

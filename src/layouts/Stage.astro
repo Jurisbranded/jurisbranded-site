@@ -31,7 +31,7 @@ const path = Astro.url.pathname;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content="/media/stage/jb-poster.jpg">
-<meta property="og:image:alt" content="JurisBranded: law firm marketing, websites and SEO run as Managed Brand Infrastructure">
+<meta property="og:image:alt" content="JurisBranded: law firm marketing, websites and SEO run as a Managed Brand Infrastructure System">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +84,7 @@ const path = Astro.url.pathname;
 <footer>
   <div class="foot">
     <div><a class="brand" href="/"><img src="/media/stage/jb-goat.webp" width="222" height="192" alt=""><span><span class="j">Juris</span><span class="b">Branded</span></span></a>
-      <p style="margin-top:12px;max-width:320px">Managed Brand Infrastructure for law firms. St. Petersburg, Florida.</p>
+      <p style="margin-top:12px;max-width:320px">The Managed Brand Infrastructure System for law firms. St. Petersburg, Florida.</p>
       <p style="margin-top:12px"><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p></div>
     <div><h4>The Infrastructure</h4>{LAYERS.map(c => <a href={`/infrastructure/${c.slug}/`}>{c.title}</a>)}<a href="/infrastructure/">Everything included</a><a href="/how-it-works/">How it works</a></div>
     <div><h4>Services</h4>{SERVICES.slice(0, 7).map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}<a href="/services/">All services</a></div>

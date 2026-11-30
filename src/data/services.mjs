@@ -50,9 +50,9 @@ export const SERVICES = [
     seoTitle: 'Law Firm Marketing, Without the Agency | Attorney Marketing | JurisBranded',
     desc: 'Law firm marketing and attorney marketing as one managed system: brand, website, SEO, publishing, reputation, intake and reporting, for one price.',
     h1: 'Law firm marketing, without the agency.',
-    lead: 'Everything you would hire a law firm marketing agency for, run as one system instead of a stack of campaigns.',
+    lead: 'Everything you would hire a law firm marketing agency for, run as one Managed Brand Infrastructure System instead of a stack of campaigns.',
     usual: 'Most legal marketing companies sell activity: a campaign here, an ad budget there, a monthly report nobody reads. Each piece starts and stops on its own.',
-    ours: 'We built Managed Brand Infrastructure because marketing for lawyers should accumulate. Seven layers, from brand to reporting, run every week for one price, so each piece of work makes the next one stronger.',
+    ours: 'We built the Managed Brand Infrastructure System because marketing for lawyers should accumulate. Seven layers, from brand to reporting, run every week for one price, so each piece of work makes the next one stronger.',
     includes: [
       { h: 'Brand and positioning', p: 'What the firm stands for, written down and carried through everything.' },
       { h: 'Digital marketing for law firms', p: 'Website, SEO, social, email and paid search, coordinated instead of competing.' },
@@ -60,7 +60,7 @@ export const SERVICES = [
       { h: 'Reporting you can read aloud', p: 'A plain report every week: what was done, where it went, what moved.' },
     ],
     faq: [
-      { q: 'How is this different from a law firm marketing agency?', a: 'Agencies run campaigns that rise and fall. We build and run infrastructure that gains value every week, under one price, with nothing sold à la carte.' },
+      { q: 'How is this different from a law firm marketing agency?', a: 'Agencies run campaigns that rise and fall. A Managed Brand Infrastructure System is built once and run every week, so it gains value every week, under one price, with nothing sold à la carte.' },
       { q: 'What size firm is this for?', a: 'Usually established firms of ten to fifty attorneys with a clear practice and a reputation worth building on.' },
     ],
     wink: 'We are the law firm marketing company that tells you not to hire a law firm marketing agency. We are aware of the irony.',

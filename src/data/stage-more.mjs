@@ -100,7 +100,7 @@ export const HOW = [
 
 export const FAQ_FULL = [
   { group: 'Fit', items: [
-    { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We build and run your firm\'s brand infrastructure, the brand, website, visibility, publishing, reputation, intake and reporting, as one system that gains value every week it runs.' },
+    { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We are the Managed Brand Infrastructure System, the first of its kind for law firms. We build and run your firm\'s brand infrastructure, the brand, website, visibility, publishing, reputation, intake and reporting, as one system that gains value every week it runs.' },
     { q: 'What kind of firm is the right fit?', a: 'Established firms with a clear practice and a reputation worth building on, usually ten to fifty attorneys and mostly built on referrals. If what you need is a short campaign, we will tell you and point you somewhere better.' },
     { q: 'We already have a marketing person. Does this replace them?', a: 'No. Your marketing lead keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
   ] },
@@ -131,7 +131,7 @@ export const HISTORY = [
   { head: 'Seventeen years at HSN', body: 'He runs the retail systems behind HSN, systems that had to work every hour of every day, and sits across the table from Google over the hsn.com product feed.' },
   { head: 'StudioHOF', body: 'The studio that builds sites, film and systems for clients, and the place the craft behind JurisBranded is kept.' },
   { head: 'Legal Brand Builders', body: 'Marketing for law firms, from websites to books, anthems, podcasts and compliance. Some of those relationships have lasted decades.' },
-  { head: 'JurisBranded', body: 'All of it brought together as one managed system, on our own machinery: Managed Brand Infrastructure.' },
+  { head: 'JurisBranded', body: 'All of it brought together as one managed system, on our own machinery. We gave it a name: the Managed Brand Infrastructure System.' },
 ];
 
 // The first Insights articles.

@@ -112,7 +112,7 @@ export const PRACTICES = [
 ];
 
 export const FAQ = [
-  { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We build and run your firm\'s brand infrastructure: the website, local presence, reviews, publishing and reporting, as one system that gains value every week it runs.' },
+  { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We are the Managed Brand Infrastructure System, the first of its kind for law firms. We build and run your firm\'s brand infrastructure: the website, local presence, reviews, publishing and reporting, as one system that gains value every week it runs.' },
   { q: 'What does it cost?', a: 'One bundled price that covers everything. Nothing is sold à la carte and there are no upsells. We are not the cheapest, and we say so up front.' },
   { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys can review any piece before it goes out, and never start from a blank page.' },
   { q: 'Do we have to approve everything?', a: 'No. You always see what is coming a week, two weeks and a month ahead, and you can approve, edit or reject any piece. If you are busy, the work keeps running in your voice and to your standards. Anything that carries your license gets your explicit sign-off.' },

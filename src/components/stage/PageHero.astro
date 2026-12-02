@@ -3,6 +3,7 @@ interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: { lab
 const { eyebrow, title, lead, crumbs } = Astro.props;
 ---
 <section class="phero">
+  <canvas class="phero-dawn" aria-hidden="true"></canvas>
   <div class="narrow">
     {crumbs && <p class="crumbs">{crumbs.map((c, i) => <>{i > 0 && ' / '}<a href={c.href}>{c.label}</a></>)}</p>}
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
@@ -11,3 +12,4 @@ const { eyebrow, title, lead, crumbs } = Astro.props;
     <slot />
   </div>
 </section>
+<script is:inline src="/js/dawn-lite.js" defer></script>

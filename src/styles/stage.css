@@ -438,8 +438,7 @@
 .tg-film p{font:500 italic 22px/1.4 var(--display);padding:0 24px}
 /* A little colour in every page header */
 .phero{position:relative;isolation:isolate;overflow:hidden}
-.phero::before{content:"";position:absolute;z-index:-1;right:-12vw;top:-18vw;width:58vw;height:58vw;border-radius:50%;
-  background:radial-gradient(circle,rgba(210,114,50,.20),rgba(91,79,140,.14) 45%,rgba(91,79,140,0) 70%)}
+.phero-dawn{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* Fun band */
 .funband{position:relative;isolation:isolate;overflow:hidden;color:#fff;
   background:radial-gradient(60% 80% at 100% 0%,rgba(246,194,122,.55),rgba(246,194,122,0) 60%),linear-gradient(135deg,#8F4618 0%,#B05A20 40%,#5B4F8C 100%)}

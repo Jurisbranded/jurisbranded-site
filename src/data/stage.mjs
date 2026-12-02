@@ -22,8 +22,8 @@ export const NAV = [
 
 export const LAYERS = [
   {
-    slug: 'brand', title: 'Brand', does: 'Defines what the firm stands for, and how it sounds and looks.',
-    lead: 'Before anything is built or published, the firm needs a clear answer to why it is worth choosing. This layer finds that answer and gives it a voice, a look and a sound that every other layer carries.',
+    slug: 'brand', title: 'Brand', does: 'Defines what the firm stands for, how it sounds, and how it looks.',
+    lead: 'Before anything is built or published, we guide you through creating clear answers to your prospective clients\' first question: “Why you?” Then we give those answers a voice, a look and a sound that every other layer carries.',
     caps: [
       { name: 'Positioning', we: 'Study where the firm stands in its market and define what sets it apart.', you: 'A few honest conversations about where the firm is going.' },
       { name: 'Firm and attorney identity', we: 'Shape how the firm and each attorney are presented, so they read as one firm.', you: 'Approve the direction.' },
@@ -48,7 +48,7 @@ export const LAYERS = [
   },
   {
     slug: 'visibility', title: 'Visibility', does: 'Puts the firm where people look.',
-    lead: 'People check search, AI answers and maps before they call anyone. The firm should be there in each of them, for the matters it wants more of.',
+    lead: 'People check search, AI answers and maps before they call anyone. We put the firm in each of them, for the matters it wants more of.',
     caps: [
       { name: 'Search', we: 'Make the site rank for the matters you want, in the places you serve.', you: 'Tell us which matters matter most.' },
       { name: 'AI answers', we: 'Make sure ChatGPT, Gemini and Google\'s AI have the facts to name your firm.', you: 'Nothing.' },
@@ -82,7 +82,7 @@ export const LAYERS = [
   },
   {
     slug: 'intake', title: 'Intake', does: 'Turns interest into a conversation.',
-    lead: 'The moment someone is ready, the firm should be easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
+    lead: 'The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
     caps: [
       { name: 'The conversation', we: 'Put a chat and voice conversation on the site that answers questions and gathers what your team needs.', you: 'Tell us what a good first conversation covers.' },
       { name: 'Client relationship system', we: 'Keep every inquiry, client and referrer in one place.', you: 'Use it, or let us run it for you.' },
@@ -92,7 +92,7 @@ export const LAYERS = [
   },
   {
     slug: 'intelligence', title: 'Intelligence', does: 'Shows what\'s working, in plain English.',
-    lead: 'You should always know what was done, where it went, and what it did. Plain enough to read aloud in a partners\' meeting.',
+    lead: 'Every week we show you what was done, where it went, and what it did. Plain enough to read aloud in a partners\' meeting.',
     caps: [
       { name: 'Market research', we: 'Study your market, your competitors and what your clients search for.', you: 'Nothing.' },
       { name: 'Analytics', we: 'Measure traffic, visibility and inquiries across every layer.', you: 'Nothing.' },

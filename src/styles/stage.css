@@ -637,3 +637,12 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .naming-bg .nb-infra{stroke:#384676;stroke-width:5;opacity:.16;transition-delay:.5s;transition-duration:2.8s}
 .naming.on .naming-bg path{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.naming-bg path{transition:none;stroke-dashoffset:0}}
+/* Film band: goat flush on the section bottom, watch button over him */
+#film-band{padding-bottom:0}
+#film-band .stage-row{align-items:end}
+#film-band .stage-frame{margin-bottom:clamp(28px,4vw,64px)}
+.tg-home .stage-bar{position:absolute;left:0;right:0;bottom:clamp(18px,3vw,36px);z-index:2;margin:0;flex-direction:column;gap:10px}
+.tg-home .stage-bar .pill{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tg-home .stage-note{color:#E6E9F0;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.tg-home .stage-note a{color:inherit}
+@media (max-width:820px){#film-band .stage-frame{order:-1;margin:0 0 8px}}

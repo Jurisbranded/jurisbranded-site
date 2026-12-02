@@ -2,6 +2,7 @@
 import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
+import ProofFrames from '../../components/stage/ProofFrames.astro';
 import { LAYERS } from '../../data/stage.mjs';
 import { LAYER_EXAMPLE } from '../../data/stage-more.mjs';
 import { SERVICES } from '../../data/services.mjs';
@@ -39,18 +40,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
       <ol class="psteps rv">
         {layer.practice.steps.map((st, i) => <li><span class="pn">{i + 1}</span><h3>{st.h}</h3><p>{st.p}</p></li>)}
       </ol>
-      <div class="proofs rv">
-        {layer.practice.proof.map(pr => (
-          <figure class={`proof proof-${pr.kind}`}>
-            <div class="proof-shot" aria-hidden="true">
-              {pr.kind === 'calendar' && <div class="mock-cal">{Array.from({ length: 35 }, (_, d) => <i style={`--n:${(d * 7) % 5}`}></i>)}</div>}
-              {pr.kind === 'report' && <div class="mock-rep"><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>}
-              {pr.kind === 'ethos' && <div class="mock-eth"><i></i><i></i><i></i><i></i><i></i></div>}
-            </div>
-            <figcaption><h3>{pr.h}</h3><p>{pr.p}</p>{pr.cta && <a class="pill ghost small" href={pr.href}>{pr.cta}</a>}<span class="wf">{pr.pending}</span></figcaption>
-          </figure>
-        ))}
-      </div>
+      <ProofFrames proof={layer.practice.proof} />
     </div>
   </section>
   )}

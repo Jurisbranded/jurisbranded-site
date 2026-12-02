@@ -677,3 +677,22 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .mock-eth i:nth-child(1){--w:72%}.mock-eth i:nth-child(2){--w:48%}.mock-eth i:nth-child(3){--w:85%}.mock-eth i:nth-child(4){--w:34%}.mock-eth i:nth-child(5){--w:61%}
 @media (max-width:900px){.wins,.psteps,.proofs{grid-template-columns:1fr}}
 .hero-src{margin-top:14px;font-size:13px;color:var(--muted)}.hero-src a{color:inherit;text-decoration:underline}
+/* Real client calendars (switcher) and weekly recap */
+.calgal{margin:52px 0 0;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(10,22,40,.55);padding:22px 22px 16px}
+.calgal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:4px 4px 18px}
+.calgal-head h3{font:500 26px/1.2 var(--display);color:var(--ink);margin:0 0 6px}
+.calgal-head p{font-size:16px;line-height:1.55;color:var(--body);margin:0;max-width:560px}
+.calgal-tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);padding:5px;border-radius:9999px;border:1px solid var(--line)}
+.calgal-tabs button{font:500 14px/1 var(--sans);color:var(--body);background:transparent;border:0;border-radius:9999px;padding:11px 16px;min-height:40px;cursor:pointer}
+.calgal-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.calgal-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calgal-img{display:block;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.calgal-img img{display:block;width:100%;height:auto}
+.calgal-cap{font-size:13px;color:var(--muted);margin:12px 4px 2px}
+.proofs.one{grid-template-columns:minmax(0,560px)}
+.proof-real{display:block;max-height:520px;overflow:hidden;position:relative;background:#F1ECE3;cursor:zoom-in}
+.proof-real img{display:block;width:100%;height:auto}
+.proof-real::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+@media (max-width:700px){.calgal{padding:14px 12px 12px}.calgal-tabs{border-radius:14px}.calgal-tabs button{padding:10px 12px;font-size:13px}}
+.proofs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}@media (max-width:900px){.proofs{grid-template-columns:1fr}}
+.calgal-img[hidden]{display:none}

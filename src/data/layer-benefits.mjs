@@ -74,8 +74,8 @@ export const LAYER_BENEFITS = {
         { h: 'Approve ahead, or let it run', p: 'Every piece is on your calendar a week, two weeks and a month before it goes out.' },
       ],
       proof: [
-        P('One client\'s quarter', 'A real 90-day calendar, name blurred. Every piece has a reason to be there.', 'calendar', 'Placeholder: Jeff to send a calendar screenshot'),
-        P('A week of campaigns', 'What launched and what launches next, from a real weekly report.', 'report', 'Placeholder: Jeff to send a sample weekly report'),
+        P('Pick a client. See their quarter.', 'Six concurrent campaigns, each up to six weeks, across sixteen channels. Every square is a post going live.', 'calendar', null),
+        P('A week of campaigns', 'What launched and what launches next, from a real Monday recap.', 'report', null, { real: true }),
       ],
     },
   },
@@ -100,7 +100,7 @@ export const LAYER_BENEFITS = {
         { h: 'Stay in front of referrers', p: 'A monthly note to clients and referrers, on your calendar ahead of time.' },
       ],
       proof: [
-        P('A month of social, one client', 'Every channel, every post, planned. Name blurred.', 'calendar', 'Placeholder: Jeff to send a social calendar screenshot'),
+        P('Every channel, planned ahead', 'Social, video, podcasts and articles for one quarter, each on your calendar before it goes out.', 'calendar', null),
         P('A referrer note', 'The kind of email people actually open. Client details removed.', 'report', 'Placeholder: Jeff to send a sample referrer email'),
       ],
     },
@@ -150,7 +150,7 @@ export const LAYER_BENEFITS = {
         { h: 'Every 90 days, re-aim', p: 'The next topic plan leans into what is working.' },
       ],
       proof: [
-        P('Last week\'s report, one client', 'The real thing, name blurred.', 'report', 'Placeholder: Jeff to send a sample weekly report'),
+        P('Last week\'s recap, one client', 'The real thing, firm name pixelated. Every Monday at 7 AM.', 'report', null, { real: true }),
       ],
     },
   },

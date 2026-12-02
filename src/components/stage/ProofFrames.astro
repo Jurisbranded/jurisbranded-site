@@ -1,0 +1,56 @@
+---
+// Show-not-tell proof: real client calendars (switcher) and the weekly recap, firm names pixelated.
+interface Props { proof: any[] }
+const { proof } = Astro.props;
+const CALS = [
+  { id: 'cgh2', label: 'Commercial collections, Michigan', touch: '1,095' },
+  { id: 'cdb', label: 'Injury and criminal defense, Tampa', touch: '1,080' },
+  { id: 'blg', label: 'Family law and estates, Florida', touch: '1,068' },
+];
+const cal = proof.find(p => p.kind === 'calendar');
+const rest = proof.filter(p => p.kind !== 'calendar');
+---
+{cal && (
+  <figure class="calgal rv" data-calgal>
+    <div class="calgal-head">
+      <div><h3>{cal.h}</h3><p>{cal.p}</p></div>
+      <div class="calgal-tabs" role="tablist" aria-label="Choose a client calendar">
+        {CALS.map((c, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cal={c.id}>{c.label}</button>)}
+      </div>
+    </div>
+    {CALS.map((c, i) => (
+      <a class="calgal-img" href={`/media/proof/calendar-${c.id}-3200.webp`} data-panel={c.id} hidden={i !== 0} target="_blank" rel="noopener" aria-label={`Open the full-size 90-day calendar: ${c.label}`}>
+        <img src={`/media/proof/calendar-${c.id}-1600.webp`} srcset={`/media/proof/calendar-${c.id}-1600.webp 1600w, /media/proof/calendar-${c.id}-3200.webp 3200w`} sizes="(max-width: 1200px) 100vw, 1200px" width="1600" height="1090" loading="lazy" decoding="async" alt={`A real client's 90-day topic plan (${c.label}): six overlapping campaigns across sixteen channels, ${c.touch} touch points. Firm name pixelated.`} />
+      </a>
+    ))}
+    <figcaption class="calgal-cap">Three real clients, firm names pixelated. Tap the calendar to see it full size.</figcaption>
+  </figure>
+)}
+{rest.length > 0 && (
+  <div class={`proofs rv${rest.length === 1 ? ' one' : ''}`}>
+    {rest.map(pr => (
+      <figure class={`proof proof-${pr.kind}`}>
+        {pr.real ? (
+          <a class="proof-real" href="/media/proof/report-cgh2-1520.webp" target="_blank" rel="noopener" aria-label="Open the full weekly recap">
+            <img src="/media/proof/report-cgh2-760.webp" width="760" height="1810" loading="lazy" decoding="async" alt="A real weekly recap, 'Your week in content': what was published last week and what is lined up this week. Firm name pixelated." />
+          </a>
+        ) : (
+          <div class="proof-shot" aria-hidden="true">
+            {pr.kind === 'report' && <div class="mock-rep"><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>}
+            {pr.kind === 'ethos' && <div class="mock-eth"><i></i><i></i><i></i><i></i><i></i></div>}
+          </div>
+        )}
+        <figcaption><h3>{pr.h}</h3><p>{pr.p}</p>{pr.cta && <a class="pill ghost small" href={pr.href}>{pr.cta}</a>}{pr.pending && <span class="wf">{pr.pending}</span>}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+<script is:inline>
+document.querySelectorAll('[data-calgal]').forEach(g => {
+  const tabs = g.querySelectorAll('[data-cal]');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t ? 'true' : 'false'));
+    g.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.cal; });
+  }));
+});
+</script>

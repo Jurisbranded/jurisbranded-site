@@ -52,8 +52,8 @@ export const LAYERS = [
         { h: 'A weekly report', p: 'What launched last week, and what launches next. You can approve, edit or stop anything before it goes out.' },
       ],
       proof: [
-        { kind: 'calendar', h: 'One client\'s 90 days', p: 'A real client calendar, name blurred. Yes, that is a lot. Every piece has a reason to be there.', pending: 'Placeholder: Jeff to send a calendar screenshot' },
-        { kind: 'report', h: 'This week\'s report', p: 'What launched, and what is about to. Real client, name blurred.', pending: 'Placeholder: Jeff to send a sample weekly report' },
+        { kind: 'calendar', h: 'Yes, that is a lot. On purpose.', p: 'Six campaigns at once, sixteen channels, more than a thousand touch points in one quarter. Every square has a reason to be there.' },
+        { kind: 'report', real: true, h: 'Every Monday, 7 AM', p: 'What we published last week, and what is lined up this week. A real recap, firm name pixelated.' },
         { kind: 'ethos', h: 'Try the assessment yourself', p: 'The same ethos assessment every client starts with.', cta: 'Take the assessment', href: '#', pending: 'Placeholder: Jeff to send the Ethos test link' },
       ],
     },

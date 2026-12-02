@@ -3,13 +3,14 @@
 const P = (h, p, kind, pending, extra = {}) => ({ h, p, kind, pending, ...extra });
 export const LAYER_BENEFITS = {
   foundation: {
+    src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
     lead: 'A referred client will look you up before they call. 61% do, even with a friend\'s recommendation in hand. The site is where that referral is confirmed or lost, so we build it to confirm it: fast on every phone, secure, compliant, and current every week.',
     win: {
       h: 'A site that closes the gap between the referral and the call.',
       lead: 'You should never have to think about hosting, plugins, updates or bar rules. We own all of it, and the site keeps improving while you practice law.',
       items: [
         { h: 'It confirms what they were told', p: 'The referral promised a serious firm. The site proves it in the first few seconds.' },
-        { h: 'Fast on every phone', p: 'Most people look you up on a phone. The site is built and hosted to load fast there.' },
+        { h: 'Fast on every phone', p: 'Plenty of people will look you up on a phone. The site is built and hosted to load fast there.' },
         { h: 'Nothing to maintain', p: 'No plugins to update, no host to call, no developer to chase. It runs on our servers.' },
         { h: 'Trust Google can see', p: 'Legal advice is what Google calls “Your Money or Your Life” content. Clear authorship, credentials and compliance are what it looks for, so every page carries them.' },
       ],
@@ -28,13 +29,14 @@ export const LAYER_BENEFITS = {
     },
   },
   visibility: {
+    src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
     lead: 'Nine in ten people research their legal issue online before they contact anyone. If the firm is not in the search results, on the map or in the AI answer, the call goes to whoever is. We put you in all three, for the matters you want more of.',
     win: {
       h: 'Found by the clients you want, wherever they look.',
       lead: 'Search, maps and AI answers are three different games with the same rules underneath. You don\'t need to learn any of them.',
       items: [
         { h: 'The matters you want, not just traffic', p: 'We aim at the work that moves the firm forward, in the cities you serve.' },
-        { h: 'Named in AI answers', p: 'Google says AI Overviews run on the same fundamentals as search. We make sure ChatGPT, Gemini and Google have the facts to name you.' },
+        { h: 'Named in AI answers', p: 'Google says the same SEO fundamentals apply to its AI Overviews. We make sure ChatGPT, Gemini and Google have the facts to name you.' },
         { h: 'Every office on the map', p: 'Profiles current, hours right, and the same name, address and phone everywhere.' },
         { h: 'Ad spend only where it earns', p: 'If paid search is not paying its way, we say so and stop.' },
       ],
@@ -78,7 +80,8 @@ export const LAYER_BENEFITS = {
     },
   },
   reputation: {
-    lead: 'Most good clients arrive by referral, and 61% of referred people look the firm up anyway. What they find should say what the referrer said. This layer gathers what clients say, shows it, and keeps the firm in front of the people who send you work.',
+    src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
+    lead: 'Good clients often arrive by referral, and 61% of people who get a recommendation research the firm online anyway. What they find should say what the referrer said. This layer gathers what clients say, shows it, and keeps the firm in front of the people who send you work.',
     win: {
       h: 'Referrals that arrive already convinced.',
       lead: 'You earn the reputation. We make it visible, current and hard to miss, without you having to ask anyone for anything awkward.',
@@ -103,7 +106,8 @@ export const LAYER_BENEFITS = {
     },
   },
   intake: {
-    lead: '79% of people expect a reply within a day, and in one secret-shopper study nearly half of firms could not be reached by phone at all. The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
+    src: { label: 'Clio, Legal Trends Report 2019', url: 'https://www.clio.com/about/press/clios-legal-trends-report-reveals-law-firms-struggle-to-respond-to-client-inquiries/' },
+    lead: '79% of people expect a reply within a day, and when Clio\'s researchers called 500 law firms, only 56% of calls were answered by a person. The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
     win: {
       h: 'Nobody who is ready to talk slips away.',
       lead: 'Your team keeps practicing. The conversation answers at 9 PM, gathers the basics, and books the call.',
@@ -127,7 +131,7 @@ export const LAYER_BENEFITS = {
     },
   },
   intelligence: {
-    lead: 'Only about one firm in five gets regular reports on its marketing. Every week we show you what was done, where it went, and what it did, plain enough to read aloud in a partners\' meeting.',
+    lead: 'Plenty of firms pay for marketing and never see a plain account of what it did. Every week we show you what was done, where it went, and what it did, plain enough to read aloud in a partners\' meeting.',
     win: {
       h: 'Know what you are paying for, every week.',
       lead: 'No dashboard to log into and no jargon to decode. Just what happened, and what happens next.',

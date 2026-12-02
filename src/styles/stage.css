@@ -676,3 +676,4 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .mock-eth i{height:14px;border-radius:7px;background:linear-gradient(90deg,#6F7FC0 var(--w,60%),#fff 0)}
 .mock-eth i:nth-child(1){--w:72%}.mock-eth i:nth-child(2){--w:48%}.mock-eth i:nth-child(3){--w:85%}.mock-eth i:nth-child(4){--w:34%}.mock-eth i:nth-child(5){--w:61%}
 @media (max-width:900px){.wins,.psteps,.proofs{grid-template-columns:1fr}}
+.hero-src{margin-top:14px;font-size:13px;color:var(--muted)}.hero-src a{color:inherit;text-decoration:underline}

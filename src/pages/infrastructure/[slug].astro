@@ -12,7 +12,7 @@ const svcs = SERVICES.filter(s => s.layer === layer.slug);
 const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identity", "foundation": "Law Firm Website Design & Hosting", "visibility": "Law Firm SEO, Local SEO & AI Search", "authority": "Legal Content, Books, Podcasts & PR", "reputation": "Attorney Reviews, Social Media & Newsletters", "intake": "Legal Intake, CRM & Follow-up", "intelligence": "Law Firm Marketing Analytics & Reporting"};
 ---
 <Stage title={`${SEO[layer.slug]} | ${layer.title} Layer | JurisBranded`} description={`${layer.title}: ${layer.does} ${layer.lead}`}>
-  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead} />
+  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead}>{layer.src && <p class="note hero-src">Source: <a href={layer.src.url} rel="noopener">{layer.src.label}</a></p>}</PageHero>
 
   {layer.win && (
   <section class="sec" aria-labelledby="win">

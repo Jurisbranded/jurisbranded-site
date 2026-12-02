@@ -20,7 +20,7 @@ export const LAYER_EXAMPLE = {
   authority: 'A partner mentions a ruling that changes how clients should handle a common problem. That week it becomes an article. The next month it is a short video and a segment of the podcast. By the end of the year it is a chapter in the firm\'s book.',
   reputation: 'After a matter closes well, the client gets a short, polite note that makes leaving a review easy. You see every new review the day it arrives. Once a month, the people who refer to you get a note worth opening.',
   intake: 'A visitor at 9 PM asks the site whether the firm handles a particular kind of matter. The conversation answers, gathers the basics your team needs, and books a call. By morning the inquiry is in your system with a summary, and the follow-up is already scheduled.',
-  intelligence: 'Every Monday a short report arrives: what we published, where it went, how visibility moved, which conversations came in and from where. Once a quarter we sit down with the partners and decide where to aim next.',
+  intelligence: 'Every Monday a short report arrives: what we published, where it went, how visibility moved, which conversations came in and from where. Every 90 days, the next topic plan leans into what is working.',
 };
 
 // Per-practice detail: who looks, what they look for, and what we build first.
@@ -90,12 +90,12 @@ export const PRACTICE_DETAIL = {
 // How it works: the engagement, start to steady state.
 export const HOW = [
   { head: 'Conversation', body: 'We talk about where the firm is, where it wants to be, and what is in the way. If we are not the right fit, we say so in the first call.' },
-  { head: 'Assessment', body: 'We study your site, your visibility, your reviews and your market, and show you what we found. You keep it either way.' },
+  { head: 'Assessment', body: 'Partners take our online brand and ethos assessment, and we study your site, visibility, reviews and market. You see what we found, and you keep it either way.' },
   { head: 'Proposal', body: 'One scope, one price, in writing. Every layer, and what each one includes for your firm.' },
   { head: 'Week 1: accounts', body: 'We set up or take over the logins, profiles and tools. We handle the passwords and create anything that is missing.' },
   { head: 'Weeks 2 to 4: the build', body: 'The brand work and the new site take shape on our servers while your current site keeps running. Publishing begins in week three.' },
   { head: 'Launch', body: 'You approve the site, and it goes live with every old address redirected. Nothing the firm has earned is lost.' },
-  { head: 'Every week after', body: 'Every layer runs. The weekly report tells you what moved. Each quarter we sit down with the partners and choose where to aim next.' },
+  { head: 'Every week after', body: 'Every layer runs. The weekly report tells you what moved. Every 90 days, the next topic plan leans into what is working.' },
 ];
 
 export const FAQ_FULL = [

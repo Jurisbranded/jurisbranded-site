@@ -1,0 +1,153 @@
+// Benefit-first copy for the layer pages (Jeff, 2026-12-02): WIIFM and YMYL up front, then proof, then the detail.
+// Merged into LAYERS in stage.mjs. Stats are the same cited facts used on the home flip tiles.
+const P = (h, p, kind, pending, extra = {}) => ({ h, p, kind, pending, ...extra });
+export const LAYER_BENEFITS = {
+  foundation: {
+    lead: 'A referred client will look you up before they call. 61% do, even with a friend\'s recommendation in hand. The site is where that referral is confirmed or lost, so we build it to confirm it: fast on every phone, secure, compliant, and current every week.',
+    win: {
+      h: 'A site that closes the gap between the referral and the call.',
+      lead: 'You should never have to think about hosting, plugins, updates or bar rules. We own all of it, and the site keeps improving while you practice law.',
+      items: [
+        { h: 'It confirms what they were told', p: 'The referral promised a serious firm. The site proves it in the first few seconds.' },
+        { h: 'Fast on every phone', p: 'Most people look you up on a phone. The site is built and hosted to load fast there.' },
+        { h: 'Nothing to maintain', p: 'No plugins to update, no host to call, no developer to chase. It runs on our servers.' },
+        { h: 'Trust Google can see', p: 'Legal advice is what Google calls “Your Money or Your Life” content. Clear authorship, credentials and compliance are what it looks for, so every page carries them.' },
+      ],
+    },
+    practice: {
+      h: 'See the difference, not the promise.',
+      steps: [
+        { h: 'Built beside your current site', p: 'The new site takes shape on our servers while the old one keeps running.' },
+        { h: 'Reviewed page by page', p: 'Approve, edit or reject any page before launch.' },
+        { h: 'Launched without losing ground', p: 'Every old address points to its new home, so the search standing the firm has earned carries over.' },
+      ],
+      proof: [
+        P('Before and after, measured', 'One client\'s speed and quality scores from Google\'s own test, before and after. Name blurred.', 'report', 'Placeholder: Jeff to send a before-and-after speed report'),
+        P('A launch checklist', 'Every redirect, disclaimer and privacy notice, checked before go-live.', 'ethos', 'Placeholder: Jeff to send a sample launch checklist'),
+      ],
+    },
+  },
+  visibility: {
+    lead: 'Nine in ten people research their legal issue online before they contact anyone. If the firm is not in the search results, on the map or in the AI answer, the call goes to whoever is. We put you in all three, for the matters you want more of.',
+    win: {
+      h: 'Found by the clients you want, wherever they look.',
+      lead: 'Search, maps and AI answers are three different games with the same rules underneath. You don\'t need to learn any of them.',
+      items: [
+        { h: 'The matters you want, not just traffic', p: 'We aim at the work that moves the firm forward, in the cities you serve.' },
+        { h: 'Named in AI answers', p: 'Google says AI Overviews run on the same fundamentals as search. We make sure ChatGPT, Gemini and Google have the facts to name you.' },
+        { h: 'Every office on the map', p: 'Profiles current, hours right, and the same name, address and phone everywhere.' },
+        { h: 'Ad spend only where it earns', p: 'If paid search is not paying its way, we say so and stop.' },
+      ],
+    },
+    practice: {
+      h: 'Watch it move.',
+      steps: [
+        { h: 'A visibility baseline', p: 'Where the firm appears today, for each matter and city, in search, on maps and in AI answers.' },
+        { h: 'Fix the causes', p: 'A thin page, an outdated profile, a directory listing with the wrong suite number.' },
+        { h: 'Weekly movement', p: 'The weekly report shows where the firm gained ground, and why.' },
+      ],
+      proof: [
+        P('One client\'s visibility, week over week', 'Rankings and map positions for the matters that client wants more of. Name blurred.', 'report', 'Placeholder: Jeff to send a sample visibility report'),
+        P('An AI answer that names a client', 'Asked the question their clients ask, the AI names the firm.', 'ethos', 'Placeholder: Jeff to send an AI answer screenshot'),
+      ],
+    },
+  },
+  authority: {
+    lead: 'Larger matters go to firms that look ready for them. Authority is the body of work that proves it before anyone picks up the phone, in your voice, without taking your evenings.',
+    win: {
+      h: 'Your expertise, everywhere, without writing a word.',
+      lead: 'Every week launches several campaigns at once, each on a topic your prospective clients care about, across every channel. Hundreds of touch points, all building authority for your brand. You approve. You don\'t write.',
+      items: [
+        { h: 'Expertise that arrives before you do', p: 'By the first call, they have already read you, watched you or heard you.' },
+        { h: 'One idea, many forms', p: 'An article becomes a video, a podcast segment and, in time, a chapter of the firm\'s book.' },
+        { h: 'Held to the YMYL standard', p: 'Google expects legal content to show real expertise. Every piece is researched, written in your voice, and yours to approve before it publishes.' },
+        { h: 'Nothing piles up on your desk', p: 'See everything a week, two weeks and a month ahead. Approve, edit, reject, or let it run.' },
+      ],
+    },
+    practice: {
+      h: 'This is what a quarter looks like.',
+      steps: [
+        { h: 'A 90-day topic plan', p: 'Built from what your prospective clients search for and ask about.' },
+        { h: 'Concurrent campaigns', p: 'Each topic runs as its own campaign, for up to six weeks, across the site, social, email and video.' },
+        { h: 'Approve ahead, or let it run', p: 'Every piece is on your calendar a week, two weeks and a month before it goes out.' },
+      ],
+      proof: [
+        P('One client\'s quarter', 'A real 90-day calendar, name blurred. Every piece has a reason to be there.', 'calendar', 'Placeholder: Jeff to send a calendar screenshot'),
+        P('A week of campaigns', 'What launched and what launches next, from a real weekly report.', 'report', 'Placeholder: Jeff to send a sample weekly report'),
+      ],
+    },
+  },
+  reputation: {
+    lead: 'Most good clients arrive by referral, and 61% of referred people look the firm up anyway. What they find should say what the referrer said. This layer gathers what clients say, shows it, and keeps the firm in front of the people who send you work.',
+    win: {
+      h: 'Referrals that arrive already convinced.',
+      lead: 'You earn the reputation. We make it visible, current and hard to miss, without you having to ask anyone for anything awkward.',
+      items: [
+        { h: 'Every review, the day it arrives', p: 'You see it first, and answer in your own words if you like.' },
+        { h: 'Referrers who remember you', p: 'A regular note worth opening keeps the firm top of mind with the people who send work.' },
+        { h: 'Social that runs itself', p: 'Every channel active with the firm\'s own work. Every post on your calendar ahead of time.' },
+        { h: 'The center of attention, without begging', p: 'People share the firm\'s posts because they are worth sharing, not because you asked for intake.' },
+      ],
+    },
+    practice: {
+      h: 'See a month of it.',
+      steps: [
+        { h: 'Ask at the right moment', p: 'After a matter closes well, a short, polite note makes leaving a review easy.' },
+        { h: 'Show it everywhere', p: 'Reviews appear on the site and every local profile, verbatim.' },
+        { h: 'Stay in front of referrers', p: 'A monthly note to clients and referrers, on your calendar ahead of time.' },
+      ],
+      proof: [
+        P('A month of social, one client', 'Every channel, every post, planned. Name blurred.', 'calendar', 'Placeholder: Jeff to send a social calendar screenshot'),
+        P('A referrer note', 'The kind of email people actually open. Client details removed.', 'report', 'Placeholder: Jeff to send a sample referrer email'),
+      ],
+    },
+  },
+  intake: {
+    lead: '79% of people expect a reply within a day, and in one secret-shopper study nearly half of firms could not be reached by phone at all. The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
+    win: {
+      h: 'Nobody who is ready to talk slips away.',
+      lead: 'Your team keeps practicing. The conversation answers at 9 PM, gathers the basics, and books the call.',
+      items: [
+        { h: 'Answered at any hour', p: 'Chat, voice, phone or form, whichever the visitor prefers.' },
+        { h: 'The basics, before the call', p: 'Your team starts the first conversation already knowing the matter.' },
+        { h: 'Follow-up that never forgets', p: 'Every inquiry gets a prompt, polite follow-up, so no one drifts to the next firm.' },
+        { h: 'Managed, never AI run amok', p: 'You decide what the conversation covers and what it never says. We manage it every week.' },
+      ],
+    },
+    practice: {
+      h: 'Here is one evening.',
+      steps: [
+        { h: '9 PM: a question', p: 'A visitor asks whether the firm handles their kind of matter.' },
+        { h: 'Answered, and booked', p: 'The conversation answers, gathers what your team needs, and books a call.' },
+        { h: 'By morning, in your system', p: 'The inquiry is waiting with a summary, and the follow-up is already scheduled.' },
+      ],
+      proof: [
+        P('A real conversation', 'One evening\'s exchange, start to booked call. Names removed.', 'report', 'Placeholder: Jeff to send a sample intake conversation'),
+      ],
+    },
+  },
+  intelligence: {
+    lead: 'Only about one firm in five gets regular reports on its marketing. Every week we show you what was done, where it went, and what it did, plain enough to read aloud in a partners\' meeting.',
+    win: {
+      h: 'Know what you are paying for, every week.',
+      lead: 'No dashboard to log into and no jargon to decode. Just what happened, and what happens next.',
+      items: [
+        { h: 'A report you can forward', p: 'Written in plain English, short enough to read in a minute.' },
+        { h: 'Where every inquiry came from', p: 'Which layer, which piece, which week.' },
+        { h: 'Aimed by evidence, not hunch', p: 'Each 90-day topic plan is built from what the last one showed.' },
+        { h: 'Your market, watched', p: 'Competitors, and what your clients search for, studied so you don\'t have to.' },
+      ],
+    },
+    practice: {
+      h: 'This is the report.',
+      steps: [
+        { h: 'Monday: it arrives', p: 'One short report, every week, in your inbox.' },
+        { h: 'What launched, and what\'s next', p: 'Every piece that went out, where it went, and what is lined up behind it.' },
+        { h: 'Every 90 days, re-aim', p: 'The next topic plan leans into what is working.' },
+      ],
+      proof: [
+        P('Last week\'s report, one client', 'The real thing, name blurred.', 'report', 'Placeholder: Jeff to send a sample weekly report'),
+      ],
+    },
+  },
+};

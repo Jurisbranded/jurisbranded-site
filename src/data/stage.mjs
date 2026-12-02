@@ -2,6 +2,8 @@
 // the practice areas and the shared FAQ, so every page reads from the same facts.
 // Facts marked PENDING in page copy are waiting on Jeff; see the "Site Arc and Page Skeleton" doc.
 
+import { LAYER_BENEFITS } from './layer-benefits.mjs';
+
 export const NAV = [
   { label: 'The Infrastructure', href: '/infrastructure/', children: 'layers' },
   { label: 'Services', href: '/services/', children: 'services' },
@@ -124,6 +126,8 @@ export const LAYERS = [
     feeds: 'Intelligence tells every other layer where to aim next.',
   },
 ];
+for (const l of LAYERS) Object.assign(l, LAYER_BENEFITS[l.slug] || {});
+
 
 export const PRACTICES = [
   { slug: 'creditors-rights', title: 'Creditors\' rights', lead: 'Creditors\' rights is our longest-running practice. One firm has been with us for thirty years.' },

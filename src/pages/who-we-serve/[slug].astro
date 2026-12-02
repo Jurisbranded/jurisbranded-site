@@ -25,14 +25,14 @@ const d = PRACTICE_DETAIL[p.slug];
     <div class="wrap">
       <div class="narrow rv">
         <p class="eyebrow">What we build</p>
-        <h2 id="build">All seven layers, aimed at your practice.</h2>
+        <h2 id="build">All seven layers, aimed at your practice. You keep practicing.</h2>
       </div>
       <div class="caplist rv">
         {LAYERS.map(l => (
           <div class="cap">
             <h3><a href={`/infrastructure/${l.slug}/`}>{l.title}</a></h3>
             <div><span class="lbl">Does</span><p>{l.does}</p></div>
-            <div><span class="lbl">Includes</span><p>{l.caps.map(c => c.name).join(', ')}</p></div>
+            <div><span class="lbl">What you get</span><p>{l.win ? l.win.h : l.caps.map(c => c.name).join(', ')}</p></div>
           </div>
         ))}
       </div>

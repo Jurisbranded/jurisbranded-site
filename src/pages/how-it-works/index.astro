@@ -6,7 +6,7 @@ import { HOW } from '../../data/stage-more.mjs';
 import { LAYERS } from '../../data/stage.mjs';
 ---
 <Stage title="How it works | JurisBranded" description="How a JurisBranded engagement runs: one conversation, an assessment, one price, four weeks to running, then every layer every week.">
-  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow="How it works" title="From first conversation to every week after." lead="No long onboarding, no surprises. Here is exactly what happens, in order, and what we ask of you at each step." />
+  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow="How it works" title="From first conversation to every week after." lead="You keep practicing law. No retreats, no workshops, no long onboarding. Most of it happens online, and here is exactly what we ask of you at each step." />
   <section class="sec band" aria-labelledby="steps">
     <div class="wrap">
       <div class="narrow rv"><p class="eyebrow">The sequence</p><h2 id="steps">Seven steps. The last one repeats forever. That's the point.</h2></div>
@@ -25,7 +25,7 @@ import { LAYERS } from '../../data/stage.mjs';
       <div class="narrow rv">
         <p class="eyebrow">What we ask of you</p>
         <h2 id="you">The say is yours. The work is ours.</h2>
-        <p class="lead">A few conversations at the start and your sign-off on the site. After that, every piece we publish on your behalf sits on your calendar a week, two weeks and a month ahead. Approve, edit or reject anything. If the partners are busy, and they will be, the work keeps running.</p>
+        <p class="lead">An online assessment at the start and your sign-off on the site. After that, every piece we publish on your behalf sits on your calendar a week, two weeks and a month ahead. Approve, edit or reject anything. If the partners are busy, and they will be, the work keeps running.</p>
       </div>
       <div class="caplist rv">
         {LAYERS.map(l => <div class="cap"><h3><a href={`/infrastructure/${l.slug}/`}>{l.title}</a></h3><div><span class="lbl">We</span><p>{l.does}</p></div><div><span class="lbl">You</span><p>{l.caps[0].you}</p></div></div>)}

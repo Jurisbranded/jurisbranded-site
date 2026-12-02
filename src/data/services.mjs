@@ -196,10 +196,10 @@ export const SERVICES = [
     slug: 'law-firm-branding', name: 'Law firm branding', layer: 'brand',
     seoTitle: 'Law Firm Branding & Logo Design | Legal Brand Strategy | JurisBranded',
     desc: 'Law firm branding: positioning, voice, logo design and visual identity that carry the reputation the firm has earned into everything it publishes.',
-    h1: 'Law firm branding that sounds like you.',
-    lead: 'Positioning, voice, law firm logo design and visual identity, so every page, post and film sounds and looks like the same confident firm.',
+    h1: 'Law firm branding that attracts the clients you want.',
+    lead: 'Positioning, voice, law firm logo design and visual identity, deployed fast, so the firm draws the clients who help it evolve instead of chasing the next one. You keep practicing. We do the building.',
     usual: 'Legal branding is often treated as a logo refresh and a new color palette, delivered as a PDF that nobody opens again.',
-    ours: 'Brand is the first of our seven layers because everything else carries it. We define what the firm stands for, then hold every piece of work to it, every week.',
+    ours: 'It starts with an online brand and ethos assessment, not a retreat. We turn what it shows into a brand that is live in weeks, then hold every piece of work to it, every week.',
     includes: [
       { h: 'Positioning', p: 'Why the firm is worth choosing, in words the partners agree on.' },
       { h: 'Voice and messaging', p: 'A written voice guide, so the firm sounds like itself everywhere.' },
@@ -208,7 +208,7 @@ export const SERVICES = [
     ],
     faq: [
       { q: 'Do we have to rebrand?', a: 'Not necessarily. Often the strongest parts of an existing brand deserve to stay. We evolve what is working.' },
-      { q: 'How long does branding take?', a: 'The core brand work happens in the first weeks, alongside the new site.' },
+      { q: 'How long does branding take?', a: 'Weeks, not quarters. It starts with an online assessment, the core brand work happens alongside the new site, and publishing begins in week three.' },
     ],
     wink: 'Scales of justice, a column, and a gavel walk into a logo. We can do better.',
     related: ['law-firm-website-design', 'law-firm-video-production', 'law-firm-marketing'],

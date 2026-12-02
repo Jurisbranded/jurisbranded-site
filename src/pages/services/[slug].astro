@@ -22,6 +22,27 @@ const ld = [
 <Stage title={s.seoTitle} description={s.desc}>
   <PageHero crumbs={[{ label: 'Services', href: '/services/' }]} eyebrow={s.name} title={s.h1} lead={s.lead} />
 
+  {layer?.win && (
+  <section class="sec" aria-labelledby="wiifm">
+    <div class="wrap">
+      <div class="narrow rv"><p class="eyebrow">What's in it for you</p><h2 id="wiifm">{layer.win.h}</h2><p class="lead">{layer.win.lead}</p></div>
+      <div class="wins rv">{layer.win.items.map((w: any) => <div class="win"><h3>{w.h}</h3><p>{w.p}</p></div>)}</div>
+      {layer.practice?.proof && <div class="proofs rv">
+        {layer.practice.proof.map((pr: any) => (
+          <figure class={`proof proof-${pr.kind}`}>
+            <div class="proof-shot" aria-hidden="true">
+              {pr.kind === 'calendar' && <div class="mock-cal">{Array.from({ length: 35 }, (_, d) => <i style={`--n:${(d * 7) % 5}`}></i>)}</div>}
+              {pr.kind === 'report' && <div class="mock-rep"><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>}
+              {pr.kind === 'ethos' && <div class="mock-eth"><i></i><i></i><i></i><i></i><i></i></div>}
+            </div>
+            <figcaption><h3>{pr.h}</h3><p>{pr.p}</p>{pr.cta && <a class="pill ghost small" href={pr.href}>{pr.cta}</a>}<span class="wf">{pr.pending}</span></figcaption>
+          </figure>
+        ))}
+      </div>}
+    </div>
+  </section>
+  )}
+
   <section class="sec band" aria-labelledby="diff">
     <div class="wrap grid g2 rv" style="gap:48px;align-items:start">
       <div class="card"><p class="eyebrow">What firms usually get</p><p class="lead" style="margin-top:12px">{s.usual}</p></div>

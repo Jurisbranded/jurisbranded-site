@@ -45,15 +45,17 @@ export const LAYERS = [
       { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Listen, and tell us if it sounds like the firm.' },
     ],
     practice: {
-      h: 'Don\'t take our word for it. Look.',
+      h: 'Your clients are asking questions. Is your brand answering them?',
+      lead: 'Nine in ten people research their legal issue online before they contact an attorney. If your website and social media aren\'t talking about what they are asking, why would they choose you? Why would an AI recommend you? Why would search list you? Search and AI are too smart to recommend a firm blindly. They recommend the firm that answers.',
+      src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
       steps: [
-        { h: 'An online brand and ethos assessment', p: 'Partners take a short assessment online. It puts data behind what motivates the firm, so the brand rests on more than opinion.' },
-        { h: 'A 90-day topic plan', p: 'Several campaigns run at once, each built around a topic your prospective clients care about and each lasting up to six weeks.' },
-        { h: 'A weekly report', p: 'What launched last week, and what launches next. You can approve, edit or stop anything before it goes out.' },
+        { h: 'We learn the firm\'s voice', p: 'An online brand and ethos assessment, and our time with the firm, show what it stands for and how it sounds. Everything after is written in that voice.' },
+        { h: 'We find the questions', p: 'The questions asked by the clients who will evolve your firm, by matter and by city, become a 90-day topic plan.' },
+        { h: 'We answer them everywhere', p: 'On your site, in search, in AI answers and in the feeds your clients read. Every answer carries the brand.' },
       ],
       proof: [
-        { kind: 'calendar', h: 'Yes, that is a lot. On purpose.', p: 'Six campaigns at once, sixteen channels, more than a thousand touch points in one quarter. Every square has a reason to be there.' },
-        { kind: 'report', real: true, h: 'Every Monday, 7 AM', p: 'What we published last week, and what is lined up this week. A real recap, firm name pixelated.' },
+        { kind: 'calendar', h: 'This is a brand, answering.', p: 'One quarter for each of three real clients. Every square is an answer to something their clients are asking, in the firm\'s own voice.' },
+        { kind: 'report', real: true, h: 'Every Monday, 7 AM', p: 'Where the brand showed up last week, and where it shows up next. A real recap, firm name pixelated.' },
         { kind: 'ethos', h: 'Try the assessment yourself', p: 'The same ethos assessment every client starts with.', cta: 'Take the assessment', href: '#', pending: 'Placeholder: Jeff to send the Ethos test link' },
       ],
     },

@@ -36,6 +36,8 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
       <div class="narrow rv">
         <p class="eyebrow">In practice</p>
         <h2 id="ex">{layer.practice.h}</h2>
+        {layer.practice.lead && <p class="lead">{layer.practice.lead}</p>}
+        {layer.practice.src && <p class="note">Source: <a href={layer.practice.src.url} rel="noopener">{layer.practice.src.label}</a></p>}
       </div>
       <ol class="psteps rv">
         {layer.practice.steps.map((st, i) => <li><span class="pn">{i + 1}</span><h3>{st.h}</h3><p>{st.p}</p></li>)}

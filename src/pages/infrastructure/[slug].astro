@@ -14,11 +14,52 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
 <Stage title={`${SEO[layer.slug]} | ${layer.title} Layer | JurisBranded`} description={`${layer.title}: ${layer.does} ${layer.lead}`}>
   <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead} />
 
-  <section class="sec band" aria-labelledby="caps">
+  {layer.win && (
+  <section class="sec" aria-labelledby="win">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">What's in it for you</p>
+        <h2 id="win">{layer.win.h}</h2>
+        <p class="lead">{layer.win.lead}</p>
+      </div>
+      <div class="wins rv">
+        {layer.win.items.map(w => <div class="win"><h3>{w.h}</h3><p>{w.p}</p></div>)}
+      </div>
+    </div>
+  </section>
+  )}
+
+  {layer.practice && (
+  <section class="sec band" aria-labelledby="ex">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">In practice</p>
+        <h2 id="ex">{layer.practice.h}</h2>
+      </div>
+      <ol class="psteps rv">
+        {layer.practice.steps.map((st, i) => <li><span class="pn">{i + 1}</span><h3>{st.h}</h3><p>{st.p}</p></li>)}
+      </ol>
+      <div class="proofs rv">
+        {layer.practice.proof.map(pr => (
+          <figure class={`proof proof-${pr.kind}`}>
+            <div class="proof-shot" aria-hidden="true">
+              {pr.kind === 'calendar' && <div class="mock-cal">{Array.from({ length: 35 }, (_, d) => <i style={`--n:${(d * 7) % 5}`}></i>)}</div>}
+              {pr.kind === 'report' && <div class="mock-rep"><b></b><i></i><i></i><i></i><b></b><i></i><i></i></div>}
+              {pr.kind === 'ethos' && <div class="mock-eth"><i></i><i></i><i></i><i></i><i></i></div>}
+            </div>
+            <figcaption><h3>{pr.h}</h3><p>{pr.p}</p>{pr.cta && <a class="pill ghost small" href={pr.href}>{pr.cta}</a>}<span class="wf">{pr.pending}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
+
+  <section class={layer.practice ? "sec" : "sec band"} aria-labelledby="caps">
     <div class="wrap">
       <div class="narrow rv">
         <p class="eyebrow">What's in it</p>
-        <h2 id="caps">What we do, and what you do.</h2>
+        <h2 id="caps">{layer.win ? 'We do the work. You approve what matters.' : 'What we do, and what you do.'}</h2>
         <p class="lead">You see every piece we publish on your behalf a week, two weeks and a month ahead. Approve it, edit it, reject it, or let it run.</p>
       </div>
       <div class="caplist rv">
@@ -33,7 +74,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="feeds">
+  <section class={layer.practice ? "sec band" : "sec"} aria-labelledby="feeds">
     <div class="narrow center rv">
       <p class="eyebrow">How it connects</p>
       <h2 id="feeds">One layer of seven.</h2>
@@ -43,6 +84,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
     </div>
   </section>
 
+  {!layer.practice && (
   <section class="sec band" aria-labelledby="ex">
     <div class="narrow rv">
       <p class="eyebrow">In practice</p>
@@ -50,6 +92,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
       <p class="lead">{LAYER_EXAMPLE[layer.slug]}</p>
     </div>
   </section>
+  )}
 
   <Conversation heading={`Where does your ${layer.title.toLowerCase()} stand today?`} band={false} />
 </Stage>

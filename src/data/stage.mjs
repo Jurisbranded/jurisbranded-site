@@ -22,16 +22,39 @@ export const NAV = [
 
 export const LAYERS = [
   {
-    slug: 'brand', title: 'Brand', does: 'Defines what the firm stands for, how it sounds, and how it looks.',
-    lead: 'Before anything is built or published, we guide you through creating clear answers to your prospective clients\' first question: “Why you?” Then we give those answers a voice, a look and a sound that every other layer carries.',
+    slug: 'brand', title: 'Brand', does: 'Attracts the clients who help the firm evolve.',
+    lead: 'Without a brand, a firm takes whatever comes over the transom and chases the next client. With one, the firm is presented so clearly that the right clients find it, choose it, and send others like them. You know you want that. Nobody taught you how to build it. That part is ours.',
+    win: {
+      h: 'Lawyers keep lawyering. The brand stays crisp.',
+      lead: 'Defining and deploying a brand strategy is hard, and it is not what law school prepared anyone for. Our process makes it easy and fast, without pulling a single attorney off a matter.',
+      items: [
+        { h: 'The right clients, not just more of them', p: 'The firm is presented to attract the matters and the people that move it where it wants to go.' },
+        { h: 'One clear answer to “Why you?”', p: 'Every attorney, every page and every post gives the same answer, so a referral hears what it was promised.' },
+        { h: 'Live in weeks, not quarters', p: 'It starts with an online assessment, not a retreat. Publishing begins in week three.' },
+        { h: 'Trust that holds up', p: 'Google treats legal advice as “Your Money or Your Life” content and holds it to a higher standard of trust. A crisp, consistent brand is where that trust starts.' },
+      ],
+    },
     caps: [
-      { name: 'Positioning', we: 'Study where the firm stands in its market and define what sets it apart.', you: 'A few honest conversations about where the firm is going.' },
-      { name: 'Firm and attorney identity', we: 'Shape how the firm and each attorney are presented, so they read as one firm.', you: 'Approve the direction.' },
-      { name: 'Voice and messaging', we: 'Write the firm\'s voice down, so every page, post and email sounds like you.', you: 'Tell us when something doesn\'t sound like you.' },
+      { name: 'Positioning', we: 'Define what sets the firm apart, from the assessment data and your market.', you: 'Take the assessment. It runs online.' },
+      { name: 'Firm and attorney identity', we: 'Present the firm and each attorney so they read as one firm with one promise.', you: 'Approve the direction.' },
+      { name: 'Voice and messaging', we: 'Write the firm\'s voice down, so every page, post and email sounds like you on your best day.', you: 'Nothing, unless something doesn\'t sound like you.' },
       { name: 'Visual identity', we: 'Refine or create the logo, colors, type and photography that carry the reputation.', you: 'Approve the design.' },
       { name: 'Video and the signature film', we: 'Produce the firm\'s film and short videos from its work.', you: 'Approve the film. Short videos appear on your calendar ahead of time.' },
-      { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Tell us what the firm sounds like.' },
+      { name: 'The firm\'s anthem', we: 'Compose a musical signature for the film, the podcast and events.', you: 'Listen, and tell us if it sounds like the firm.' },
     ],
+    practice: {
+      h: 'Don\'t take our word for it. Look.',
+      steps: [
+        { h: 'An online brand and ethos assessment', p: 'Partners take a short assessment online. It puts data behind what motivates the firm, so the brand rests on more than opinion.' },
+        { h: 'A 90-day topic plan', p: 'Several campaigns run at once, each built around a topic your prospective clients care about and each lasting up to six weeks.' },
+        { h: 'A weekly report', p: 'What launched last week, and what launches next. You can approve, edit or stop anything before it goes out.' },
+      ],
+      proof: [
+        { kind: 'calendar', h: 'One client\'s 90 days', p: 'A real client calendar, name blurred. Yes, that is a lot. Every piece has a reason to be there.', pending: 'Placeholder: Jeff to send a calendar screenshot' },
+        { kind: 'report', h: 'This week\'s report', p: 'What launched, and what is about to. Real client, name blurred.', pending: 'Placeholder: Jeff to send a sample weekly report' },
+        { kind: 'ethos', h: 'Try the assessment yourself', p: 'The same ethos assessment every client starts with.', cta: 'Take the assessment', href: '#', pending: 'Placeholder: Jeff to send the Ethos test link' },
+      ],
+    },
     feeds: 'Brand comes first because everything else carries it. The site expresses it, Authority speaks in its voice, Reputation proves it.',
   },
   {

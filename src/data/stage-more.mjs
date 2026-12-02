@@ -14,7 +14,7 @@ export const SOCIAL = [
 
 // What a typical month looks like in each layer. Illustrative, not a client claim.
 export const LAYER_EXAMPLE = {
-  brand: 'In the first weeks we sit down with the partners, and with a few clients if you allow it. We ask why people choose the firm and why they stay. The answer becomes a short written voice guide, a refined look, and the script for the firm\'s film. Every page, post and email after that is held to it.',
+  brand: 'It starts online, with a brand and ethos assessment that puts data behind what motivates the firm. That becomes a written voice guide, a refined look, the script for the firm\'s film, and a 90-day topic plan. Every page, post and email after that is held to it.',
   foundation: 'The new site is built on our servers while the old one keeps running. You review it page by page. On launch day nothing breaks: every old address points to its new home, so the search standing the firm has earned carries over.',
   visibility: 'Each month we check how the firm appears for the matters it wants more of, in the cities it serves, on Google, on maps and in AI answers. Where it is missing, we fix the cause: a thin page, an outdated profile, a directory listing with the wrong suite number.',
   authority: 'A partner mentions a ruling that changes how clients should handle a common problem. That week it becomes an article. The next month it is a short video and a segment of the podcast. By the end of the year it is a chapter in the firm\'s book.',

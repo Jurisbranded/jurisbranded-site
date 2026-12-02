@@ -6,14 +6,14 @@ import Conversation from '../../components/stage/Conversation.astro';
 <Stage title="Tanngrisnir's story | JurisBranded" description="Why a law firm marketing company has a goat in a pinstripe suit, his brother Tanngnjóstr, and what Thor's goats have to do with compounding.">
   <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="Tanngrisnir's story" title="Yes, there is a goat." lead="Every serious firm needs one member of the team who never takes himself too seriously. Ours wears pinstripes." />
 
-  <section class="sec dawnfield" aria-labelledby="meet">
-    <div class="wrap grid g2 rv tg-meet" style="align-items:center;gap:56px">
-      <div class="tg-stage">
+  <section class="sec dawnfield tg-meet-sec" aria-labelledby="meet">
+    <div class="wrap stage-row tg-meet">
+      <div class="tg-stage tg-home">
         <img id="tgStill" src="/media/stage/tg_wink_first.webp" width="960" height="960" alt="Tanngrisnir, the JurisBranded law firm marketing mascot, a goat in a pinstripe suit, mid-wink">
         <video id="tgWink" muted playsinline preload="none" aria-hidden="true"><source data-src="/media/stage/tg_wink.webm" type="video/webm"></video>
       </div>
-      <div>
-        <p class="eyebrow">Meet the goat</p>
+      <div class="tg-meet-copy">
+        <p class="eyebrow">Meet Tanngrisnir</p>
         <h2 id="meet">Tanngrisnir. Senior Partner, Wink Division.</h2>
         <p class="lead">In Norse legend, Tanngrisnir was one of the two goats that pulled Thor's chariot across the sky. His name means, roughly, "the one who bares his teeth." He was not built for subtlety.</p>
       </div>
@@ -39,13 +39,15 @@ import Conversation from '../../components/stage/Conversation.astro';
       </div>
       <div class="grid g2 rv tg-bros" style="margin-top:48px">
         <article class="card tg-bro mon">
-          <div class="tg-meme" role="img" aria-label="Monday: Tanngrisnir meme, artwork coming soon"><span class="wf">Pending: Monday graphic</span></div>
+          <div class="tg-meme has-img" data-memes><img src="/media/memes/mon-11.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngrisnir meme: &ldquo;Your best client this year will arrive because of something you build this Monday. Build accordingly.&rdquo;"><img src="/media/memes/mon-2.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngrisnir meme: &ldquo;Your competitors are reading another LinkedIn carousel. You're building something they'll never catch.&rdquo;" hidden><img src="/media/memes/mon-12.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngrisnir meme: &ldquo;The firms still here in ten years are the ones grinning today. The rest are grinding.&rdquo;" hidden><img src="/media/memes/mon-10.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngrisnir meme: &ldquo;Every Monday is a referendum. You either show up like you mean it, or you show up.&rdquo;" hidden></div>
+          <div class="tg-dots"><button type="button" aria-label="Show Tanngrisnir meme 1 of 4" aria-pressed="true"></button><button type="button" aria-label="Show Tanngrisnir meme 2 of 4" aria-pressed="false"></button><button type="button" aria-label="Show Tanngrisnir meme 3 of 4" aria-pressed="false"></button><button type="button" aria-label="Show Tanngrisnir meme 4 of 4" aria-pressed="false"></button></div>
           <p class="meta">Mondays</p>
           <h3>Tanngrisnir opens the week.</h3>
           <p>The week ahead, argued like a closing statement.</p>
         </article>
         <article class="card tg-bro fri">
-          <div class="tg-meme" role="img" aria-label="Friday: Tanngnjóstr meme, artwork coming soon"><span class="wf">Pending: Friday graphic</span></div>
+          <div class="tg-meme has-img" data-memes><img src="/media/memes/fri-8.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngnjóstr meme: &ldquo;We don't track referrals. Referrals just sort of happen, like weather. You can't really measure weather.&rdquo;"><img src="/media/memes/fri-1.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngnjóstr meme: &ldquo;My nephew's building the website. He's in college. Has a flair for it. Saves us a fortune.&rdquo;" hidden><img src="/media/memes/fri-10.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngnjóstr meme: &ldquo;Honestly, the website's been fine since 2014. Nobody really looks at those anymore anyway, right?&rdquo;" hidden><img src="/media/memes/fri-5.webp" width="720" height="720" loading="lazy" decoding="async" alt="Tanngnjóstr meme: &ldquo;We tried branding once. Got a logo. Put it on the letterhead. Pretty sure it's working.&rdquo;" hidden></div>
+          <div class="tg-dots"><button type="button" aria-label="Show Tanngnjóstr meme 1 of 4" aria-pressed="true"></button><button type="button" aria-label="Show Tanngnjóstr meme 2 of 4" aria-pressed="false"></button><button type="button" aria-label="Show Tanngnjóstr meme 3 of 4" aria-pressed="false"></button><button type="button" aria-label="Show Tanngnjóstr meme 4 of 4" aria-pressed="false"></button></div>
           <p class="meta">Fridays</p>
           <h3>Tanngnjóstr closes it.</h3>
           <p>He has a few thoughts on the Yellow Pages. Mostly that it was enough.</p>
@@ -83,7 +85,9 @@ import Conversation from '../../components/stage/Conversation.astro';
     if (safari || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
       v.querySelectorAll('source[data-src]').forEach(x => x.src = x.dataset.src); v.load();
-      v.addEventListener('canplaythrough', () => { v.play().then(() => v.parentNode.classList.add('live')).catch(() => {}); }, { once: true }); }, { threshold: .4 });
+      v.addEventListener('canplaythrough', () => setTimeout(() => { v.play().then(() => v.parentNode.classList.add('live')).catch(() => {}); }, 900), { once: true }); }, { threshold: .6 });
     io.observe(v); })();
+  document.querySelectorAll('[data-memes]').forEach(g => { const imgs = g.querySelectorAll('img'), dots = g.nextElementSibling.querySelectorAll('button');
+    dots.forEach((d, i) => d.addEventListener('click', () => { imgs.forEach((im, j) => im.hidden = j !== i); dots.forEach((x, j) => x.setAttribute('aria-pressed', j === i ? 'true' : 'false')); })); });
   </script>
 </Stage>

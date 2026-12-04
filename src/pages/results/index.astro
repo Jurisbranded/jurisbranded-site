@@ -2,6 +2,7 @@
 import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 ---
 <Stage title="Results | JurisBranded" description="What firms that run on the Managed Brand Infrastructure System have to show for it, and how we measure it honestly.">
   <PageHero eyebrow="Results" title="The work is the introduction." lead="There is only so much a marketing company can say about itself. At some point the work has to speak. Results vary; every firm and every market is different." />
@@ -13,8 +14,9 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="feat">
-    <div class="wrap grid g2 rv" style="gap:56px;align-items:start">
+  <section class="sec av-sec" aria-labelledby="feat">
+    <AvatarIntro id="results">
+    <div class="grid g2 rv" style="gap:56px;align-items:start">
       <div>
         <p class="eyebrow">Featured story</p>
         <h2 id="feat">A Florida creditors' rights firm, thirty years in.</h2>
@@ -26,6 +28,7 @@ import Conversation from '../../components/stage/Conversation.astro';
         <div class="card"><h3>What changed</h3><p>The firm became easy to find wherever its clients look. The work kept compounding long after any campaign would have ended.</p><span class="wf">Draft: Jeff to confirm details and add numbers</span></div>
       </div>
     </div>
+    </AvatarIntro>
   </section>
 
   <section class="sec band" aria-labelledby="measure">

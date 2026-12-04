@@ -1,0 +1,47 @@
+---
+// Second-section avatar intro: Gefion or Jens on the left (bottom-flush, like Tanngrisnir
+// in the home film band), the section's own content on the right (same 1 : 1.5 split as home).
+// Wrap the section's existing content: <AvatarIntro id="brand"> ...content... </AvatarIntro>
+// The parent <section> needs class "av-sec".
+import { AVATAR_INTROS, SPEAKERS } from '../../data/avatar-intros.mjs';
+const { id } = Astro.props;
+const intro = AVATAR_INTROS[id];
+const sp = intro ? SPEAKERS[intro.who] : null;
+const src = intro?.video ? `/media/avatars/${id}.mp4` : null;
+const poster = intro?.video ? `/media/avatars/${id}.webp` : null;
+---
+{intro ? (
+<div class="wrap av-row">
+  <figure class={`av-stage av-${intro.who}`} data-av>
+    {src ? (
+      <>
+        <video src={src} poster={poster} playsinline preload="none" width="720" height="1280" aria-label={`${sp.name} introduces this section`}></video>
+        <button class="pill av-play" type="button" data-av-play><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Hear from {sp.name}</button>
+      </>
+    ) : (
+      <div class="av-ph">
+        <span class="av-face" style={`background-image:url(${sp.face})`} aria-hidden="true"></span>
+        <span class="av-name">{sp.name}</span>
+        <span class="wf">Placeholder: {sp.name}'s intro video (JOGG, avatar {sp.avatar})</span>
+      </div>
+    )}
+    <details class="av-tx">
+      <summary>Read what {sp.name} says</summary>
+      <p>{intro.script}</p>
+    </details>
+  </figure>
+  <div class="av-copy"><slot /></div>
+</div>
+) : (<slot />)}
+
+<script is:inline>
+(() => {
+  document.querySelectorAll('[data-av]').forEach(fig => {
+    const v = fig.querySelector('video'), b = fig.querySelector('[data-av-play]');
+    if (!v || !b || fig.dataset.avReady) return;
+    fig.dataset.avReady = '1';
+    b.addEventListener('click', () => { v.controls = true; v.play().catch(() => {}); fig.classList.add('playing'); });
+    v.addEventListener('ended', () => fig.classList.remove('playing'));
+  });
+})();
+</script>

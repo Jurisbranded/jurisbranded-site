@@ -4,17 +4,20 @@ import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { CODE } from '../../data/stage.mjs';
 import { HISTORY } from '../../data/stage-more.mjs';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 ---
 <Stage title="About | JurisBranded" description="Managed Brand Infrastructure, engineered specifically for law firms. Why JurisBranded built the Managed Brand Infrastructure System, where it came from, and how we work.">
   <PageHero eyebrow="About" title="Why we build infrastructure, not campaigns." lead="A law firm's reputation takes decades to build. It should live in something that lasts as long and gets stronger every week, not in a campaign that ends when the budget does." />
 
-  <section class="sec band" aria-labelledby="today">
+  <section class="sec band av-sec" aria-labelledby="today">
+    <AvatarIntro id="about">
     <div class="narrow rv">
       <p class="eyebrow">Today</p>
       <h2 id="today">Marketers first. Builders by necessity.</h2>
       <p class="lead">We come to this work as marketers. Over the years we found that the best work for a firm kept getting lost between vendors: the designer, the web host, the writer, the review service, the person who sent the report nobody read. We tried the twelve-vendor approach once. Everyone blamed someone else, and nobody answered the phone on Fridays. So we brought it all under one roof, on our own machinery, and we run it every week.</p>
       <p class="lead">Technology has changed how much we can do and how closely the parts can work together. It has not changed the responsibility that comes with carrying someone else's name.</p>
     </div>
+    </AvatarIntro>
   </section>
 
   <section class="sec" aria-labelledby="hist">

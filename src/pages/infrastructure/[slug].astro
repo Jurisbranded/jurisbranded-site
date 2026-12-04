@@ -6,6 +6,7 @@ import ProofFrames from '../../components/stage/ProofFrames.astro';
 import { LAYERS } from '../../data/stage.mjs';
 import { LAYER_EXAMPLE } from '../../data/stage-more.mjs';
 import { SERVICES } from '../../data/services.mjs';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 export function getStaticPaths() { return LAYERS.map((l, i) => ({ params: { slug: l.slug }, props: { layer: l, index: i } })); }
 const { layer, index } = Astro.props;
 const others = LAYERS.filter(l => l.slug !== layer.slug);
@@ -16,8 +17,8 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
   <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead}>{layer.src && <p class="note hero-src">Source: <a href={layer.src.url} rel="noopener">{layer.src.label}</a></p>}</PageHero>
 
   {layer.win && (
-  <section class="sec" aria-labelledby="win">
-    <div class="wrap">
+  <section class="sec av-sec" aria-labelledby="win">
+    <AvatarIntro id={layer.slug}>
       <div class="narrow rv">
         <p class="eyebrow">What's in it for you</p>
         <h2 id="win">{layer.win.h}</h2>
@@ -26,7 +27,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
       <div class="wins rv">
         {layer.win.items.map(w => <div class="win"><h3>{w.h}</h3><p>{w.p}</p></div>)}
       </div>
-    </div>
+    </AvatarIntro>
   </section>
   )}
 

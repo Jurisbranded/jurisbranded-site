@@ -5,16 +5,19 @@ import LayerGrid from '../../components/stage/LayerGrid.astro';
 import Faq from '../../components/stage/Faq.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { FAQ } from '../../data/stage.mjs';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 ---
 <Stage title="Managed Brand Infrastructure System for Law Firms | JurisBranded" description="Managed Brand Infrastructure, engineered specifically for law firms. The Managed Brand Infrastructure System: seven layers that let a law firm's reputation be found, believed and chosen, built and run for one price.">
   <PageHero eyebrow="The Infrastructure" title="The Managed Brand Infrastructure System." lead="Managed Brand Infrastructure, engineered specifically for law firms. Everything your firm's reputation lives in, built by us and run by us every week: the site, the visibility, the body of work, the reviews, the conversations and the reporting. It gains value the longer it runs." />
 
-  <section class="sec band" aria-labelledby="for">
+  <section class="sec band av-sec" aria-labelledby="for">
+    <AvatarIntro id="infrastructure">
     <div class="narrow center rv">
       <p class="eyebrow">Who it's for</p>
       <h2 id="for">For firms that have already earned their seat at the table.</h2>
       <p class="lead">Focused firms, usually ten to fifty attorneys, with a reputation built on years of good work. You don't need to be discovered. You need to be found, by the right people, every time they look.</p>
     </div>
+    </AvatarIntro>
   </section>
 
   <section class="sec dawnfield" aria-labelledby="six">

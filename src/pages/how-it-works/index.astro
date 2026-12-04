@@ -4,14 +4,15 @@ import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { HOW } from '../../data/stage-more.mjs';
 import { LAYERS } from '../../data/stage.mjs';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 ---
 <Stage title="How it works | JurisBranded" description="How a JurisBranded engagement runs: one conversation, an assessment, one price, four weeks to running, then every layer every week.">
   <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow="How it works" title="From first conversation to every week after." lead="You keep practicing law. No retreats, no workshops, no long onboarding. Most of it happens online, and here is exactly what we ask of you at each step." />
-  <section class="sec band" aria-labelledby="steps">
-    <div class="wrap">
+  <section class="sec band av-sec" aria-labelledby="steps">
+    <AvatarIntro id="how-it-works">
       <div class="narrow rv"><p class="eyebrow">The sequence</p><h2 id="steps">Seven steps. The last one repeats forever. That's the point.</h2></div>
       <ol class="history rv" style="max-width:760px">{HOW.map(h => <li><h3>{h.head}</h3><p>{h.body}</p></li>)}</ol>
-    </div>
+    </AvatarIntro>
   </section>
   <section class="sec" aria-labelledby="keep">
     <div class="narrow center rv">

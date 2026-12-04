@@ -9,7 +9,9 @@ export const NAV = [
   { label: 'Services', href: '/services/', children: 'services' },
   { label: 'Who we serve', href: '/who-we-serve/', children: 'practices' },
   { label: 'Results', href: '/results/' },
-  { label: 'Blog', href: '/blog/', children: [
+  { label: 'Resources', href: '/tools/ethos-assessment/', children: [
+    { label: 'Ethos assessment', href: '/tools/ethos-assessment/' },
+    { label: 'The seven firm voices', href: '/chrysalis/profiles/' },
     { label: 'The blog', href: '/blog/' },
     { label: 'Insights', href: '/insights/' },
   ] },
@@ -56,7 +58,7 @@ export const LAYERS = [
       proof: [
         { kind: 'calendar', h: 'This is a brand, answering.', p: 'One quarter for each of three real clients. Every square is an answer to something their clients are asking, in the firm\'s own voice.' },
         { kind: 'report', real: true, h: 'Every Monday, 7 AM', p: 'Where the brand showed up last week, and where it shows up next. A real recap, firm name pixelated.' },
-        { kind: 'ethos', h: 'Try the assessment yourself', p: 'The same ethos assessment every client starts with.', cta: 'Take the assessment', href: '#', pending: 'Placeholder: Jeff to send the Ethos test link' },
+        { kind: 'ethos', h: 'Try the assessment yourself', p: 'The same ethos assessment every client starts with.', cta: 'Take the assessment', href: '/tools/ethos-assessment/' },
       ],
     },
     feeds: 'Brand comes first because everything else carries it. The site expresses it, Authority speaks in its voice, Reputation proves it.',

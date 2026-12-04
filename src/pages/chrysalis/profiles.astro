@@ -12,7 +12,7 @@ const profiles = [
 ];
 ---
 <Stage title="Firm Voice Profiles | JurisBranded" description="The seven Chrysalis firm voice profiles, built on the Big Five (OCEAN) model. Download any profile as a one-page PDF.">
-  <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="The Chrysalis" title="Seven firm voices." lead="Every firm already has a voice. The Chrysalis names it, using the Big Five personality model. Find yours, then send your partners the one that sounds like the firm across the street." />
+  <PageHero crumbs={[{ label: 'Resources', href: '/tools/ethos-assessment/' }]} eyebrow="The Chrysalis" title="Seven firm voices." lead="Every firm already has a voice. The Chrysalis names it, using the Big Five personality model. Find yours, then send your partners the one that sounds like the firm across the street." />
   <section class="sec band" aria-label="Profiles">
     <div class="grid g3 rv">
       {profiles.map(p => (
@@ -24,6 +24,6 @@ const profiles = [
         </a>
       ))}
     </div>
-    <p class="rv" style="margin-top:32px"><a href="/chrysalis/profiles/all-seven-profiles.pdf" target="_blank" rel="noopener">Download all seven in one PDF</a></p>
+    <p class="rv" style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="pill" href="/tools/ethos-assessment/">Find your firm's voice</a><a class="textlink" href="/chrysalis/profiles/all-seven-profiles.pdf" target="_blank" rel="noopener">Download all seven in one PDF</a></p>
   </section>
 </Stage>

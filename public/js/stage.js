@@ -91,3 +91,15 @@ document.querySelectorAll('[data-form]').forEach(f => {
     } catch { status.textContent = 'That did not go through. Please try again in a minute.'; }
   });
 });
+
+/* Ethos result taken on /tools/ethos-assessment/ rides along with every other form,
+   so the firm never repeats the assessment after it gets in touch. */
+(() => {
+  let r = null; try { r = JSON.parse(localStorage.getItem('jb-ethos') || 'null'); } catch {}
+  if (!r || !r.key) return;
+  const add = (f, n, v) => { if (f.querySelector(`input[name="${n}"]`)) return; const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
+  document.querySelectorAll('[data-form]').forEach(f => {
+    add(f, 'ethos_profile', r.name || ''); add(f, 'ethos_key', r.key); add(f, 'ethos_answers', (r.answers || []).join(','));
+    add(f, 'ethos_traits', Object.entries(r.traits || {}).map(([t, v]) => t + ':' + v).join(','));
+  });
+})();

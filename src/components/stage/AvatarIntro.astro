@@ -7,8 +7,10 @@ import { AVATAR_INTROS, SPEAKERS } from '../../data/avatar-intros.mjs';
 const { id } = Astro.props;
 const intro = AVATAR_INTROS[id];
 const sp = intro ? SPEAKERS[intro.who] : null;
-const src = intro?.video ? `/media/avatars/${id}.mp4` : null;
-const poster = intro?.video ? `/media/avatars/${id}.webp` : null;
+const file = intro?.video ? id : sp?.sample;
+const isSample = !intro?.video && !!sp?.sample;
+const src = file ? `/media/avatars/${file}.mp4` : null;
+const poster = file ? `/media/avatars/${file}.webp` : null;
 ---
 {intro ? (
 <div class="wrap av-row">
@@ -17,6 +19,7 @@ const poster = intro?.video ? `/media/avatars/${id}.webp` : null;
       <>
         <video src={src} poster={poster} playsinline preload="none" width="720" height="1280" aria-label={`${sp.name} introduces this section`}></video>
         <button class="pill av-play" type="button" data-av-play><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Hear from {sp.name}</button>
+        {isSample && <span class="wf av-wf">Placeholder video</span>}
       </>
     ) : (
       <div class="av-ph">

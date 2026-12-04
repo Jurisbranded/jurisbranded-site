@@ -719,13 +719,15 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .av-copy .center{text-align:left}
 .av-copy .wins{margin-top:32px}
 .av-stage{position:relative;margin:0;width:min(100%,360px);justify-self:center;align-self:end}
-.av-stage video,.av-ph{display:block;width:100%;aspect-ratio:9/16;border-radius:22px 22px 0 0;background:#1B2340;object-fit:cover;box-shadow:0 -10px 40px rgba(210,114,50,.16)}
+.av-stage video,.av-ph{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px 22px 0 0;background:#1B2340;object-fit:cover;box-shadow:0 -10px 40px rgba(210,114,50,.16)}
 .av-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:linear-gradient(180deg,#26305A 0%,#141A33 100%);color:#E6E9F0}
 .av-face{width:112px;height:112px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
 .av-name{font:500 26px/1.1 var(--display)}
 .av-ph .wf{margin-top:4px;max-width:240px}
 .av-play{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .av-stage.playing .av-play{display:none}
+.av-wf{position:absolute;top:10px;left:10px;z-index:2}
+.av-stage.playing .av-wf{display:none}
 .av-tx{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px}
 .av-tx summary{display:inline-block;cursor:pointer;color:#E6E9F0;text-shadow:0 1px 6px rgba(0,0,0,.85);text-decoration:underline;padding:6px 10px}
 .av-tx[open]{position:static;background:var(--surface);border:1px solid var(--line);border-top:0;padding:10px 16px 14px;text-align:left}

@@ -1,10 +1,12 @@
 // Avatar intros: one short JOGG video per main page, shown at the left of the page's second section
 // (placed like Tanngrisnir in the home film band). Scripts approved by Jeff 2026-12-04.
+// Until a page's own render arrives, it plays its speaker's stand-in sample (`sample`, rendered 2026-12-04
+// with stand-in avatars: Tessa/Sanna for Gefion, Neil/Michael for Jens; to be redone).
 // When a render arrives, drop it in public/media/avatars/<key>.mp4 (+ <key>.webp poster) and set `video: true`.
 
 export const SPEAKERS = {
-  gefion: { name: 'Gefion', voice: 'Sanna Hartfield', avatar: 'Alice', face: '/media/stage/gefion.webp' },
-  jens: { name: 'Jens', voice: 'Mike, Southern', emotion: 'Confident', avatar: 'Jens Fjenden', face: '/media/stage/jens.webp' },
+  gefion: { name: 'Gefion', voice: 'Sanna Hartfield', avatar: 'Alice', face: '/media/stage/gefion.webp', sample: 'gefion-sample' },
+  jens: { name: 'Jens', voice: 'Mike, Southern', emotion: 'Confident', avatar: 'Jens Fjenden', face: '/media/stage/jens.webp', sample: 'jens-sample' },
 };
 
 export const AVATAR_INTROS = {

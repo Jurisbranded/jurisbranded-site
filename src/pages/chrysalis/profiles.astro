@@ -1,0 +1,29 @@
+---
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+const profiles = [
+  { slug: 'diplomat', name: 'The Diplomat', ocean: 'High Agreeableness · High Emotional Stability · High Conscientiousness', voice: 'Calm and steady.' },
+  { slug: 'advocate', name: 'The Advocate', ocean: 'High Agreeableness · High Extraversion · High Emotional Stability', voice: 'Warm and protective.' },
+  { slug: 'technician', name: 'The Technician', ocean: 'Very High Conscientiousness · Reserved · Proven Methods', voice: 'Precise and thorough.' },
+  { slug: 'disruptor', name: 'The Disruptor', ocean: 'High Openness · High Extraversion · Flexible Structure', voice: 'Curious and inventive.' },
+  { slug: 'rainmaker', name: 'The Rainmaker', ocean: 'High Extraversion · High Emotional Stability · Direct and Driven', voice: 'Confident and energetic.' },
+  { slug: 'strategist', name: 'The Strategist', ocean: 'High Conscientiousness · High Openness · High Emotional Stability', voice: 'Measured and far-sighted.' },
+  { slug: 'enforcer', name: 'The Enforcer', ocean: 'Very High Conscientiousness · Direct · Reserved', voice: 'Direct and relentless.' },
+];
+---
+<Stage title="Firm Voice Profiles | JurisBranded" description="The seven Chrysalis firm voice profiles, built on the Big Five (OCEAN) model. Download any profile as a one-page PDF.">
+  <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="The Chrysalis" title="Seven firm voices." lead="Every firm already has a voice. The Chrysalis names it, using the Big Five personality model. Find yours, then send your partners the one that sounds like the firm across the street." />
+  <section class="sec band" aria-label="Profiles">
+    <div class="grid g3 rv">
+      {profiles.map(p => (
+        <a class="card svc" href={`/chrysalis/profiles/the-${p.slug}.pdf`} target="_blank" rel="noopener">
+          <p class="eyebrow">{p.voice}</p>
+          <h3>{p.name}</h3>
+          <p>{p.ocean}</p>
+          <p class="go">Open the profile (PDF)</p>
+        </a>
+      ))}
+    </div>
+    <p class="rv" style="margin-top:32px"><a href="/chrysalis/profiles/all-seven-profiles.pdf" target="_blank" rel="noopener">Download all seven in one PDF</a></p>
+  </section>
+</Stage>

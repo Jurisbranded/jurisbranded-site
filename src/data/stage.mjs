@@ -148,7 +148,7 @@ export const FAQ = [
   { q: 'Who writes the articles?', a: 'We do, in your firm\'s voice. Your attorneys can review any piece before it goes out, and never start from a blank page.' },
   { q: 'Do we have to approve everything?', a: 'No. You always see what is coming a week, two weeks and a month ahead, and you can approve, edit or reject any piece. If you are busy, the work keeps running in your voice and to your standards. Anything that carries your license gets your explicit sign-off.' },
   { q: 'How long until it is running?', a: 'Fully running in four weeks. Accounts in week one, the site in weeks two to four, publishing from week three.' },
-  { q: 'We already have a marketing person. Does this replace them?', a: 'No. Your marketing lead keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
+  { q: 'We already have a marketing team. Does this replace them?', a: 'No. Your marketing team keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
 ];
 
 // Insights: topics planned until the first articles are published.

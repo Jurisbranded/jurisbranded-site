@@ -102,7 +102,7 @@ export const FAQ_FULL = [
   { group: 'Fit', items: [
     { q: 'Is JurisBranded an agency?', a: 'No. Agencies run campaigns that rise and fall. We are the Managed Brand Infrastructure System, the first of its kind for law firms. We build and run your firm\'s brand infrastructure, the brand, website, visibility, publishing, reputation, intake and reporting, as one system that gains value every week it runs.' },
     { q: 'What kind of firm is the right fit?', a: 'Established firms with a clear practice and a reputation worth building on, usually ten to fifty attorneys and mostly built on referrals. If what you need is a short campaign, we will tell you and point you somewhere better.' },
-    { q: 'We already have a marketing person. Does this replace them?', a: 'No. Your marketing lead keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
+    { q: 'We already have a marketing team. Does this replace them?', a: 'No. Your marketing team keeps the strategy, the voice and the relationship with the partners. We add the engine behind them.' },
   ] },
   { group: 'Scope and price', items: [
     { q: 'What does it cost?', a: 'One bundled price that covers every layer. Nothing is sold à la carte and there are no upsells. We are not the cheapest, and we say so up front.' },

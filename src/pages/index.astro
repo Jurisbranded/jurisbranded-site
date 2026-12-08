@@ -73,8 +73,8 @@ import { FACTOIDS } from '../data/factoids.mjs';
       <div class="wrap">
         <div class="narrow center rv">
           <p class="eyebrow">Worth knowing</p>
-          <h2 id="sF">Three things most law firms don't know.</h2>
-          <p class="lead">Tap a card to turn it. Every answer is sourced, and there is a fresh three on each visit.</p>
+          <h2 id="sF">What agencies get wrong about law firm marketing.</h2>
+          <p class="lead">Tap a card to turn it. Every answer is sourced, and you will see different ones on each visit.</p>
         </div>
         <div class="ft-grid rv" id="ftGrid">
           {FACTOIDS.slice(0,3).map((f) => (
@@ -92,7 +92,7 @@ import { FACTOIDS } from '../data/factoids.mjs';
             </div>
           ))}
         </div>
-        <div class="center rv"><button class="textlink ft-more" type="button" id="ftMore">Show me three more →</button></div>
+        <div class="center rv"><button class="textlink ft-more" type="button" id="ftMore">Show me more →</button></div>
       </div>
       <script is:inline type="application/json" id="ftPool" set:html={JSON.stringify(FACTOIDS)}></script>
     </section>

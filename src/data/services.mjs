@@ -15,7 +15,7 @@ export const SERVICES = [
       { h: 'Local SEO for lawyers', p: 'Every office profile, map listing and directory kept accurate, so the firm shows up for "near me" searches in each city it serves.' },
       { h: 'Practice-area SEO', p: 'Pages built around the matters you want more of, written to answer the questions clients actually ask.' },
       { h: 'AI search visibility', p: 'Clear, consistent facts about the firm, so ChatGPT, Gemini and Google\'s AI Overviews can name you with confidence.' },
-      { h: 'Technical SEO', p: 'A fast, secure site on our own servers, with clean structure, schema and redirects that keep the standing you have earned.' },
+      { h: 'Technical SEO', p: 'A fast, secure site served from the edge, with clean structure, schema and redirects that keep the standing you have earned.' },
     ],
     faq: [
       { q: 'How long does law firm SEO take to work?', a: 'Local fixes can show up within weeks. Practice-area rankings usually build over months. Because the work compounds, the second year tends to be stronger than the first.' },
@@ -27,15 +27,15 @@ export const SERVICES = [
   {
     slug: 'law-firm-website-design', name: 'Law firm website design', layer: 'foundation',
     seoTitle: 'Law Firm Website Design | Websites for Lawyers, Hosted & Kept Current | JurisBranded',
-    desc: 'Law firm website design and websites for lawyers: custom, fast, accessible and hosted on our own servers, then kept current every week.',
+    desc: 'Law firm website design and websites for lawyers: custom, fast, accessible and hosted at the edge, then kept current every week.',
     h1: 'Websites for lawyers that keep getting better.',
-    lead: 'Custom law firm website design, built in your firm\'s voice, hosted on our own servers and kept current every single week.',
+    lead: 'Custom law firm website design, built in your firm\'s voice, served from a global edge network and kept current every single week.',
     usual: 'A typical attorney website project takes months, launches with fanfare, and then sits untouched until it looks dated enough to start the cycle again.',
     ours: 'For us the website is the Foundation layer: the home every other layer points to. It is never "finished". It is fed every week with new work, measured, and improved where visitors hesitate.',
     includes: [
       { h: 'Custom law firm web design', p: 'Designed around your firm\'s reputation and voice, not a template with your logo dropped in.' },
       { h: 'Fast, accessible and secure', p: 'Built to load quickly on every phone, meet accessibility standards in its code, and stay secure without plug-ins to patch.' },
-      { h: 'Hosting on our own servers', p: 'No shared hosting, no surprise outages, no one to call but us.' },
+      { h: 'Hosting at the edge', p: 'Served from a global network in hundreds of cities, from the location nearest each visitor. No shared server, nothing to maintain, no one to call but us.' },
       { h: 'Moving your current site', p: 'Every old address mapped to its new home, so the search standing and links the firm has earned carry over.' },
     ],
     faq: [

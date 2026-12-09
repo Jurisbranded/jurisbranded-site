@@ -1,0 +1,161 @@
+---
+// Foundation layer page. Copy v2 (Jeff approved 2026-12-08): knowledge/jb-site-rebuild/page-foundation-copy-v2.md.
+// Open items: the Prove-it landing page (buttons point to /talk/#site until it exists) and the deeper article behind each
+// wheel slice (slices jump to their description on this page until the articles exist).
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import Conversation from '../../components/stage/Conversation.astro';
+import { LAYERS } from '../../data/stage.mjs';
+
+const PROVE = '/talk/#site';
+const SRC = { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' };
+
+const DIALS = [
+  { k: 'Speed', p: 'Your referral sees the firm before they lose patience.' },
+  { k: 'Accessibility', p: 'Every client can read you, including those who need larger type or a screen reader. Built to the accessibility standard in the code itself, not bolted on.' },
+  { k: 'Best practices', p: 'Secure and error-free, the way a firm that guards client confidences should look online.' },
+  { k: 'Search', p: 'Google can read every page, every attorney and every credential. Legal topics are what Google calls “Your Money or Your Life” content, and that clear authorship is the trust it looks for before it recommends anyone.' },
+];
+
+const STEPS = [
+  { h: 'Build it beside your current site.', p: 'The new site takes shape while the old one keeps running.' },
+  { h: 'Review it page by page.', p: 'Approve, edit or reject any page before launch.' },
+  { h: 'Launch without losing ground.', p: 'Every old address points to its new home, so the search standing your firm has earned carries over.' },
+];
+
+const SLICES = [
+  { h: "Your firm's voice", p: 'Designed and written to sound like you on your best day.' },
+  { h: 'Speed on every phone', p: 'Pages that open almost instantly.' },
+  { h: 'Hosting at the edge', p: 'Your site is served from a global network in hundreds of cities, so each visitor loads it from the location nearest them. No shared server, nothing to maintain, nothing for you to call about.' },
+  { h: 'Accessibility built in', p: 'Readable by every client, in the code.' },
+  { h: 'Search and AI readability', p: 'Every attorney, credential and practice area structured so Google and AI answers can cite it.' },
+  { h: 'Bar-rule and privacy compliance', p: 'Advertising rules, disclaimers and privacy notices checked before anything goes live. You keep final say on anything that carries your license.' },
+  { h: 'Every old link redirected', p: "The rankings you've earned come with you." },
+  { h: 'Kept current every week', p: 'Updates, landing pages for a matter or campaign, and fixes wherever visitors hesitate.' },
+];
+
+// Wheel geometry: 8 slices of a ring, each a link to its description below.
+const C = 160, R1 = 82, R2 = 152;
+const pt = (r: number, a: number) => [C + r * Math.cos(a), C + r * Math.sin(a)].map((n) => n.toFixed(2)).join(' ');
+const arc = (i: number) => {
+  const g = 0.012, a0 = -Math.PI / 2 + (i * 2 * Math.PI) / 8 + g, a1 = -Math.PI / 2 + ((i + 1) * 2 * Math.PI) / 8 - g;
+  return `M${pt(R2, a0)} A${R2} ${R2} 0 0 1 ${pt(R2, a1)} L${pt(R1, a1)} A${R1} ${R1} 0 0 0 ${pt(R1, a0)} Z`;
+};
+const mid = (i: number) => { const a = -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / 8; return [C + 117 * Math.cos(a), C + 117 * Math.sin(a)]; };
+
+const NAMES: Record<string, string> = { reputation: 'Online reputation' };
+---
+<Stage title="Law Firm Website Design & Hosting | Foundation Layer | JurisBranded" description="Foundation: your site, built to close the referral. 61% of referred clients look the firm up before they call. JurisBranded builds your site to score 100 in every category Google measures.">
+  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer 2 of ${LAYERS.length}`} title="Foundation. Your site, built to close the referral." lead="How many times have you told a marketer that most of your clients come from referrals? You were right. And 61% of people who are referred still look the firm up before they call. Your site is where that referral turns into a phone call, so JurisBranded builds it to do exactly that."><p class="note hero-src">Source: <a href={SRC.url} rel="noopener">{SRC.label}</a></p></PageHero>
+
+  <section class="sec" aria-labelledby="why">
+    <div class="narrow rv">
+      <p class="eyebrow">Why it matters to you</p>
+      <h2 id="why">Turn every referral into a call.</h2>
+      <p class="lead">Of course your site should also win over people who don't know you yet. That goes without saying, and every JurisBranded site is built to. But most of your new matters will still come from someone who trusts you, so your site's first job is to back up what that person said about you, in the first few seconds, on whatever phone they're holding.</p>
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="old">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">The proof</p>
+        <h2 id="old">Old infrastructure gives you old results.</h2>
+        <p class="lead">Most law firm websites still run on technology designed in the early 2000s. WordPress, first released in 2003, powers 57% of websites whose content system can be identified (W3Techs, December 2026). It was the right tool for its time. Getting it to a perfect score from Google is a fight most agencies never win. Sites built the modern way score 100 in every category Google measures.</p>
+      </div>
+      <div class="fd-dials rv">
+        {DIALS.map((d) => (
+          <div class="fd-dial">
+            <svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fd-ring-bg" /><circle cx="60" cy="60" r="52" class="fd-ring" pathLength="100" /><text x="60" y="60" class="fd-num">100</text></svg>
+            <h3>{d.k} <span class="fd-score">100</span></h3>
+            <p>{d.p}</p>
+          </div>
+        ))}
+      </div>
+      <div class="fd-prove rv">
+        <h3>Don't take our word for it. Prove it to yourself.</h3>
+        <p>Enter your site and an email. Google's own scores come back in about 30 seconds. Your full audit, plus a preview of your site rebuilt to score 100, arrives by email within 24 hours.</p>
+        <a class="pill" href={PROVE}>Test my site</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="story">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">A client story</p>
+        <h2 id="story">From 50 to 100.</h2>
+        <p class="lead">A Florida business law firm, in practice since 1978, came to us on WordPress. Google scored its site 50 for performance, 88 for accessibility, 85 for best practices and 92 for search. On a phone, the main page took 25 seconds to appear.</p>
+        <p class="lead">The rebuilt site, same firm, same story, scores 100 in all four, plus 3/3 for AI agent browsing. The main page now appears in about one second.</p>
+      </div>
+      <div class="fd-ba rv">
+        <figure>
+          <span class="fd-tag">Before</span>
+          <img src="/media/proof/pagespeed-before-50.webp" width="1078" height="600" loading="lazy" decoding="async" alt="Google PageSpeed Insights, mobile, for the firm's old WordPress site: Performance 50, Accessibility 88, Best Practices 85, SEO 92, Agentic Browsing 2 of 4. Firm name pixelated." />
+          <figcaption>The old WordPress site. Google PageSpeed Insights, mobile, Nov 1, 2026.</figcaption>
+        </figure>
+        <figure>
+          <span class="fd-tag fd-tag-after">After</span>
+          <img src="/media/proof/pagespeed-after-100.webp" width="966" height="573" loading="lazy" decoding="async" alt="Google PageSpeed Insights, mobile, for the rebuilt site: Performance 100, Accessibility 100, Best Practices 100, SEO 100, Agentic Browsing 3 of 3. Firm name pixelated." />
+          <figcaption>The rebuilt site, live. Google PageSpeed Insights, mobile, Dec 8, 2026.</figcaption>
+        </figure>
+      </div>
+      <div class="narrow rv fd-after">
+        <p class="lead">Everyone else you talk to will promise a new site in four to six weeks. JurisBranded will show you your current site at a perfect score in one business day, before you spend a nickel. Why make that offer? Confidence. The same confidence you bring to your own clients.</p>
+        <p class="lead"><strong>And that's only the beginning.</strong> Your website is the foundation, not the finish line. Build the house on rock, and every layer added to it stands.</p>
+      </div>
+      <ol class="psteps rv">
+        {STEPS.map((st, i) => <li><span class="pn">{i + 1}</span><h3>{st.h}</h3><p>{st.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec band" aria-labelledby="day">
+    <div class="wrap">
+      <div class="narrow center rv">
+        <p class="eyebrow">What's in it</p>
+        <h2 id="day">What happens in a one-day move to a perfect site?</h2>
+      </div>
+      <div class="fd-wheelwrap rv">
+        <svg class="fd-wheel" viewBox="0 0 320 320" role="img" aria-labelledby="wheel-t">
+          <title id="wheel-t">Eight things that happen in a one-day move to a perfect site, around your site at 100</title>
+          {SLICES.map((s, i) => (
+            <a href={`#slice-${i + 1}`} aria-label={s.h}>
+              <path d={arc(i)} class={`fd-slice fd-s${i % 2}`} />
+              <text x={mid(i)[0].toFixed(1)} y={mid(i)[1].toFixed(1)} class="fd-sn">{i + 1}</text>
+            </a>
+          ))}
+          <circle cx="160" cy="160" r="74" class="fd-core" />
+          <text x="160" y="150" class="fd-core-t">Your site,</text>
+          <text x="160" y="180" class="fd-core-n">at 100</text>
+        </svg>
+        <ol class="fd-slices">
+          {SLICES.map((s, i) => <li id={`slice-${i + 1}`}><span class="fd-sl">{i + 1}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}
+        </ol>
+      </div>
+      <p class="note center rv fd-cap">You approve the design and every page. Everything else is JurisBranded's job.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="fits">
+    <div class="wrap">
+      <div class="narrow center rv">
+        <p class="eyebrow">How it connects</p>
+        <h2 id="fits">Where your site fits in the system.</h2>
+        <p class="lead">Brand decides who you attract. Your site gives them a place to land. Visibility brings them in, Authority earns their trust, your online Reputation confirms it, Intake starts the conversation, and Intelligence shows what worked, so every turn of the cycle starts stronger than the last.</p>
+      </div>
+      <ol class="fd-loop rv" aria-label="The seven layers, in order, looping back to Brand">
+        {LAYERS.map((l) => (
+          <li class={l.slug === 'foundation' ? 'is-here' : ''}>
+            {l.slug === 'foundation'
+              ? <a href="#top" aria-current="page"><span class="fd-ln">{LAYERS.indexOf(l) + 1}</span>{l.title}<small>You are here</small></a>
+              : <a href={`/infrastructure/${l.slug}/`}><span class="fd-ln">{LAYERS.indexOf(l) + 1}</span>{NAMES[l.slug] || l.title}</a>}
+          </li>
+        ))}
+        <li class="fd-back" aria-hidden="true"><span>↺</span>back to Brand</li>
+      </ol>
+    </div>
+  </section>
+
+  <Conversation heading="Where does your foundation stand today?" band={true} altText="Or test your site against ours →" altHref={PROVE} />
+</Stage>

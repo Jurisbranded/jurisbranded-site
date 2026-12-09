@@ -15,7 +15,7 @@ export const SOCIAL = [
 // What a typical month looks like in each layer. Illustrative, not a client claim.
 export const LAYER_EXAMPLE = {
   brand: 'It starts online, with a brand and ethos assessment that puts data behind what motivates the firm. That becomes a written voice guide, a refined look, the script for the firm\'s film, and a 90-day topic plan. Every page, post and email after that is held to it.',
-  foundation: 'The new site is built on our servers while the old one keeps running. You review it page by page. On launch day nothing breaks: every old address points to its new home, so the search standing the firm has earned carries over.',
+  foundation: 'The new site is built beside the old one while it keeps running. You review it page by page. On launch day nothing breaks: every old address points to its new home, so the search standing the firm has earned carries over.',
   visibility: 'Each month we check how the firm appears for the matters it wants more of, in the cities it serves, on Google, on maps and in AI answers. Where it is missing, we fix the cause: a thin page, an outdated profile, a directory listing with the wrong suite number.',
   authority: 'A partner mentions a ruling that changes how clients should handle a common problem. That week it becomes an article. The next month it is a short video and a segment of the podcast. By the end of the year it is a chapter in the firm\'s book.',
   reputation: 'After a matter closes well, the client gets a short, polite note that makes leaving a review easy. You see every new review the day it arrives. Once a month, the people who refer to you get a note worth opening.',
@@ -93,7 +93,7 @@ export const HOW = [
   { head: 'Assessment', body: 'Partners take our online brand and ethos assessment, and we study your site, visibility, reviews and market. You see what we found, and you keep it either way.' },
   { head: 'Proposal', body: 'One scope, one price, in writing. Every layer, and what each one includes for your firm.' },
   { head: 'Week 1: accounts', body: 'We set up or take over the logins, profiles and tools. We handle the passwords and create anything that is missing.' },
-  { head: 'Weeks 2 to 4: the build', body: 'The brand work and the new site take shape on our servers while your current site keeps running. Publishing begins in week three.' },
+  { head: 'Weeks 2 to 4: the build', body: 'The brand work and the new site take shape beside your current site while it keeps running. Publishing begins in week three.' },
   { head: 'Launch', body: 'You approve the site, and it goes live with every old address redirected. Nothing the firm has earned is lost.' },
   { head: 'Every week after', body: 'Every layer runs. The weekly report tells you what moved. Every 90 days, the next topic plan leans into what is working.' },
 ];

@@ -7,9 +7,9 @@ import { LAYERS } from '../../data/stage.mjs';
 import { LAYER_EXAMPLE } from '../../data/stage-more.mjs';
 import { SERVICES } from '../../data/services.mjs';
 import AvatarIntro from '../../components/stage/AvatarIntro.astro';
-export function getStaticPaths() { return LAYERS.map((l, i) => ({ params: { slug: l.slug }, props: { layer: l, index: i } })); }
+// Foundation has its own page (foundation.astro, copy v2 approved 2026-12-08).
+export function getStaticPaths() { return LAYERS.map((l, i) => ({ params: { slug: l.slug }, props: { layer: l, index: i } })).filter(p => p.params.slug !== 'foundation'); }
 const { layer, index } = Astro.props;
-const others = LAYERS.filter(l => l.slug !== layer.slug);
 const svcs = SERVICES.filter(s => s.layer === layer.slug);
 const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identity", "foundation": "Law Firm Website Design & Hosting", "visibility": "Law Firm SEO, Local SEO & AI Search", "authority": "Legal Content, Books, Podcasts & PR", "reputation": "Attorney Reviews, Social Media & Newsletters", "intake": "Legal Intake, CRM & Follow-up", "intelligence": "Law Firm Marketing Analytics & Reporting"};
 ---
@@ -72,7 +72,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
       <p class="eyebrow">How it connects</p>
       <h2 id="feeds">One layer of seven.</h2>
       <p class="lead">{layer.feeds}</p>
-      <div class="chips">{others.map(o => <a class="chip" href={`/infrastructure/${o.slug}/`}>{o.title}</a>)}</div>
+      <div class="chips">{LAYERS.map(o => o.slug === layer.slug ? <a class="chip lead-chip" href="#top" aria-current="page">{o.title}</a> : <a class="chip" href={`/infrastructure/${o.slug}/`}>{o.title}</a>)}</div>
       {svcs.length > 0 && <><p class="eyebrow" style="margin-top:36px">Services in this layer</p><div class="chips">{svcs.map(s => <a class="chip" href={`/services/${s.slug}/`}>{s.name}</a>)}</div></>}
     </div>
   </section>

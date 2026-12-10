@@ -79,7 +79,7 @@ export const LAYER_BENEFITS = {
       h: 'Let the internet vouch for you.',
       lead: 'Your website describes your firm well. Someone approved it, and someone loved it. A good site is half the job. The other half is the question no one who built it asked: how will people come to trust your firm before they call? JurisBranded answers it every week.',
       items: [
-        { h: 'They hear it before they call', p: 'By the first call, they\'ve read you, watched you or heard you: in search results, AI answers, YouTube, LinkedIn or a publication that quoted you.' },
+        { h: 'They hear it before they call', p: 'By the first call, they\'ve read you, watched you or heard you: in search results, AI answers, YouTube, LinkedIn, Reddit or a publication that quoted you.' },
         { h: 'One idea, many forms', p: 'An article becomes a video, a podcast segment and, in time, a chapter of the firm\'s book.' },
         { h: 'Held to the YMYL standard', p: 'Google expects legal content to show real expertise. Every piece is researched, written in your voice, and yours to approve before it publishes.' },
         { h: 'Without writing a word', p: 'You approve, you don\'t write. See everything a week, two weeks and a month ahead.' },

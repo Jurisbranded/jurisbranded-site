@@ -60,7 +60,7 @@ export const LAYER_BENEFITS = {
   },
   authority: {
     story: {
-      eyebrow: 'Two phone calls',
+      eyebrow: 'A Tale Of Two Phone Calls',
       h: 'Which call would you rather take?',
       lead: 'A client is referred to your firm for a matter you handle every day. The first thing they do is what you would do: look you up to check the referral. Then they call. Which call leads to the better engagement?',
       calls: [

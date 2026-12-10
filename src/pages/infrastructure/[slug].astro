@@ -16,20 +16,6 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
 <Stage title={`${SEO[layer.slug]} | ${layer.title} Layer | JurisBranded`} description={`${layer.title}: ${layer.does} ${layer.lead}`}>
   <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead}>{layer.src && <p class="note hero-src">Source: <a href={layer.src.url} rel="noopener">{layer.src.label}</a></p>}</PageHero>
 
-  {layer.story && (
-  <section class="sec" aria-labelledby="story">
-    <div class="narrow rv">
-      <p class="eyebrow">{layer.story.eyebrow}</p>
-      <h2 id="story">{layer.story.h}</h2>
-      <p class="lead">{layer.story.lead}</p>
-    </div>
-    <div class="wrap calls rv">
-      {layer.story.calls.map(c => <figure class="call"><figcaption>{c.label}</figcaption><blockquote>“{c.q}”</blockquote></figure>)}
-    </div>
-    <div class="narrow rv"><p class="lead calls-close">{layer.story.close}</p></div>
-  </section>
-  )}
-
   {layer.win && (
   <section class="sec av-sec" aria-labelledby="win">
     <AvatarIntro id={layer.slug}>
@@ -42,6 +28,20 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
         {layer.win.items.map(w => <div class="win"><h3>{w.h}</h3><p>{w.p}</p></div>)}
       </div>
     </AvatarIntro>
+  </section>
+  )}
+
+  {layer.story && (
+  <section class="sec" aria-labelledby="story">
+    <div class="narrow rv">
+      <p class="eyebrow">{layer.story.eyebrow}</p>
+      <h2 id="story">{layer.story.h}</h2>
+      <p class="lead">{layer.story.lead}</p>
+    </div>
+    <div class="wrap calls rv">
+      {layer.story.calls.map(c => <figure class="call"><figcaption>{c.label}</figcaption><blockquote>“{c.q}”</blockquote></figure>)}
+    </div>
+    <div class="narrow rv"><p class="lead calls-close">{layer.story.close}</p></div>
   </section>
   )}
 

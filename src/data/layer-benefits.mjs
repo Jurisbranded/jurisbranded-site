@@ -29,6 +29,11 @@ export const LAYER_BENEFITS = {
     },
   },
   visibility: {
+    bridge: {
+      eyebrow: 'Where authority comes in',
+      h: 'Carry your authority all the way to your future clients.',
+      p: 'Your firm\'s standing in its market is earned, and the people who know you know it. Search engines, AI answers and social feeds keep their own measure: the authority of your firm\'s marketing, built from what it publishes, who cites it and how people respond. When your marketing carries your authority to them, prospects arrive predisposed to know, like and trust you on the very first call. Without it, your firm starts from the same place as every other firm they contact.',
+    },
     src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
     lead: 'Nine in ten people research their legal issue online before they contact anyone. If the firm is not in the search results, on the map or in the AI answer, the call goes to whoever is. We put you in all three, for the matters you want more of.',
     win: {
@@ -55,7 +60,7 @@ export const LAYER_BENEFITS = {
     },
   },
   authority: {
-    lead: 'Larger matters go to firms that look ready for them. Authority is the body of work that proves it before anyone picks up the phone, in your voice, without taking your evenings.',
+    lead: 'Your authority in your market is already earned. Search engines, AI answers and social feeds keep their own measure, and this layer carries your attorneys\' expertise to them, in your voice, without taking your evenings. Your prospects arrive predisposed to know, like and trust you on the very first call.',
     win: {
       h: 'Your expertise, everywhere, without writing a word.',
       lead: 'Every week launches several campaigns at once, each on a topic your prospective clients care about, across every channel. Hundreds of touch points, all building authority for your brand. You approve. You don\'t write.',

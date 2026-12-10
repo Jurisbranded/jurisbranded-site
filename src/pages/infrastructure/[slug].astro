@@ -67,6 +67,16 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
     </div>
   </section>
 
+  {layer.bridge && (
+  <section class="sec" aria-labelledby="bridge">
+    <div class="narrow rv">
+      <p class="eyebrow">{layer.bridge.eyebrow}</p>
+      <h2 id="bridge">{layer.bridge.h}</h2>
+      <p class="lead">{layer.bridge.p}</p>
+    </div>
+  </section>
+  )}
+
   <section class={layer.practice ? "sec band" : "sec"} aria-labelledby="feeds">
     <div class="narrow center rv">
       <p class="eyebrow">How it connects</p>

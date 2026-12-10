@@ -71,8 +71,8 @@ export const LAYER_BENEFITS = {
     },
     bridge: {
       eyebrow: 'Where authority comes in',
-      h: 'Your authority, carried to the people who don\'t know you yet.',
-      p: 'Your firm\'s standing in its market is earned, and the people who know you know it. Authority online is something different: how your firm is seen by people who haven\'t met you, and the signal search engines and AI read before they recommend anyone. It\'s built from what your firm publishes, who cites it and how people respond. When your marketing carries it, prospects enter your firm\'s world predisposed to know, like and trust you, and they tell you why they called.',
+      h: 'Make the authority they see the authority you\'ve earned.',
+      p: 'You know you\'re the authority in your area for the matters you handle. You earned it through hard work and grit, and the people who know you know it. Online is different. When every competing firm claims to be the best, with \u201cover $100 million recovered\u201d or \u201c325 collective years,\u201d the claims cancel out, and authority is decided by a different arbiter: the algorithm behind search and AI answers. Its view of authority decides which firms are shown and which are buried, and it forms that view from what your firm publishes, who cites it and how people respond. JurisBranded builds your online brand so the authority the algorithm sees is the authority you\'ve earned. When the two match, potential clients arrive predisposed to know, like and trust you, and they tell you why they called.',
     },
     lead: 'Which would you prefer: telling your future clients your firm is the best, or having them hear it before they ever call? If you tell them, you have to prove it. If they tell you, they already believe it. Authority is how they come to tell you.',
     win: {

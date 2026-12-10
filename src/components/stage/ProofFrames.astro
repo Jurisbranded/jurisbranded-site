@@ -8,22 +8,23 @@ const CALS = [
   { id: 'blg', label: 'Family law and estates, Florida', touch: '1,068' },
 ];
 const cal = proof.find(p => p.kind === 'calendar');
+const cals = cal?.only ? CALS.filter(c => c.id === cal.only) : CALS;
 const rest = proof.filter(p => p.kind !== 'calendar');
 ---
 {cal && (
   <figure class="calgal rv" data-calgal>
     <div class="calgal-head">
       <div><h3>{cal.h}</h3><p>{cal.p}</p></div>
-      <div class="calgal-tabs" role="tablist" aria-label="Choose a client calendar">
-        {CALS.map((c, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cal={c.id}>{c.label}</button>)}
-      </div>
+      {cals.length > 1 && <div class="calgal-tabs" role="tablist" aria-label="Choose a client calendar">
+        {cals.map((c, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cal={c.id}>{c.label}</button>)}
+      </div>}
     </div>
-    {CALS.map((c, i) => (
+    {cals.map((c, i) => (
       <a class="calgal-img" href={`/media/proof/calendar-${c.id}-3200.webp`} data-panel={c.id} hidden={i !== 0} target="_blank" rel="noopener" aria-label={`Open the full-size 90-day calendar: ${c.label}`}>
         <img src={`/media/proof/calendar-${c.id}-1600.webp`} srcset={`/media/proof/calendar-${c.id}-1600.webp 1600w, /media/proof/calendar-${c.id}-3200.webp 3200w`} sizes="(max-width: 1200px) 100vw, 1200px" width="1600" height="1090" loading="lazy" decoding="async" alt={`A real client's 90-day topic plan (${c.label}): six overlapping campaigns across sixteen channels, ${c.touch} touch points. Firm name pixelated.`} />
       </a>
     ))}
-    <figcaption class="calgal-cap">Three real clients, firm names pixelated. Tap the calendar to see it full size.</figcaption>
+    <figcaption class="calgal-cap">{cals.length > 1 ? 'Three real clients, firm names pixelated. Tap the calendar to see it full size.' : `A real client (${cals[0].label}), firm name pixelated. Tap the calendar to see it full size.`}{cal.more && <> <a href="/how-it-works/#system">{cal.more}</a></>}</figcaption>
   </figure>
 )}
 {rest.length > 0 && (
@@ -44,7 +45,7 @@ const rest = proof.filter(p => p.kind !== 'calendar');
             {pr.kind === 'ethos' && <div class="mock-eth"><i></i><i></i><i></i><i></i><i></i></div>}
           </div>
         )}
-        <figcaption><h3>{pr.h}</h3><p>{pr.p}</p>{pr.cta && <a class="pill ghost small" href={pr.href}>{pr.cta}</a>}{pr.pending && <span class="wf">{pr.pending}</span>}</figcaption>
+        <figcaption><h3>{pr.h}</h3><p>{pr.p}</p>{pr.cta && <a class="pill ghost small" href={pr.href}>{pr.cta}</a>}{pr.more && <a class="proof-more" href="/how-it-works/#system">{pr.more}</a>}{pr.pending && <span class="wf">{pr.pending}</span>}</figcaption>
       </figure>
     ))}
   </div>

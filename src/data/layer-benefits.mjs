@@ -82,7 +82,7 @@ export const LAYER_BENEFITS = {
         { h: 'They hear it before they call', p: 'By the first call, they\'ve read you, watched you or heard you: in search results, AI answers, YouTube, LinkedIn, Reddit or a publication that quoted you.' },
         { h: 'One idea, many forms', p: 'An article becomes a video, a podcast segment and, in time, a chapter of the firm\'s book.' },
         { h: 'Held to the YMYL standard', p: 'Google expects legal content to show real expertise. Every piece is researched, written in your voice, and yours to approve before it publishes.' },
-        { h: 'Without writing a word', p: 'You approve, you don\'t write. See everything a week, two weeks and a month ahead.' },
+        { h: 'Without writing a word', p: 'You approve, you don\'t write. Everything is on your calendar before it goes out.' },
       ],
     },
     practice: {
@@ -93,19 +93,18 @@ export const LAYER_BENEFITS = {
         { h: 'Approve ahead, or let it run', p: 'Every piece is on your calendar a week, two weeks and a month before it goes out.' },
       ],
       proof: [
-        P('Pick a client. See their quarter.', 'Six concurrent campaigns, each up to six weeks, across sixteen channels. Every square is a post going live.', 'calendar', null),
-        P('A week of campaigns', 'What launched and what launches next, from a real Monday recap.', 'report', null, { real: true }),
+        P('One client\'s quarter', 'Six concurrent campaigns, each up to six weeks, across sixteen channels. Every square is a post going live.', 'calendar', null, { only: 'cgh2', more: 'This quarter is one part of the system. See the secret sauce.' }),
       ],
     },
   },
   reputation: {
     src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
-    lead: 'Good clients often arrive by referral, and 61% of people who get a recommendation research the firm online anyway. What they find should say what the referrer said. This layer gathers what clients say, shows it, and keeps the firm in front of the people who send you work.',
+    lead: 'Good clients often arrive by referral, and 61% of people who get a recommendation research the firm online anyway. What they find should say what the referrer said. This layer turns your best client moments into content and keeps the firm in front of the people who send you work.',
     win: {
       h: 'Referrals that arrive already convinced.',
-      lead: 'You earn the reputation. We make it visible, current and hard to miss, without you having to ask anyone for anything awkward.',
+      lead: 'You earn the reputation. JurisBranded makes it visible, current and hard to miss, without you having to ask anyone for anything awkward.',
       items: [
-        { h: 'Every review, the day it arrives', p: 'You see it first, and answer in your own words if you like.' },
+        { h: 'Great reviews, put to work', p: 'A glowing review becomes a short video and a LinkedIn post, seen by people who never open a review site.' },
         { h: 'Referrers who remember you', p: 'A regular note worth opening keeps the firm top of mind with the people who send work.' },
         { h: 'Social that runs itself', p: 'Every channel active with the firm\'s own work. Every post on your calendar ahead of time.' },
         { h: 'The center of attention, without begging', p: 'People share the firm\'s posts because they are worth sharing, not because you asked for intake.' },
@@ -114,12 +113,12 @@ export const LAYER_BENEFITS = {
     practice: {
       h: 'See a month of it.',
       steps: [
-        { h: 'Ask at the right moment', p: 'After a matter closes well, a short, polite note makes leaving a review easy.' },
-        { h: 'Show it everywhere', p: 'Reviews appear on the site and every local profile, verbatim.' },
+        { h: 'Ask at the right moment', p: 'Wired to your CRM where it\'s equipped, the ask goes out at case closure, when the client is happiest.' },
+        { h: 'Turn it into content', p: 'The best reviews become videos and LinkedIn posts in your firm\'s look.' },
         { h: 'Stay in front of referrers', p: 'A monthly note to clients and referrers, on your calendar ahead of time.' },
       ],
       proof: [
-        P('Every channel, planned ahead', 'Social, video, podcasts and articles for one quarter, each on your calendar before it goes out.', 'calendar', null),
+        P('Every channel, planned ahead', 'Social, video, podcasts and articles for one quarter, each on your calendar before it goes out.', 'calendar', null, { only: 'cdb', more: 'One firm, every channel, every week. See the secret sauce.' }),
         P('A referrer note', 'The kind of email people actually open. Client details removed.', 'report', 'Placeholder: Jeff to send a sample referrer email'),
       ],
     },
@@ -169,7 +168,7 @@ export const LAYER_BENEFITS = {
         { h: 'Every 90 days, re-aim', p: 'The next topic plan leans into what is working.' },
       ],
       proof: [
-        P('Last week\'s recap, one client', 'The real thing, firm name pixelated. Every Monday at 7 AM.', 'report', null, { real: true }),
+        P('Last week\'s recap, one client', 'The real thing, firm name pixelated. Every Monday at 7 AM.', 'report', null, { real: true, more: 'This lands every Monday. See the system that fills it.' }),
       ],
     },
   },

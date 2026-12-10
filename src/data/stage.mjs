@@ -26,7 +26,7 @@ export const NAV = [
 
 export const LAYERS = [
   {
-    slug: 'brand', title: 'Brand', does: 'Attracts the clients who help the firm evolve.',
+    slug: 'brand', title: 'Brand', capsH: 'Your brand, built and kept. Your say on all of it.', does: 'Attracts the clients who help the firm evolve.',
     lead: 'Without a brand, a firm takes whatever comes over the transom and chases the next client. With one, the firm is presented so clearly that the right clients find it, choose it, and send others like them. You know you want that. Nobody taught you how to build it. That part is ours.',
     win: {
       h: 'Lawyers keep lawyering. The brand stays crisp.',
@@ -56,7 +56,7 @@ export const LAYERS = [
         { h: 'We answer them everywhere', p: 'On your site, in search, in AI answers and in the feeds your clients read. Every answer carries the brand.' },
       ],
       proof: [
-        { kind: 'calendar', h: 'This is a brand, answering.', p: 'One quarter for each of three real clients. Every square is an answer to something their clients are asking, in the firm\'s own voice.' },
+        { kind: 'calendar', only: 'blg', more: 'This is one part of the system. See the secret sauce.', h: 'This is a brand, answering.', p: 'One quarter for each of three real clients. Every square is an answer to something their clients are asking, in the firm\'s own voice.' },
         { kind: 'report', real: true, h: 'Every Monday, 7 AM', p: 'Where the brand showed up last week, and where it shows up next. A real recap, firm name pixelated.' },
         { kind: 'ethos', h: 'Try the assessment yourself', p: 'The same ethos assessment every client starts with.', cta: 'Take the assessment', href: '/tools/ethos-assessment/' },
       ],
@@ -76,7 +76,7 @@ export const LAYERS = [
     feeds: 'Every other layer sends people here. Visibility brings them, Authority keeps them reading, Intake starts the conversation.',
   },
   {
-    slug: 'visibility', title: 'Visibility', does: 'Be found wherever your future clients look.',
+    slug: 'visibility', title: 'Visibility', capsH: 'Found everywhere. Your approval on what carries your name.', does: 'Be found wherever your future clients look.',
     lead: 'You can\'t know where your future clients will come from, or where they\'ll check up on you. So JurisBranded puts your firm everywhere they might look.',
     caps: [
       { name: 'Search', we: 'Rank your firm\'s work, not only its website, for the matters you want, in the places you serve.', you: 'Tell us which matters matter most.' },
@@ -88,7 +88,7 @@ export const LAYERS = [
     feeds: 'Visibility brings people in. Authority gives search and AI something worth recommending, Reputation lets clients speak for you, and Intake starts the conversation.',
   },
   {
-    slug: 'authority', title: 'Authority', does: 'Let them tell you.', ask: 'What does the internet say about your firm today?',
+    slug: 'authority', title: 'Authority', capsH: 'Your expertise, published weekly. Your approval on every piece.', does: 'Let them tell you.', ask: 'What does the internet say about your firm today?',
     lead: 'Larger matters look for firms that look ready for them. Authority is the body of work that proves it before anyone picks up the phone.',
     caps: [
       { name: 'Publishing', we: 'Research and write substantive articles every week, in your firm\'s voice.', you: 'See everything a week, two weeks and a month ahead. Approve, edit or reject any piece, or let it run.' },
@@ -100,17 +100,17 @@ export const LAYERS = [
     feeds: 'Every piece feeds the rest: search ranks it, social carries it, email delivers it, the weekly report counts it.',
   },
   {
-    slug: 'reputation', title: 'Reputation', does: 'Lets clients and referrers speak for the firm.',
+    slug: 'reputation', title: 'Reputation', capsH: "Your best clients, heard. Your say on what's shown.", does: 'Lets clients and referrers speak for the firm.',
     lead: 'What clients say about you does more than anything we could write. This layer gathers it, shows it, and keeps the firm in front of the people who refer.',
     caps: [
-      { name: 'Reviews and reputation', we: 'Make it easy for satisfied clients to review you, show reviews verbatim, and alert you to every new one.', you: 'Decide who to ask, and answer in your own words if you like.' },
+      { name: 'Reviews', we: 'Ask at case closure, automatically where your CRM allows, and turn the best reviews into videos and posts.', you: 'Decide who to ask.' },
       { name: 'Social media', we: 'Keep every channel active with the firm\'s own work, shaped for each one.', you: 'Nothing required. Every post is on your calendar ahead of time to edit or stop.' },
       { name: 'Email to clients and referrers', we: 'Send a regular note that keeps the firm top of mind with the people who send you work.', you: 'Approve the first one. After that, each one is on your calendar ahead of time.' },
     ],
-    feeds: 'Reviews appear on the site and every local profile. Email and social bring people back to what Authority publishes.',
+    feeds: 'Great reviews become posts and videos. Email and social bring people back to what Authority publishes.',
   },
   {
-    slug: 'intake', title: 'Intake', does: 'Turns interest into a conversation.',
+    slug: 'intake', title: 'Intake', capsH: 'Every inquiry answered. Your rules for how.', does: 'Turns interest into a conversation.',
     lead: 'The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
     caps: [
       { name: 'The conversation', we: 'Put a chat and voice conversation on the site that answers questions and gathers what your team needs.', you: 'Tell us what a good first conversation covers.' },
@@ -120,7 +120,7 @@ export const LAYERS = [
     feeds: 'Intake is where the other layers pay off. Intelligence shows which layer each conversation came from.',
   },
   {
-    slug: 'intelligence', title: 'Intelligence', does: 'Shows what\'s working, in plain English.',
+    slug: 'intelligence', title: 'Intelligence', capsH: "Every number, reported. Your direction on what's next.", does: 'Shows what\'s working, in plain English.',
     lead: 'Every week we show you what was done, where it went, and what it did. Plain enough to read aloud in a partners\' meeting.',
     caps: [
       { name: 'Market research', we: 'Study your market, your competitors and what your clients search for.', you: 'Nothing.' },

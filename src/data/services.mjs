@@ -132,19 +132,19 @@ export const SERVICES = [
   {
     slug: 'law-firm-reputation-management', name: 'Reputation management', layer: 'reputation',
     seoTitle: 'Attorney Reputation Management & Law Firm Reviews | JurisBranded',
-    desc: 'Attorney reputation management: more reviews from satisfied clients, shown verbatim, with every new review flagged to you the day it arrives.',
-    h1: 'Attorney reputation management that lets clients speak.',
-    lead: 'More reviews from the clients who already love you, shown on your site and every profile, with every new one flagged the day it lands.',
+    desc: 'Attorney reputation management: review requests at case closure, and your best reviews turned into videos, LinkedIn posts and quotes on your site.',
+    h1: 'Attorney reputation management that puts your best clients to work.',
+    lead: 'Ask at the right moment, turn great reviews into content, and let your happiest clients speak where your future clients are looking.',
     usual: 'Reputation management for lawyers is often reactive: a bad review appears, panic follows, and someone suggests burying it.',
-    ours: 'We make it easy for satisfied clients to say so, consistently, so your reputation online matches the one you have earned in person. Reviews then feed your site, your maps and your AI visibility.',
+    ours: 'JurisBranded asks for the review at case closure, wired to your CRM where it\'s equipped. Then it puts the best ones to work as short videos, LinkedIn posts and quotes on your site.',
     includes: [
-      { h: 'Review requests', p: 'A short, polite note after a good outcome that makes reviewing easy.' },
-      { h: 'Monitoring and alerts', p: 'Every new review, on every platform, the day it appears.' },
+      { h: 'Review requests at case closure', p: 'Sent when the client is happiest, automatically where your CRM allows.' },
+      { h: 'Reviews as content', p: 'The best reviews become short videos and LinkedIn posts in your firm\'s look.' },
       { h: 'Responses in your voice', p: 'Drafted for you, sent with your approval, compliant with confidentiality rules.' },
       { h: 'Reviews on your site', p: 'Shown verbatim, never edited, where prospective clients will see them.' },
     ],
     faq: [
-      { q: 'Can you remove bad reviews?', a: 'We can flag reviews that break platform rules. The real answer to a bad review is many good ones, and a calm, professional reply.' },
+      { q: 'What about bad reviews?', a: 'Some of the best firms collect them on purpose. A creditors\' rights firm takes the one-star hit from an unhappy debtor so its client doesn\'t have to. That\'s the job. What matters is what your future clients see next to it: your work, your voice and your best clients speaking up.' },
       { q: 'Is asking for reviews allowed for lawyers?', a: 'Generally yes, within your bar\'s rules. We build the process to respect them.' },
     ],
     wink: 'Your happiest clients are already telling their friends. We just hand them a microphone.',
@@ -152,6 +152,7 @@ export const SERVICES = [
   },
   {
     slug: 'law-firm-public-relations', name: 'Law firm public relations', layer: 'authority',
+    proof: [{ kind: 'ethos', h: 'A mention that gets you named', p: 'Asked a complex question, Google\'s AI answer lists a JurisBranded client first. Coverage and citations are what put firms there. Names blurred.', more: 'See the system behind it: the secret sauce.', img: { src: '/media/proof/ai-answer-collections.webp', w: 764, h: 780, alt: 'Google AI answer listing a JurisBranded client first for a complex debt collection and equipment recovery question. Firm names blurred.' } }],
     seoTitle: 'Law Firm Public Relations & Legal PR | JurisBranded',
     desc: 'Law firm public relations: press releases, media opportunities and thought leadership placed when the firm has news worth telling.',
     h1: 'Legal PR, when there is something worth saying.',
@@ -173,6 +174,7 @@ export const SERVICES = [
   },
   {
     slug: 'law-firm-email-newsletter', name: 'Law firm newsletter', layer: 'reputation',
+    proof: [{ kind: 'report', real: true, more: 'Your newsletter draws on the same weekly work. See the secret sauce.', h: 'The kind of email people open', p: 'A real Monday recap, firm name pixelated. Your client and referrer notes come from the same work.' }],
     seoTitle: 'Law Firm Newsletter & Email Marketing for Lawyers | JurisBranded',
     desc: 'A law firm newsletter people open: a regular, useful note to clients and referrers that keeps the firm top of mind, written and sent for you.',
     h1: 'A law firm newsletter people actually open.',
@@ -215,6 +217,7 @@ export const SERVICES = [
   },
   {
     slug: 'law-firm-video-production', name: 'Law firm video production', layer: 'brand',
+    proof: [{ kind: 'calendar', only: 'blg', more: 'Every video is part of a larger plan. See the secret sauce.', h: 'Video, inside the plan', p: 'Short videos appear across the quarter, each tied to a topic and a campaign.' }],
     seoTitle: 'Law Firm Video Production & Video Marketing for Attorneys | JurisBranded',
     desc: 'Law firm video production and attorney video marketing: a signature film, short videos and commercials that show the character of the firm.',
     h1: 'Law firm video that shows who you are.',
@@ -236,6 +239,7 @@ export const SERVICES = [
   },
   {
     slug: 'law-firm-podcast', name: 'Podcasts for lawyers', layer: 'authority',
+    proof: [{ kind: 'calendar', only: 'blg', more: 'Every episode runs inside a 90-day campaign plan. See how the system fits together.', h: 'Where each episode lives', p: 'Every episode feeds a campaign alongside articles, video and posts.' }],
     seoTitle: 'Podcasts for Lawyers & Law Firm Podcast Production | JurisBranded',
     desc: 'Podcast production for lawyers: a show that puts your attorneys\' expertise in people\'s ears, produced, edited and distributed for you.',
     h1: 'A podcast for lawyers who have something to say.',
@@ -257,6 +261,7 @@ export const SERVICES = [
   },
   {
     slug: 'law-firm-content-marketing', name: 'Law firm content marketing', layer: 'authority',
+    proof: [{ kind: 'calendar', only: 'cdb', more: 'Content is one part of the system. See the secret sauce.', h: 'A quarter of content, one firm', p: 'Articles, video and social for injury and criminal defense, each topic its own campaign.' }],
     seoTitle: 'Law Firm Content Marketing & Legal Content Writing | JurisBranded',
     desc: 'Law firm content marketing and legal content writing: substantive articles every week in your firm\'s voice, then carried to search, social and email.',
     h1: 'Legal content writing that keeps working for years.',
@@ -278,6 +283,7 @@ export const SERVICES = [
   },
   {
     slug: 'law-firm-book', name: 'A book for your firm', layer: 'authority',
+    proof: [{ kind: 'calendar', only: 'blg', more: 'The book grows out of the weekly work. See the secret sauce.', h: 'Chapters, one campaign at a time', p: 'Each quarter of publishing becomes raw material for the firm\'s book.' }],
     seoTitle: 'A Book for Lawyers, Written in Your Name | Law Firm Book Publishing | JurisBranded',
     desc: 'A book for lawyers who want the authority only a book brings: we turn the firm\'s knowledge into a professionally written, published book in its name.',
     h1: 'The book with your firm\'s name on it.',

@@ -28,7 +28,7 @@ const ld = [
     <div class="wrap">
       <div class="narrow rv"><p class="eyebrow">What's in it for you</p><h2 id="wiifm">{layer.win.h}</h2><p class="lead">{layer.win.lead}</p></div>
       <div class="wins rv">{layer.win.items.map((w: any) => <div class="win"><h3>{w.h}</h3><p>{w.p}</p></div>)}</div>
-      {layer.practice?.proof && <ProofFrames proof={layer.practice.proof} />}
+      {(s.proof ?? layer.practice?.proof) && <ProofFrames proof={s.proof ?? layer.practice.proof} />}
     </div>
   </section>
   )}

@@ -865,3 +865,6 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .call:last-child{border-color:var(--accent)}
 .calls-close{font-weight:500}
 @media (max-width:700px){.calls{grid-template-columns:1fr}}
+
+.proof-more{display:inline-block;margin-top:10px;font-weight:500;color:var(--accent)}
+.calgal-cap a{color:var(--accent);font-weight:500}

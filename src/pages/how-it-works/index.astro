@@ -5,35 +5,49 @@ import Conversation from '../../components/stage/Conversation.astro';
 import { HOW } from '../../data/stage-more.mjs';
 import { LAYERS } from '../../data/stage.mjs';
 import AvatarIntro from '../../components/stage/AvatarIntro.astro';
+import ProofFrames from '../../components/stage/ProofFrames.astro';
 ---
 <Stage title="How it works | JurisBranded" description="How a JurisBranded engagement runs: one conversation, an assessment, one price, four weeks to running, then every layer every week.">
-  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow="How it works" title="From first conversation to every week after." lead="You keep practicing law. No retreats, no workshops, no long onboarding. Most of it happens online, and here is exactly what we ask of you at each step." />
+  <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow="How it works" title="From first conversation to every week after." lead="You keep practicing law. No retreats, no workshops, no long onboarding. Most of it happens online, and here is exactly what you'll be asked at each step." />
   <section class="sec band av-sec" aria-labelledby="steps">
     <AvatarIntro id="how-it-works">
       <div class="narrow rv"><p class="eyebrow">The sequence</p><h2 id="steps">Seven steps. The last one repeats forever. That's the point.</h2></div>
       <ol class="history rv" style="max-width:760px">{HOW.map(h => <li><h3>{h.head}</h3><p>{h.body}</p></li>)}</ol>
     </AvatarIntro>
   </section>
-  <section class="sec" aria-labelledby="keep">
+  <section class="sec" aria-labelledby="system" id="system">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">The secret sauce</p>
+        <h2 id="system">One system, running every week.</h2>
+        <p class="lead">Every layer draws on the same engine: a 90-day topic plan, several campaigns running at once across every channel, and a Monday report that shows what went out and what comes next. This is the part no brochure site ever had.</p>
+      </div>
+      <ProofFrames proof={[
+        { kind: 'calendar', h: 'Pick a client. See their quarter.', p: 'Six concurrent campaigns, each up to six weeks, across sixteen channels. Every square is a post going live.' },
+        { kind: 'report', real: true, h: 'A week of campaigns', p: 'What launched and what launches next, from a real Monday recap.' },
+      ]} />
+    </div>
+  </section>
+  <section class="sec band" aria-labelledby="keep">
     <div class="narrow center rv">
       <p class="eyebrow">Moving to us</p>
       <h2 id="keep">You don't have to start over.</h2>
       <p class="lead">Your firm has already invested in its brand, its site and its relationships. We keep what is working, improve what isn't, and make sure nothing the firm has earned is lost in the move: not the search standing, not the links, not the reviews.</p>
     </div>
   </section>
-  <section class="sec band" aria-labelledby="you">
+  <section class="sec" aria-labelledby="you">
     <div class="wrap">
       <div class="narrow rv">
         <p class="eyebrow">What we ask of you</p>
         <h2 id="you">The say is yours. The work is ours.</h2>
-        <p class="lead">An online assessment at the start and your sign-off on the site. After that, every piece we publish on your behalf sits on your calendar a week, two weeks and a month ahead. Approve, edit or reject anything. If the partners are busy, and they will be, the work keeps running.</p>
+        <p class="lead">An online assessment at the start and your sign-off on the site. After that, every piece JurisBranded publishes on your behalf sits on your calendar a week, two weeks and a month ahead. Approve, edit or reject anything. If the partners are busy, and they will be, the work keeps running.</p>
       </div>
       <div class="caplist rv">
-        {LAYERS.map(l => <div class="cap"><h3><a href={`/infrastructure/${l.slug}/`}>{l.title}</a></h3><div><span class="lbl">We</span><p>{l.does}</p></div><div><span class="lbl">You</span><p>{l.caps[0].you}</p></div></div>)}
+        {LAYERS.map(l => <div class="cap"><h3><a href={`/infrastructure/${l.slug}/`}>{l.title}</a></h3><div><span class="lbl">JurisBranded</span><p>{l.does}</p></div><div><span class="lbl">You</span><p>{l.caps[0].you}</p></div></div>)}
       </div>
     </div>
   </section>
-  <section class="sec" aria-labelledby="own">
+  <section class="sec band" aria-labelledby="own">
     <div class="narrow rv">
       <p class="eyebrow">Ownership</p>
       <h2 id="own">Yours, if you ever leave.</h2>

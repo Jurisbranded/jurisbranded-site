@@ -66,14 +66,14 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
     <div class="wrap">
       <div class="narrow rv">
         <p class="eyebrow">What's in it</p>
-        <h2 id="caps">{layer.win ? 'We do the work. You approve what matters.' : 'What we do, and what you do.'}</h2>
-        <p class="lead">You see every piece we publish on your behalf a week, two weeks and a month ahead. Approve it, edit it, reject it, or let it run.</p>
+        <h2 id="caps">{layer.capsH || 'JurisBranded does the work. You approve what matters.'}</h2>
+        <p class="lead">Every piece JurisBranded publishes on your behalf is on your calendar before it goes out. Approve it, edit it, reject it, or let it run.</p>
       </div>
       <div class="caplist rv">
         {layer.caps.map(c => (
           <div class="cap">
             <h3>{c.name}</h3>
-            <div><span class="lbl">We</span><p>{c.we}</p></div>
+            <div><span class="lbl">JurisBranded</span><p>{c.we}</p></div>
             <div><span class="lbl">You</span><p>{c.you}</p></div>
           </div>
         ))}

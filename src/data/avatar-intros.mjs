@@ -19,7 +19,7 @@ export const AVATAR_INTROS = {
   foundation: { who: 'jens', step: 'Step 2', video: true,
     script: "Next, the system gives your brand a home as solid as your reputation: your site, built modern and scoring a perfect 100. It matters because most people who are referred to you look you up before they call. That foundation becomes the springboard for visibility." },
   visibility: { who: 'gefion', step: 'Step 3', video: true,
-    script: "From that foundation, the system puts your firm everywhere your next client looks: in search, on the map, and in AI answers. It matters because when AI and search recommend your firm, the call comes to you. Once they find you, authority gives them a reason to trust what they see." },
+    script: "From that foundation, the system puts your firm everywhere your future clients look: search, maps, AI answers and social. The more places you appear, the more often you're found and recommended, so people arrive at your firm predisposed to know, like and trust you. That's the power of visibility, and the next layer, authority, builds on it." },
   authority: { who: 'jens', step: 'Step 4', video: true,
     script: "Every week, the system publishes your attorneys' knowledge in your firm's own voice. It matters because people hire the firm they already know, like and trust. And the trust it earns, your reputation confirms." },
   reputation: { who: 'gefion', step: 'Step 5', video: true,

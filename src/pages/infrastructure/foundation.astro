@@ -18,6 +18,19 @@ const DIALS = [
   { k: 'Search', p: 'Google can read every page, every attorney and every credential. Legal topics are what Google calls “Your Money or Your Life” content, and that clear authorship is the trust it looks for before it recommends anyone.' },
 ];
 
+const CHAIN = [
+  { k: 'Your foundation', p: 'Speed, structure, accessibility and security: what Google and AI tools can read before anyone else sees the site.' },
+  { k: 'Search and AI results', p: 'Google and AI answers decide which firms to show, how high, and what to say about them.' },
+  { k: 'Your next client', p: 'Who finds you, and what they already expect of the firm before they call.' },
+];
+
+const CLIENTS = [
+  { img: 'pagespeed-client-injury', label: 'Personal injury and criminal defense, Tampa' },
+  { img: 'pagespeed-client-family', label: 'Family law and estates, Florida' },
+  { img: 'pagespeed-client-collections', label: 'Commercial collections, Michigan' },
+  { img: 'pagespeed-client-florida', label: 'Florida law firm' },
+];
+
 const STEPS = [
   { h: 'Build it beside your current site.', p: 'The new site takes shape while the old one keeps running.' },
   { h: 'Review it page by page.', p: 'Approve, edit or reject any page before launch.' },
@@ -59,6 +72,19 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
     </AvatarIntro>
   </section>
 
+  <section class="sec" aria-labelledby="bridge">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">Why the foundation matters</p>
+        <h2 id="bridge">A beautiful site on a weak foundation stays hidden.</h2>
+        <p class="lead">Your foundation shapes what Google and AI answers say about you. What they say shapes more than who visits your site. It shapes what those people expect of you before they arrive. Put the most beautiful site on a shaky foundation and it will never draw the traffic the very same site would draw on a solid one.</p>
+      </div>
+      <ol class="fd-chain rv">
+        {CHAIN.map((c, i) => <li><span class="fd-ln">{i + 1}</span><h3>{c.k}</h3><p>{c.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
   <section class="sec band" aria-labelledby="old">
     <div class="wrap">
       <div class="narrow rv">
@@ -74,11 +100,6 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
             <p>{d.p}</p>
           </div>
         ))}
-      </div>
-      <div class="fd-prove rv">
-        <h3>Don't take our word for it. Prove it to yourself.</h3>
-        <p>Enter your site and an email. Google's own scores come back in about 30 seconds. Your full audit, plus a preview of your site rebuilt to score 100, arrives by email within 24 hours.</p>
-        <a class="pill" href={PROVE}>Test my site</a>
       </div>
     </div>
   </section>
@@ -103,6 +124,18 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
           <figcaption>The rebuilt site, live. Google PageSpeed Insights, mobile, Dec 8, 2026.</figcaption>
         </figure>
       </div>
+      <div class="narrow rv fd-more">
+        <h3>And it isn't one lucky site.</h3>
+        <p>Four more JurisBranded client firms, tested on Google PageSpeed Insights, mobile, December 10, 2026. Firm names pixelated.</p>
+      </div>
+      <div class="fd-gallery rv">
+        {CLIENTS.map((c) => (
+          <figure>
+            <img src={`/media/proof/${c.img}.webp`} width="960" height="275" loading="lazy" decoding="async" alt={`Google PageSpeed Insights, mobile, December 10, 2026, for a ${c.label.toLowerCase()} firm's JurisBranded site: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Firm name pixelated.`} />
+            <figcaption>{c.label}</figcaption>
+          </figure>
+        ))}
+      </div>
       <div class="narrow rv fd-after">
         <p class="lead">Everyone else you talk to will promise a new site in four to six weeks. JurisBranded will show you your current site at a perfect score in one business day, before you spend a nickel. Why make that offer? Confidence. The same confidence you bring to your own clients.</p>
         <p class="lead"><strong>And that's only the beginning.</strong> Your website is the foundation, not the finish line. Build the house on rock, and every layer added to it stands.</p>
@@ -113,7 +146,24 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
     </div>
   </section>
 
-  <section class="sec band" aria-labelledby="day">
+  <section class="sec band" aria-labelledby="fair">
+    <div class="wrap">
+      <div class="narrow rv">
+        <p class="eyebrow">A fair question</p>
+        <h2 id="fair">“PageSpeed isn't everything.” We agree.</h2>
+        <p class="lead">Your current web person may tell you that Google's PageSpeed score is only part of the picture. They're right. It's Google's own tool, it doesn't measure everything that matters, and at best it's a directional signal.</p>
+        <p class="lead">So ask the better question: which direction is your site heading? A perfect score from Google is the direction JurisBranded wants for every client. If your current vendor isn't heading that way, you're allowed to want to.</p>
+      </div>
+      <div class="fd-prove rv">
+        <h3>See where your site stands today.</h3>
+        <p>Enter your site and an email. Google's own scores come back in about 30 seconds. Your full audit, plus a preview of your site rebuilt, arrives by email within 24 hours.</p>
+        <p class="fd-guarantee">When JurisBranded builds your site, it is guaranteed to score in the 90s in every category Google measures. Most land at 100.</p>
+        <a class="pill" href={PROVE}>Test my site</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="day">
     <div class="wrap">
       <div class="narrow center rv">
         <p class="eyebrow">What's in it</p>
@@ -140,7 +190,7 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="fits">
+  <section class="sec band" aria-labelledby="fits">
     <div class="wrap">
       <div class="narrow center rv">
         <p class="eyebrow">How it connects</p>
@@ -160,5 +210,5 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
     </div>
   </section>
 
-  <Conversation heading="Where does your foundation stand today?" band={true} altText="Or test your site against ours →" altHref={PROVE} />
+  <Conversation heading="Where does your foundation stand today?" band={false} altText="Or test your site against ours →" altHref={PROVE} />
 </Stage>

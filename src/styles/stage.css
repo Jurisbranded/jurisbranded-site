@@ -839,3 +839,19 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 @media (max-width:1000px){.fd-dials{grid-template-columns:repeat(2,minmax(0,1fr))}.fd-wheelwrap{grid-template-columns:1fr}.fd-wheel{max-width:380px;margin:0 auto}}
 @media (max-width:700px){.fd-dials,.fd-ba{grid-template-columns:1fr}.fd-loop{flex-direction:column}.fd-loop li:not(.fd-back)::after{content:"↓";margin:6px 0}.fd-loop li{flex-direction:column}.fd-loop a{min-width:220px}}
 @media (prefers-reduced-motion:reduce){.fd-slice,.fd-loop a{transition:none}}
+/* Foundation round 2 (2026-12-10): foundation-to-client chain, client score gallery, guarantee line */
+.fd-chain{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.fd-chain li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+.fd-chain li:not(:last-child)::after{content:"→";position:absolute;right:-30px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:22px}
+.fd-chain h3{font:500 24px/1.2 var(--display);color:var(--ink);margin:6px 0 8px}
+.fd-chain p{font-size:16px;line-height:1.6;color:var(--body);margin:0}
+.fd-more{margin-top:56px}
+.fd-more h3{font:500 clamp(26px,3vw,32px)/1.2 var(--display);color:var(--ink);margin:0 0 8px}
+.fd-more p{font-size:16px;line-height:1.6;color:var(--muted)}
+.fd-gallery{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fd-gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.fd-gallery img{width:100%;height:auto;border-radius:6px}
+.fd-gallery figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.fd-guarantee{font-weight:600;color:#F6C27A!important}
+@media (max-width:900px){.fd-chain{grid-template-columns:1fr;gap:34px}.fd-chain li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-30px;transform:translateX(-50%)}}
+@media (max-width:700px){.fd-gallery{grid-template-columns:1fr}}

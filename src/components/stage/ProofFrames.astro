@@ -30,7 +30,11 @@ const rest = proof.filter(p => p.kind !== 'calendar');
   <div class={`proofs rv${rest.length === 1 ? ' one' : ''}`}>
     {rest.map(pr => (
       <figure class={`proof proof-${pr.kind}`}>
-        {pr.real ? (
+        {pr.img ? (
+          <a class="proof-real whole" href={pr.img.src} target="_blank" rel="noopener" aria-label={`Open full size: ${pr.h}`}>
+            <img src={pr.img.src} width={pr.img.w} height={pr.img.h} loading="lazy" decoding="async" alt={pr.img.alt} />
+          </a>
+        ) : pr.real ? (
           <a class="proof-real" href="/media/proof/report-cgh2-1520.webp" target="_blank" rel="noopener" aria-label="Open the full weekly recap">
             <img src="/media/proof/report-cgh2-760.webp" width="760" height="1810" loading="lazy" decoding="async" alt="A real weekly recap, 'Your week in content': what was published last week and what is lined up this week. Firm name pixelated." />
           </a>

@@ -694,6 +694,8 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .proof-real{display:block;max-height:520px;overflow:hidden;position:relative;background:#F1ECE3;cursor:zoom-in}
 .proof-real img{display:block;width:100%;height:auto}
 .proof-real::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.proof-real.whole{max-height:none;background:#202124}
+.proof-real.whole::after{display:none}
 @media (max-width:700px){.calgal{padding:14px 12px 12px}.calgal-tabs{border-radius:14px}.calgal-tabs button{padding:10px 12px;font-size:13px}}
 .proofs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}@media (max-width:900px){.proofs{grid-template-columns:1fr}}
 .calgal-img[hidden]{display:none}

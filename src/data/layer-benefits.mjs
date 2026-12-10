@@ -29,37 +29,41 @@ export const LAYER_BENEFITS = {
     },
   },
   visibility: {
+    lead: 'You can\'t know where your future clients will come from, or where they\'ll check up on you. So JurisBranded puts your firm everywhere they might look: search, maps, AI answers, social platforms and the sites that talk about your work. The more places your firm appears, the more likely clients, AI and search engines find you.',
     bridge: {
-      eyebrow: 'Where authority comes in',
-      h: 'Carry your authority all the way to your future clients.',
-      p: 'Your firm\'s standing in its market is earned, and the people who know you know it. Search engines, AI answers and social feeds keep their own measure: the authority of your firm\'s marketing, built from what it publishes, who cites it and how people respond. When your marketing carries your authority to them, prospects arrive predisposed to know, like and trust you on the very first call. Without it, your firm starts from the same place as every other firm they contact.',
+      eyebrow: 'Social media bias',
+      h: 'Look past your own favorite platform.',
+      p: 'Many attorneys treat LinkedIn as the professional platform and skip the rest. Then an intellectual property referral arrives through Facebook. Your best clients don\'t share one platform, and they rarely match yours. Don\'t let your own social media bias blind you to where they are. JurisBranded puts your firm on all of them, so you never have to guess.',
     },
-    src: { label: 'Martindale-Avvo, Understanding the Legal Consumer 2024', url: 'https://www.martindale-avvo.com/wp-content/uploads/2024/12/Legal-Consumer-Report-2024.pdf' },
-    lead: 'Nine in ten people research their legal issue online before they contact anyone. If the firm is not in the search results, on the map or in the AI answer, the call goes to whoever is. We put you in all three, for the matters you want more of.',
     win: {
-      h: 'Found by the clients you want, wherever they look.',
-      lead: 'Search, maps and AI answers are three different games with the same rules underneath. You don\'t need to learn any of them.',
+      h: 'Two goals, one foundation.',
+      lead: 'Every place your firm appears does two jobs at once. It puts you in front of the people looking, and it tells search engines and AI that your firm is worth recommending. Both lead into your marketing infrastructure, not just your website: articles, videos, profiles and posts, each one a door into the firm.',
       items: [
-        { h: 'The matters you want, not just traffic', p: 'We aim at the work that moves the firm forward, in the cities you serve.' },
-        { h: 'Named in AI answers', p: 'Google says the same SEO fundamentals apply to its AI Overviews. We make sure ChatGPT, Gemini and Google have the facts to name you.' },
-        { h: 'Every office on the map', p: 'Profiles current, hours right, and the same name, address and phone everywhere.' },
-        { h: 'Ad spend only where it earns', p: 'If paid search is not paying its way, we say so and stop.' },
+        { h: 'Found wherever they look', p: 'Search, maps, AI answers, LinkedIn, Facebook, YouTube and directories, so your firm is on the path each client actually takes.' },
+        { h: 'Recommended more often', p: 'The more sites that mention and point to your firm, the more likely search and AI name you over another firm, all else being equal.' },
+        { h: 'Confirmed when they check', p: 'A referred client who looks you up finds the same firm everywhere, in your own voice.' },
+        { h: 'Every door leads in', p: 'Each post, profile and article leads to more of your work, so attention builds instead of bouncing.' },
       ],
     },
     practice: {
       h: 'Watch it move.',
       steps: [
-        { h: 'A visibility baseline', p: 'Where the firm appears today, for each matter and city, in search, on maps and in AI answers.' },
-        { h: 'Fix the causes', p: 'A thin page, an outdated profile, a directory listing with the wrong suite number.' },
-        { h: 'Weekly movement', p: 'The weekly report shows where the firm gained ground, and why.' },
+        { h: 'A presence baseline', p: 'Where the firm appears today across search, maps, AI answers, social platforms and directories.' },
+        { h: 'Fill every gap', p: 'Missing profiles, quiet channels and outdated listings, fixed and kept current.' },
+        { h: 'Weekly movement', p: 'The weekly report shows where the firm gained ground, and where new conversations came from.' },
       ],
       proof: [
-        P('One client\'s visibility, week over week', 'Rankings and map positions for the matters that client wants more of. Name blurred.', 'report', 'Placeholder: Jeff to send a sample visibility report'),
-        P('An AI answer that names a client', 'Asked the question their clients ask, the AI names the firm.', 'ethos', 'Placeholder: Jeff to send an AI answer screenshot'),
+        P('One client\'s visibility, week over week', 'Rankings and map positions for the matters that client wants more of. Name blurred.', 'report', 'Placeholder: growth chart in progress'),
+        P('Named first in an AI answer', 'Asked a complex question (missing leased equipment, 90 days behind, collection plus repossession), Google\'s AI answer lists a JurisBranded client first. Names blurred.', 'ethos', null, { img: { src: '/media/proof/ai-answer-collections.webp', w: 764, h: 780, alt: 'Google AI answer to a question about recovering missing leased construction equipment and collecting 90 days of overdue payments. A JurisBranded client is listed first, rated 5.0. Firm names blurred.' } }),
       ],
     },
   },
   authority: {
+    bridge: {
+      eyebrow: 'Where authority comes in',
+      h: 'Carry your authority all the way to your future clients.',
+      p: 'Your firm\'s standing in its market is earned, and the people who know you know it. Search engines, AI answers and social feeds keep their own measure: the authority of your firm\'s marketing, built from what it publishes, who cites it and how people respond. When your marketing carries your authority to them, prospects arrive predisposed to know, like and trust you on the very first call. Without it, your firm starts from the same place as every other firm they contact.',
+    },
     lead: 'Your authority in your market is already earned. Search engines, AI answers and social feeds keep their own measure, and this layer carries your attorneys\' expertise to them, in your voice, without taking your evenings. Your prospects arrive predisposed to know, like and trust you on the very first call.',
     win: {
       h: 'Your expertise, everywhere, without writing a word.',

@@ -59,6 +59,16 @@ export const LAYER_BENEFITS = {
     },
   },
   authority: {
+    story: {
+      eyebrow: 'Two phone calls',
+      h: 'Which call would you rather take?',
+      lead: 'A client is referred to your firm for a matter you handle every day. The first thing they do is what you would do: look you up to check the referral. Then they call. Which call leads to the better engagement?',
+      calls: [
+        { label: 'Call one', q: 'I\'ve been recommended to you by Bob Smith, and I\'d like to know your qualifications for handling my matter.' },
+        { label: 'Call two', q: 'I was referred to you by Bob Smith, and after looking you up, I have to say, they were right.' },
+      ],
+      close: 'The first caller is asking you to prove it. The second already believes it. Authority is the difference, and it\'s built before the phone ever rings.',
+    },
     bridge: {
       eyebrow: 'Where authority comes in',
       h: 'Your authority, carried to the people who don\'t know you yet.',

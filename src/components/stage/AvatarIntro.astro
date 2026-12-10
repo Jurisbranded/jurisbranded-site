@@ -9,7 +9,7 @@ const intro = AVATAR_INTROS[id];
 const sp = intro ? SPEAKERS[intro.who] : null;
 const file = intro?.video ? id : sp?.sample;
 const isSample = !intro?.video && !!sp?.sample;
-const src = file ? `/media/avatars/${file}.mp4` : null;
+const src = file ? `/media/avatars/${file}.mp4?v=lead1` : null; // ?v= busts the 1-year /media cache; bump when clips are re-rendered
 const poster = file ? `/media/avatars/${file}.webp` : null;
 ---
 {intro ? (

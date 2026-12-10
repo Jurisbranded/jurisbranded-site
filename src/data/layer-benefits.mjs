@@ -67,7 +67,7 @@ export const LAYER_BENEFITS = {
         { label: 'Call one', q: 'I\'ve been recommended to you by Bob Smith, and I\'d like to know your qualifications for handling my matter.' },
         { label: 'Call two', q: 'I was referred to you by Bob Smith, and after looking you up, I have to say, they were right.' },
       ],
-      close: 'The first caller is asking you to prove it. The second already believes it. Authority is the difference, and it\'s built before the phone ever rings.',
+      close: 'The first caller is asking you to prove it. The second already believes it. Your law firm\'s Digital Authority, its online brand, is the difference, and it\'s built before the phone ever rings.',
     },
     bridge: {
       eyebrow: 'Where authority comes in',

@@ -5,6 +5,7 @@
 import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 import { LAYERS } from '../../data/stage.mjs';
 
 const PROVE = '/talk/#site';
@@ -48,12 +49,14 @@ const NAMES: Record<string, string> = { reputation: 'Online reputation' };
 <Stage title="Law Firm Website Design & Hosting | Foundation Layer | JurisBranded" description="Foundation: your site, built to close the referral. 61% of referred clients look the firm up before they call. JurisBranded builds your site to score 100 in every category Google measures.">
   <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer 2 of ${LAYERS.length}`} title="Foundation. Your site, built to close the referral." lead="How many times have you told a marketer that most of your clients come from referrals? You were right. And 61% of people who are referred still look the firm up before they call. Your site is where that referral turns into a phone call, so JurisBranded builds it to do exactly that."><p class="note hero-src">Source: <a href={SRC.url} rel="noopener">{SRC.label}</a></p></PageHero>
 
-  <section class="sec" aria-labelledby="why">
+  <section class="sec av-sec" aria-labelledby="why">
+    <AvatarIntro id="foundation">
     <div class="narrow rv">
       <p class="eyebrow">Why it matters to you</p>
       <h2 id="why">Turn every referral into a call.</h2>
       <p class="lead">Of course your site should also win over people who don't know you yet. That goes without saying, and every JurisBranded site is built to. But most of your new matters will still come from someone who trusts you, so your site's first job is to back up what that person said about you, in the first few seconds, on whatever phone they're holding.</p>
     </div>
+    </AvatarIntro>
   </section>
 
   <section class="sec band" aria-labelledby="old">

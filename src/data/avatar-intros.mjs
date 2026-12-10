@@ -23,7 +23,7 @@ export const AVATAR_INTROS = {
   authority: { who: 'jens', step: 'Step 4', video: true,
     script: "Every week, the system publishes your attorneys' knowledge in your firm's own voice. It matters because people hire the firm they already know, like and trust. And the trust it earns, your reputation confirms." },
   reputation: { who: 'gefion', step: 'Step 5', video: true,
-    script: "The system gathers what your clients say about you and shows it word for word. It matters because a stranger believes a client's words before any ad. When that trust turns into a call, intake is ready." },
+    script: "Reputation is what the people who've worked with you say about you, and it's earned in the client experience long before anyone writes a review. The system keeps your firm in front of those clients and referrers, asks for the review when the matter closes, and turns the best words into posts and videos your future clients will see. And when one of their referrals picks up the phone, intake is ready." },
   intake: { who: 'jens', step: 'Step 6', video: true,
     script: "The system turns a visitor into a conversation, answered in your firm's voice, at any hour. It matters because every call you've earned deserves a real answer. And every conversation feeds intelligence." },
   intelligence: { who: 'gefion', step: 'Step 7', video: true,

@@ -11,7 +11,7 @@ import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 export function getStaticPaths() { return LAYERS.map((l, i) => ({ params: { slug: l.slug }, props: { layer: l, index: i } })).filter(p => p.params.slug !== 'foundation'); }
 const { layer, index } = Astro.props;
 const svcs = SERVICES.filter(s => s.layer === layer.slug);
-const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identity", "foundation": "Law Firm Website Design & Hosting", "visibility": "Law Firm SEO, Local SEO & AI Search", "authority": "Legal Content, Books, Podcasts & PR", "reputation": "Attorney Reviews, Social Media & Newsletters", "intake": "Legal Intake, CRM & Follow-up", "intelligence": "Law Firm Marketing Analytics & Reporting"};
+const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identity", "foundation": "Law Firm Website Design & Hosting", "visibility": "Law Firm SEO, Local SEO & AI Search", "authority": "Legal Content, Books, Podcasts & PR", "reputation": "Law Firm Reviews, Client Experience & Referrals", "intake": "Legal Intake, CRM & Follow-up", "intelligence": "Law Firm Marketing Analytics & Reporting"};
 ---
 <Stage title={`${SEO[layer.slug]} | ${layer.title} Layer | JurisBranded`} description={`${layer.title}: ${layer.does} ${layer.lead}`}>
   <PageHero crumbs={[{ label: 'The Infrastructure', href: '/infrastructure/' }]} eyebrow={`Layer ${index + 1} of ${LAYERS.length}`} title={`${layer.title}. ${layer.does}`} lead={layer.lead}>{layer.src && <p class="note hero-src">Source: <a href={layer.src.url} rel="noopener">{layer.src.label}</a></p>}</PageHero>
@@ -31,7 +31,7 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
   </section>
   )}
 
-  {layer.story && (
+  {layer.story && !layer.storyLate && (
   <section class="sec" aria-labelledby="story">
     <div class="narrow rv">
       <p class="eyebrow">{layer.story.eyebrow}</p>
@@ -80,6 +80,20 @@ const SEO: Record<string,string> = {"brand": "Law Firm Branding, Video & Identit
       </div>
     </div>
   </section>
+
+  {layer.story && layer.storyLate && (
+  <section class="sec" aria-labelledby="story">
+    <div class="narrow rv">
+      <p class="eyebrow">{layer.story.eyebrow}</p>
+      <h2 id="story">{layer.story.h}</h2>
+      <p class="lead">{layer.story.lead}</p>
+    </div>
+    <div class="wrap calls rv">
+      {layer.story.calls.map(c => <figure class="call"><figcaption>{c.label}</figcaption><blockquote>“{c.q}”</blockquote></figure>)}
+    </div>
+    <div class="narrow rv"><p class="lead calls-close">{layer.story.close}</p></div>
+  </section>
+  )}
 
   {layer.bridge && (
   <section class="sec" aria-labelledby="bridge">

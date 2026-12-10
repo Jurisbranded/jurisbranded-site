@@ -100,14 +100,14 @@ export const LAYERS = [
     feeds: 'Every piece feeds the rest: search ranks it, social carries it, email delivers it, the weekly report counts it.',
   },
   {
-    slug: 'reputation', title: 'Reputation', capsH: "Your best clients, heard. Your say on what's shown.", does: 'Lets clients and referrers speak for the firm.',
-    lead: 'What clients say about you does more than anything we could write. This layer gathers it, shows it, and keeps the firm in front of the people who refer.',
+    slug: 'reputation', title: 'Reputation', capsH: "Your clients' words, put to work. Your say on what's shown.", does: 'Earned in the client experience.', ask: 'Who sends you your best work today?',
+    lead: 'Authority is what strangers and algorithms believe about your expertise. Reputation is what the people who\'ve worked with you say.',
     caps: [
-      { name: 'Reviews', we: 'Ask at case closure, automatically where your CRM allows, and turn the best reviews into videos and posts.', you: 'Decide who to ask.' },
+      { name: 'Law firm reviews', we: 'Request reviews at case closure, through your CRM where it allows. Help you respond to a negative review in your firm\'s own voice. Turn the best reviews into videos and posts.', you: 'Decide who to ask, and approve every response.' },
       { name: 'Social media', we: 'Keep every channel active with the firm\'s own work, shaped for each one.', you: 'Nothing required. Every post is on your calendar ahead of time to edit or stop.' },
       { name: 'Email to clients and referrers', we: 'Send a regular note that keeps the firm top of mind with the people who send you work.', you: 'Approve the first one. After that, each one is on your calendar ahead of time.' },
     ],
-    feeds: 'Great reviews become posts and videos. Email and social bring people back to what Authority publishes.',
+    feeds: 'Happy clients and referrers send people to Intake ready to talk. Great reviews become content that Authority and Visibility carry further.',
   },
   {
     slug: 'intake', title: 'Intake', capsH: 'Every inquiry answered. Your rules for how.', does: 'Turns interest into a conversation.',

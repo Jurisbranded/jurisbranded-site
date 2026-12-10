@@ -21,7 +21,7 @@ export const AVATAR_INTROS = {
   visibility: { who: 'gefion', step: 'Step 3', video: true,
     script: "From that foundation, the system puts your firm everywhere your future clients look: search, maps, AI answers and social. The more places you appear, the more often you're found and recommended, so people arrive at your firm predisposed to know, like and trust you. That's the power of visibility, and the next layer, authority, builds on it." },
   authority: { who: 'jens', step: 'Step 4', video: true,
-    script: "Every week, the system publishes your attorneys' knowledge in your firm's own voice. It matters because people hire the firm they already know, like and trust. And the trust it earns, your reputation confirms." },
+    script: "If you tell people you're the best, you have to prove it. If they tell you, they already believe it. Every week, the system publishes your attorneys' knowledge in your firm's own voice, so search, AI and the people who read it tell your future clients for you, and your reputation confirms it." },
   reputation: { who: 'gefion', step: 'Step 5', video: true,
     script: "Reputation is what the people who've worked with you say about you, and it's earned in the client experience long before anyone writes a review. The system keeps your firm in front of those clients and referrers, asks for the review when the matter closes, and turns the best words into posts and videos your future clients will see. And when one of their referrals picks up the phone, intake is ready." },
   intake: { who: 'jens', step: 'Step 6', video: true,

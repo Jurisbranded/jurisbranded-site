@@ -61,18 +61,18 @@ export const LAYER_BENEFITS = {
   authority: {
     bridge: {
       eyebrow: 'Where authority comes in',
-      h: 'Carry your authority all the way to your future clients.',
-      p: 'Your firm\'s standing in its market is earned, and the people who know you know it. Search engines, AI answers and social feeds keep their own measure: the authority of your firm\'s marketing, built from what it publishes, who cites it and how people respond. When your marketing carries your authority to them, prospects arrive predisposed to know, like and trust you on the very first call. Without it, your firm starts from the same place as every other firm they contact.',
+      h: 'Your authority, carried to the people who don\'t know you yet.',
+      p: 'Your firm\'s standing in its market is earned, and the people who know you know it. Authority online is something different: how your firm is seen by people who haven\'t met you, and the signal search engines and AI read before they recommend anyone. It\'s built from what your firm publishes, who cites it and how people respond. When your marketing carries it, prospects enter your firm\'s world predisposed to know, like and trust you, and they tell you why they called.',
     },
-    lead: 'Your authority in your market is already earned. Search engines, AI answers and social feeds keep their own measure, and this layer carries your attorneys\' expertise to them, in your voice, without taking your evenings. Your prospects arrive predisposed to know, like and trust you on the very first call.',
+    lead: 'Which would you prefer: telling your future clients your firm is the best, or having them hear it before they ever call? If you tell them, you have to prove it. If they tell you, they already believe it. Authority is how they come to tell you.',
     win: {
-      h: 'Your expertise, everywhere, without writing a word.',
-      lead: 'Every week launches several campaigns at once, each on a topic your prospective clients care about, across every channel. Hundreds of touch points, all building authority for your brand. You approve. You don\'t write.',
+      h: 'Let the internet vouch for you.',
+      lead: 'Your website describes your firm well. Someone approved it, and someone loved it. A good site is half the job. The other half is the question no one who built it asked: how will people come to trust your firm before they call? JurisBranded answers it every week.',
       items: [
-        { h: 'Expertise that arrives before you do', p: 'By the first call, they have already read you, watched you or heard you.' },
+        { h: 'They hear it before they call', p: 'By the first call, they\'ve read you, watched you or heard you, often on someone else\'s site.' },
         { h: 'One idea, many forms', p: 'An article becomes a video, a podcast segment and, in time, a chapter of the firm\'s book.' },
         { h: 'Held to the YMYL standard', p: 'Google expects legal content to show real expertise. Every piece is researched, written in your voice, and yours to approve before it publishes.' },
-        { h: 'Nothing piles up on your desk', p: 'See everything a week, two weeks and a month ahead. Approve, edit, reject, or let it run.' },
+        { h: 'Without writing a word', p: 'You approve, you don\'t write. See everything a week, two weeks and a month ahead.' },
       ],
     },
     practice: {

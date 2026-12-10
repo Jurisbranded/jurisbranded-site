@@ -88,7 +88,7 @@ export const LAYERS = [
     feeds: 'Visibility brings people in. Authority gives search and AI something worth recommending, Reputation lets clients speak for you, and Intake starts the conversation.',
   },
   {
-    slug: 'authority', title: 'Authority', does: 'Shows the expertise before the first call.',
+    slug: 'authority', title: 'Authority', does: 'Let them tell you.', ask: 'What does the internet say about your firm today?',
     lead: 'Larger matters look for firms that look ready for them. Authority is the body of work that proves it before anyone picks up the phone.',
     caps: [
       { name: 'Publishing', we: 'Research and write substantive articles every week, in your firm\'s voice.', you: 'See everything a week, two weeks and a month ahead. Approve, edit or reject any piece, or let it run.' },

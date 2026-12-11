@@ -3,7 +3,7 @@ import Stage from '../../layouts/Stage.astro';
 import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 ---
-<Stage title="Tanngrisnir's story | JurisBranded" description="Why a law firm marketing company has a goat in a pinstripe suit, his brother Tanngnjóstr, and what Thor's goats have to do with compounding.">
+<Stage title="Tanngrisnir's story | JurisBranded" description="Why a law firm marketing company has a goat in a pinstripe suit, his brother Tanngnjóstr, what Thor's goats have to do with compounding, and why he carries you through the journey.">
   <PageHero crumbs={[{ label: 'About', href: '/about/' }]} eyebrow="Tanngrisnir's story" title="Yes, there is a goat." lead="Every serious firm needs one member of the team who never takes himself too seriously. Ours wears pinstripes." />
 
   <section class="sec dawnfield tg-meet-sec" aria-labelledby="meet">
@@ -29,7 +29,17 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <section class="sec band" aria-labelledby="bros">
+  <section class="sec band" aria-labelledby="carry">
+    <div class="narrow center rv">
+      <p class="eyebrow">The job never changed</p>
+      <h2 id="carry">He carried a god across the sky. Now he carries you.</h2>
+      <p class="lead">Tanngrisnir was never there to be admired. He was there to pull. Wherever Thor was headed, through storms and over mountains, the goats got him there. And the next morning, they were ready to go again.</p>
+      <p class="lead">That's still his job. From the first conversation to the day your firm's infrastructure stands complete, Tanngrisnir carries you through the JurisBranded journey, one layer at a time. You ride. He pulls. You keep practicing law.</p>
+      <p><a class="textlink" href="/infrastructure/">Start the journey</a></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="bros">
     <div class="wrap">
       <div class="narrow center rv">
         <p class="eyebrow">He has a brother</p>
@@ -57,7 +67,7 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="film">
+  <section class="sec band" aria-labelledby="film">
     <div class="narrow center rv">
       <p class="eyebrow">The anthem</p>
       <h2 id="film">Tanngrisnir, in his own words. Loudly.</h2>
@@ -69,7 +79,7 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <section class="sec band" aria-labelledby="why">
+  <section class="sec" aria-labelledby="why">
     <div class="narrow rv">
       <p class="eyebrow">Why a goat</p>
       <h2 id="why">Because "If you know, you know."</h2>
@@ -78,7 +88,7 @@ import Conversation from '../../components/stage/Conversation.astro';
     </div>
   </section>
 
-  <Conversation heading="Want a goat of your own?" lead="The goat is ours. The position in your market can be yours. Tell us where you'd like it." band={false} />
+  <Conversation heading="Want a goat of your own?" lead="The goat is ours. The position in your market can be yours. Tell us where you'd like it." />
   <script is:inline slot="scripts">
   (() => { const v = document.getElementById('tgWink'), s = document.getElementById('tgStill'); if (!v) return;
     const ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|Firefox|FxiOS)\//.test(ua);

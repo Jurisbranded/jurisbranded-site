@@ -1,0 +1,13 @@
+---
+import { fmtDate } from '../lib/posts.mjs';
+const { posts, showCategory = true } = Astro.props;
+---
+<ul class="post-list">
+  {posts.map((p) => (
+    <li>
+      <p class="post-meta">{showCategory && <><a href={`/blog/${p.cat.slug}/`}>{p.cat.label}</a><span aria-hidden="true"> / </span></>}<time datetime={p.date.toISOString()}>{fmtDate(p.date)}</time></p>
+      <h2><a href={p.href}>{p.title}</a></h2>
+      <p class="post-excerpt">{p.excerpt}</p>
+    </li>
+  ))}
+</ul>

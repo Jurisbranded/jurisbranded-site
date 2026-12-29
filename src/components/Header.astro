@@ -1,5 +1,8 @@
 ---
 import { SITE } from '../site.config.mjs';
+import { allPosts } from '../lib/posts.mjs';
+// The Blog link appears by itself with the first published article.
+const nav = allPosts().length ? [...SITE.nav, { label: 'Blog', href: '/blog/' }] : SITE.nav;
 ---
 <header class="site-header" data-header>
   <div class="wrap header-row">
@@ -7,7 +10,7 @@ import { SITE } from '../site.config.mjs';
 
     <nav class="menu" id="menu" aria-label="Main">
       <ul>
-        {SITE.nav.map((item, i) => (
+        {nav.map((item, i) => (
           <li class={item.children ? 'has-sub' : undefined}>
             {item.children ? (
               <>

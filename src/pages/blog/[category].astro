@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE, CATEGORIES } from '../../site.config.mjs';
+import { allPosts } from '../../lib/posts.mjs';
+export function getStaticPaths() {
+  const posts = allPosts();
+  return Object.values(CATEGORIES).map((cat) => ({ params: { category: cat.slug }, props: { cat, posts: posts.filter((p) => p.cat.slug === cat.slug) } }));
+}
+const { cat, posts } = Astro.props;
+const url = `${SITE.url}/blog/${cat.slug}/`;
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: cat.label, url, description: cat.blurb },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: cat.label, item: url }] }];
+---
+<Base title={`${cat.label} | ${SITE.name} Blog`} description={cat.blurb} jsonLd={jsonLd} noindex={!posts.length}>
+  <section class="band-dark page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/blog/">Blog</a></p>
+      <h1>{cat.label}</h1>
+      <p class="body-lg">{cat.blurb}</p>
+    </div>
+  </section>
+  <section class="band band-light"><div class="wrap narrow">
+    {posts.length ? <PostList posts={posts} showCategory={false} /> : <p class="body-lg empty">The first article in this category is on its way. <a href="/blog/">See all categories</a></p>}
+  </div></section>
+</Base>

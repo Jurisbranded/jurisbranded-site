@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE, CATEGORIES } from '../../site.config.mjs';
+import { allPosts } from '../../lib/posts.mjs';
+const posts = allPosts();
+const cats = Object.values(CATEGORIES);
+const description = 'Articles for established law firms on AI and automation, firm identity, authorship, public speaking and carrying a respected name into its next stage.';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Blog', name: `${SITE.name} Blog`, url: `${SITE.url}/blog/`, description, publisher: { '@id': `${SITE.url}/#org` } };
+---
+<Base title={`Blog | ${SITE.name}`} description={description} jsonLd={jsonLd} noindex={!posts.length}>
+  <section class="band-dark page-head">
+    <div class="wrap">
+      <h1>For firms that have <em>already built something.</em></h1>
+      <p class="body-lg">AI and automation, brand, and the work that carries a firm’s name further. New articles Monday, Wednesday and Friday.</p>
+    </div>
+  </section>
+  {posts.length > 0 && <section class="band band-light"><div class="wrap narrow"><PostList posts={posts} /></div></section>}
+  <section class="band band-dark" aria-labelledby="cats-h">
+    <div class="wrap">
+      <h2 id="cats-h" class="cats-h">What we write about</h2>
+      <ul class="cat-list">
+        {cats.map((c) => <li><h3><a href={`/blog/${c.slug}/`}>{c.label}</a></h3><p>{c.blurb}</p></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

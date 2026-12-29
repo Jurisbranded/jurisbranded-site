@@ -44,3 +44,9 @@ Facts used, all from Jeff's own statements, to be confirmed by him: 27-year clie
 - `public/_redirects`: `/privacy/` and `/privacy-policy/` and `/data-deletion/` 301 into the Privacy Center, matching the live redirects.
 - The Meta app "JB Chat Inbox" links `/privacy-center/privacy-policy/`, `/privacy-center/terms-and-conditions/` and `/privacy-center/privacy-policy/#data-deletion`. Keep those URLs when this rebuild replaces the PHP site.
 - Forms: `public/js/sms-consent.js` (loaded by `Base.astro`) adds the optional, unchecked 10DLC SMS opt-in to any form with a phone field. The shared contact handler passes it as `sms_consent`.
+
+## Blog added (2026-12-29)
+
+- `/blog/`, six category pages, article pages at `/<slug>/`, RSS. Article format: `docs/NEW-POSTS.md`. No articles yet, so the blog is noindex, out of the sitemap and not in the menu until the first one is published.
+- Categories approved by Jeff 2026-12-29. They run Mon/Wed/Fri on a two-week cycle (`content_rotation`, firm JB).
+- Articles follow the JB ethos (v3.0) in SQL, not the current home page wording. The site copy gets its own cleanup later (Jeff 2026-12-29).

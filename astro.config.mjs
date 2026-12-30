@@ -14,5 +14,5 @@ export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
-  integrations: [sitemap({ filter: (page) => !empty.includes(new URL(page).pathname) })],
+  integrations: [sitemap({ filter: (page) => ![...empty, '/clients/'].includes(new URL(page).pathname) })],
 });

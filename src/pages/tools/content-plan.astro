@@ -1,0 +1,44 @@
+---
+// Five-week content plan: the Strategic Edge Brief from the previous site, rebuilt in this design. Uses the same
+// engine (juris-schedule.php on the legacy host, reached through this site's own address). Script: /js/content-plan.js
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import { PROFILES } from '../../data/ethos.mjs';
+import '../../styles/tools.css';
+const voices = Object.entries(PROFILES).map(([key, p]) => ({ key, name: p.name }));
+---
+<Stage title="Five-Week Law Firm Content Plan | JurisBranded" description="Enter three problems your clients bring you and see a five-week content plan for your law firm: articles, videos, podcasts and posts, titled and scheduled.">
+  <PageHero crumbs={[{ label: 'Tools', href: '/tools/' }]} eyebrow="Five-week content plan" title="What would your firm publish first?" lead="Name three problems your clients bring you. You'll see five weeks of articles, videos and posts that answer them, titled and on a calendar." />
+  <section class="sec" aria-label="Your content plan">
+    <div class="wrap">
+      <form class="tool-card form cp-noprint" id="cp-form" style="margin-top:0">
+        <div class="full"><h2>Three problems your clients bring you</h2><p class="tool-note">Write them the way a client would say them. Please leave out names and case details: the titles are written with AI.</p></div>
+        <div class="full"><label for="p1">First problem</label><input id="p1" name="p" maxlength="160" required placeholder="A customer owes us money and has stopped answering"></div>
+        <div class="full"><label for="p2">Second problem</label><input id="p2" name="p" maxlength="160" required></div>
+        <div class="full"><label for="p3">Third problem</label><input id="p3" name="p" maxlength="160" required></div>
+        <div class="full"><label for="cp-voice">Your firm's voice</label><select id="cp-voice">{voices.map(v => <option value={v.key}>{v.name}</option>)}</select><p class="tool-note" id="cp-vnote">Not sure? <a class="textlink" style="margin-top:0" href="/tools/ethos-assessment/">Take the three-minute assessment</a> first, and it will be filled in for you.</p></div>
+        <div class="full"><button class="pill" type="submit">Build our plan</button><p class="tool-err" id="cp-err" role="alert"></p></div>
+      </form>
+      <div class="tool-card" id="cp-out" hidden>
+        <p class="eyebrow">Your content plan</p>
+        <h2 id="cp-h" tabindex="-1">Five weeks, four topics.</h2>
+        <p class="lead" id="cp-lead"></p>
+        <p class="tool-note" id="cp-status" aria-live="polite"></p>
+        <div id="cp-topics"></div>
+        <div class="cp-topic"><h3>The calendar</h3><p class="tool-note">Topics overlap on purpose, so each week builds on the one before.</p><div class="cp-scroll" tabindex="0" role="region" aria-label="Five-week calendar"><table class="cp-cal" id="cp-cal"></table></div></div>
+        <div class="tool-row cp-noprint"><button class="pill" type="button" id="cp-print">Print or save as PDF</button><button class="pill ghost" type="button" id="cp-again">Try other problems</button></div>
+        <form class="form cp-noprint" method="post" action="/api/contact" data-form>
+          <div class="full"><h3>Want to talk it through?</h3><p class="tool-note">Send the plan to JurisBranded and Jeff will reply personally.</p></div>
+          <input type="hidden" name="form" value="content-plan"><input type="hidden" name="_req" value="name,email"><input type="hidden" name="ts" value=""><input type="hidden" name="plan_problems" id="cp-send" value=""><input type="hidden" name="plan_voice" id="cp-sendv" value="">
+          <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div><label for="cn">Your name</label><input id="cn" name="name" autocomplete="name" required></div>
+          <div><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email" required></div>
+          <div class="full"><label for="cf">Firm</label><input id="cf" name="firm" autocomplete="organization"></div>
+          <div class="full"><button class="pill" type="submit">Send my plan</button></div>
+          <p class="full" data-form-status aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script is:inline src="/js/content-plan.js" defer></script>
+</Stage>

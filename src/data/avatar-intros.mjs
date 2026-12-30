@@ -9,12 +9,19 @@
 
 export const SPEAKERS = {
   gefion: { name: 'Gefion', voice: 'Sanna Hartfield', avatar: 'Gefion Vertical', face: '/media/stage/gefion.webp', sample: 'gefion-sample' },
+  tanngrisnir: { name: 'Tanngrisnir', voice: 'WAN 3.0 native, bass fix B', avatar: 'Tanngrisnir (WAN start frame s2-arms-relaxed)', face: '/media/stage/tg_wink_first.webp' },
   jens: { name: 'Jens', voice: 'Mike, Southern', emotion: 'Confident', avatar: 'Jens Fjenden', face: '/media/stage/jens.webp', sample: 'jens-sample' },
 };
 
 export const AVATAR_INTROS = {
-  infrastructure: { who: 'gefion', step: 'Opener', video: true,
-    script: "Most firms rent their marketing, and the day they stop paying, it disappears. A Managed Brand Infrastructure System is built in seven steps, each one making the next stronger. What we build this month is still bringing you clients next year. Let's walk through it, starting with your brand." },
+  // 2026-12-30: hub pages belong to Tanngrisnir ("the goat guards the doors, the humans explain the rooms").
+  // Infrastructure = WAN take 7. To swap back to Gefion's opener, replace this entry with the commented one below.
+  infrastructure: { who: 'tanngrisnir', step: 'Opener', video: true, file: 'tanngrisnir-infrastructure',
+    script: "This is my territory. Seven layers, built once, and every one keeps working for your firm while you practice law. The side of a bus, a billboard, an ad: they have their place, but they vanish the day you stop paying. JurisBranded's Brand Infrastructure system doesn't. It compounds, week after week. The first room is Your Brand. Step inside. Gefion will show you how to move ahead." },
+  services: { who: 'tanngrisnir', step: 'Hub', video: true, file: 'tanngrisnir-services',
+    script: "You want to know what we do? All of it. Your website, search, content, social, reviews, intake and reporting, managed and on brand, and none of it lands on your desk. You keep practicing law. Pick any service below. I'll be right here, keeping the competition off your turf." },
+  // infrastructure: { who: 'gefion', step: 'Opener', video: true,
+  // script: "Most firms rent their marketing, and the day they stop paying, it disappears. A Managed Brand Infrastructure System is built in seven steps, each one making the next stronger. What we build this month is still bringing you clients next year. Let's walk through it, starting with your brand." },
   brand: { who: 'gefion', step: 'Step 1', video: true,
     script: "The JurisBranded Brand Infrastructure System starts with your brand: who your firm is, and the clients it's built to serve. It matters because the right clients choose you, then send others just like them. And the system gives your brand a solid, modern foundation to live on." },
   foundation: { who: 'jens', step: 'Step 2', video: true,

@@ -4,6 +4,7 @@ import PageHero from '../../components/stage/PageHero.astro';
 import Conversation from '../../components/stage/Conversation.astro';
 import { SERVICES } from '../../data/services.mjs';
 import { LAYERS } from '../../data/stage.mjs';
+import AvatarIntro from '../../components/stage/AvatarIntro.astro';
 const groups = [
   ...LAYERS.map(l => ({ title: l.title, slug: l.slug, items: SERVICES.filter(s => s.layer === l.slug) })).filter(g => g.items.length),
 ];
@@ -11,9 +12,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Law f
 ---
 <Stage title="Law Firm Marketing Services: Websites, SEO, Branding, Video & More | JurisBranded" description="Every law firm marketing service you would shop for separately, from website design and SEO to video, podcasts, PR and a book, run as one system for one price.">
   <PageHero eyebrow="Services" title="Every law firm marketing service. One system." lead="Website design, SEO, branding, video, podcasts, PR, social, intake and a book with your name on it. Here is everything firms usually shop for separately, and how it works when one team runs all of it." />
-  <section class="sec band" aria-labelledby="all">
-    <div class="wrap">
-      <div class="narrow rv">
+  <section class="sec band av-sec" aria-labelledby="all">
+    <AvatarIntro id="services">
+    <div class="narrow rv">
         <p class="eyebrow">All services</p>
         <h2 id="all">Shop by name. Get the whole system.</h2>
         <p class="lead">You probably searched for one of these. Every one is included, for one price, because each works better with the others running.</p>
@@ -34,7 +35,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Law f
           </div>
         </div>
       </div>
-    </div>
+    </AvatarIntro>
   </section>
   <section class="sec" aria-labelledby="why">
     <div class="narrow center rv">

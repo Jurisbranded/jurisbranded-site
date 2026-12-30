@@ -9,27 +9,9 @@ export const SITE = {
   logo: '',
   favicon: '/favicon.svg',
   ogImage: '/media/stage/jb-poster.jpg',
-  contactPath: '/#inside',
-  analyticsTags: [],           // none on the stage
-  social: [],
-  // Main menu. Anchors on the home page until the inner pages exist.
-  nav: [
-    { label: 'The secret', href: '/#secret' },
-    { label: 'Where you get found', href: '/#find' },
-    { label: 'Who we serve', href: '/#serve', children: [
-      { label: 'Personal injury', href: '/#serve' },
-      { label: "Creditors' rights & collections", href: '/#serve' },
-      { label: 'Family law', href: '/#serve' },
-      { label: 'Estate planning & probate', href: '/#serve' },
-      { label: 'Criminal defense', href: '/#serve' },
-      { label: 'Business & corporate', href: '/#serve' },
-    ] },
-    { label: 'The Code', href: '/#code' },
-    { label: 'The founder', href: '/#founder' },
-  ],
-  cta: { label: 'Get the inside track', href: '/#inside' },
-  // Cloudflare Turnstile: set a real sitekey before forms go live. The matching secret is TURNSTILE_SECRET on the Pages project.
-  TURNSTILE_SITEKEY: '',
+  // The menu, footer and contact details live in src/data/stage.mjs and src/data/stage-more.mjs. Analytics: public/js/analytics.js.
+  // Cloudflare Turnstile (widget "fjendenlawfirm.com + jurisbranded.com forms"; the account is at its 20 widget limit). The matching secret is TURNSTILE_SECRET on the Pages project.
+  TURNSTILE_SITEKEY: '0x4AAAAAAG00HiCc-F-PO7pH',
 };
 // Hand-mapped redirects (old URL -> new URL). Empty on a fresh stage.
 // A target may carry an #anchor. /infrastructure/intake/ became Follow-Through at launch (2026-12-30).

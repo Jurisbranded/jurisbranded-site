@@ -872,3 +872,6 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 .prose h3{font:600 21px/1.35 var(--sans);color:var(--ink);margin-top:32px}
 .prose img{max-width:100%;height:auto;border-radius:14px}
 .prose .post-hero{display:block;margin-bottom:36px}
+.form .jb-sms-consent{grid-column:1/-1;margin:0}
+.form .jb-sms-consent__label{display:flex;font-size:13px;font-weight:400;color:var(--body)}
+.form .jb-sms-consent__label input{width:16px;min-height:0;padding:0}

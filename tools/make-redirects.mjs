@@ -10,7 +10,7 @@ const DIST = 'dist';
 const built = (p) => fs.existsSync(path.join(DIST, p, 'index.html')) || (/\.[a-z0-9]+$/.test(p) && fs.existsSync(path.join(DIST, p)));
 const rules = new Map();
 const add = (from, to) => {
-  if (!built(to)) throw new Error(`redirect target not built: ${from} -> ${to}`);
+  if (!built(to.split('#')[0])) throw new Error(`redirect target not built: ${from} -> ${to}`);
   const bare = from.replace(/\/$/, '');
   for (const v of new Set([from, bare, bare + '/index.php', bare + '/index.php/'])) if (v && v !== to && !rules.has(v)) rules.set(v, to);
 };

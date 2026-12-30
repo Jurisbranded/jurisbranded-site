@@ -109,15 +109,11 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const status = form.querySelector('[data-form-status]'); status.textContent = 'Sending…';
-    try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) {
-        status.textContent = 'Saved. Your profile is on its way, and you never have to take this again.';
-        form.querySelector('button[type=submit]').disabled = true;
-        try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.saved = true; localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
-      } else status.textContent = j.error || 'That did not go through. Please try again in a minute.';
-    } catch { status.textContent = 'That did not go through. Please try again in a minute.'; }
+    const r = await window.jbSend(form);
+    if (!r.ok) { status.textContent = r.error; return; }
+    status.textContent = 'Saved. Your result is on file, and you never have to take this again.';
+    form.querySelector('button[type=submit]').disabled = true;
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.saved = true; localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
   });
 
   $('r-retake').addEventListener('click', () => {

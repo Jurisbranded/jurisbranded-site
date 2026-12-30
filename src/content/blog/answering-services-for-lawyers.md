@@ -40,6 +40,6 @@ An answering service answers the phone. It does not fix what happens before and 
 
 Most of the questions people call about at 11 PM are the same ten questions. How much does this cost? How long will it take? Do I even need a lawyer? A site that answers those clearly, with a short form and a text option, turns a 2 AM worry into a booked consultation by morning.
 
-The phone still matters. It just shouldn't be the only door. That's why [intake is one of our seven layers](/infrastructure/intake/), not an add-on: speed to lead, follow-up that actually happens, and a record of where every client came from.
+The phone still matters. It just shouldn't be the only door. That's why [follow-through is one of our seven layers](/infrastructure/follow-through/), not an add-on: speed to lead, follow-up that actually happens, and a record of where every client came from.
 
 Curious what a missed call costs your firm? [Let's look at your intake together](/talk/). We promise to pick up.

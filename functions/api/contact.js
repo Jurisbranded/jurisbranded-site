@@ -9,7 +9,7 @@
 // Settings on the Pages project (never in this repo): N8N_WEBHOOK_URL, TURNSTILE_SECRET, optional FORM_TEST_MODE=1.
 // Fails closed: with no TURNSTILE_SECRET or no N8N_WEBHOOK_URL the form answers "not connected yet".
 const SITE = 'jurisbranded.com';  // key in the n8n handler's SITES table
-const THANKS = '/contact-us/';
+const THANKS = '/talk/';
 
 const MAX_FIELD = 5000;
 const MAX_FIELDS = 40;

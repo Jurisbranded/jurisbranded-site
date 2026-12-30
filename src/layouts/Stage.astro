@@ -4,11 +4,13 @@
 import '../styles/stage.css';
 import { NAV, LAYERS, PRACTICES } from '../data/stage.mjs';
 import { CONTACT, SOCIAL } from '../data/stage-more.mjs';
-import AskBox from '../components/stage/AskBox.astro';
+import { SITE } from '../site.config.mjs';
 import { SERVICES } from '../data/services.mjs';
 
-interface Props { title: string; description: string; home?: boolean; }
-const { title, description, home = false } = Astro.props;
+interface Props { title: string; description: string; home?: boolean; noindex?: boolean; ogType?: 'website' | 'article'; ogImage?: string; jsonLd?: Record<string, unknown>[]; }
+const { title, description, home = false, noindex = false, ogType = 'website', ogImage = SITE.ogImage, jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const social = SOCIAL.filter(x => x.url);   // a network shows once its link is filled in (src/data/stage-more.mjs)
 const kids = (c: unknown) => c === 'layers'
   ? [...LAYERS.map(x => ({ label: x.title, href: `/infrastructure/${x.slug}/` })), { label: 'How it works', href: '/how-it-works/' }]
   : c === 'services'
@@ -21,6 +23,7 @@ const path = Astro.url.pathname;
 const orgLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${SITE.url}/#org`,
   name: "JurisBranded",
   url: "https://jurisbranded.com/",
   logo: "https://jurisbranded.com/favicon.svg",
@@ -38,17 +41,20 @@ const orgLd = JSON.stringify({
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>{title}</title>
 <meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex, follow"> : <link rel="canonical" href={canonical}>}
+<link rel="alternate" type="application/rss+xml" title="JurisBranded RSS" href="/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content="/media/stage/jb-poster.jpg">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL(ogImage, SITE.url).href}>
 <meta property="og:image:alt" content="JurisBranded: Managed Brand Infrastructure, engineered specifically for law firms">
 <meta property="og:site_name" content="JurisBranded">
 <script type="application/ld+json" is:inline set:html={orgLd}></script>
-<meta property="og:type" content="website">
+{jsonLd.map(x => <script type="application/ld+json" is:inline set:html={JSON.stringify(x).replace(/</g, '\\u003c')}></script>)}
+<meta property="og:type" content={ogType}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,8 +69,7 @@ const orgLd = JSON.stringify({
     <a href={`mailto:${CONTACT.hello}`} class="rib-a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><span class="rib-mail">{CONTACT.hello}</span></a>
   </div>
   <div class="rib-r">
-    <span class="rib-soc">{SOCIAL.map(x => <a href={x.url || '#'} aria-label={x.url ? `JurisBranded on ${x.name}` : `${x.name} (link pending)`} title={x.url ? x.name : `${x.name}: link pending`} data-pending={x.url ? undefined : ''} target={x.url ? '_blank' : undefined} rel={x.url ? 'noopener' : undefined}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.d}/></svg></a>)}</span>
-    <button type="button" class="rib-a rib-btn" data-chat><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button>
+    {social.length > 0 && <span class="rib-soc">{social.map(x => <a href={x.url} aria-label={`JurisBranded on ${x.name}`} title={x.name} target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.d}/></svg></a>)}</span>}
     <button type="button" class="rib-a rib-btn" data-drawer aria-controls="drawer" aria-expanded="false"><span>Contact</span></button>
   </div>
 </div>
@@ -107,7 +112,7 @@ const orgLd = JSON.stringify({
     <div><h4>Who we serve</h4>{PRACTICES.slice(0, 4).map(p => <a href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a href="/who-we-serve/">All practices</a></div>
     <div><h4>Firm</h4><a href="/results/">Results</a><a href="/blog/">Blog</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/about/founder/">The founder</a><a href="/about/tanngrisnir/">Tanngrisnir's story</a><a href="/faq/">Questions</a><a href="/talk/">Talk with us</a><a href="/privacy-center/">Privacy Center</a><a href="/privacy-center/ai/">How we use AI</a></div>
   </div>
-  <p class="fine">© JurisBranded, Inc. Stage site, not for distribution.</p>
+  <p class="fine">© {new Date().getFullYear()} JurisBranded, Inc.</p>
 </footer>
 
 <button type="button" class="edge-tab" data-drawer aria-controls="drawer" aria-expanded="false">Contact</button>
@@ -120,12 +125,10 @@ const orgLd = JSON.stringify({
     <a href={`tel:${CONTACT.tel}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13 1 .36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.8.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{CONTACT.phone}</a>
     <a href={`mailto:${CONTACT.hello}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>{CONTACT.hello}</a>
   </div>
-  <div class="dr-soc">{SOCIAL.map(x => <a href={x.url || '#'} aria-label={x.url ? `JurisBranded on ${x.name}` : `${x.name} (link pending)`} title={x.url ? x.name : `${x.name}: link pending`} data-pending={x.url ? undefined : ''}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.d}/></svg></a>)}</div>
-  <h3>Chat now</h3>
-  <AskBox id="drawerAsk" placeholder="Ask anything. A real person reads every one." />
-  <h3>Or send a note</h3>
+  {social.length > 0 && <div class="dr-soc">{social.map(x => <a href={x.url} aria-label={`JurisBranded on ${x.name}`} title={x.name} target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.d}/></svg></a>)}</div>}
+  <h3 id="dr-note">Send a note</h3>
   <form class="form dr-form" method="post" action="/api/contact" data-form>
-    <input type="hidden" name="form" value="drawer"><input type="hidden" name="_req" value="name,email"><input type="hidden" name="ts" value="">
+    <input type="hidden" name="form" value="drawer"><input type="hidden" name="started_from" value="contact panel" data-from><input type="hidden" name="_req" value="name,email"><input type="hidden" name="ts" value="">
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="full"><label for="dn">Your name</label><input id="dn" name="name" autocomplete="name" required></div>
     <div><label for="dfirm">Firm</label><input id="dfirm" name="firm" autocomplete="organization"></div>
@@ -141,13 +144,7 @@ const orgLd = JSON.stringify({
   <button class="film-x" id="filmClose" aria-label="Close film">×</button>
   <video id="filmVid" src="/media/stage/jb-film.mp4?v=2" poster="/media/stage/jb-poster.jpg" controls playsinline preload="none"></video>
 </div>
-<div class="chat" id="chat" role="dialog" aria-label="Conversation" aria-modal="false">
-  <button type="button" class="chat-x" aria-label="Close conversation" title="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div id="log" aria-live="polite"></div>
-  <p class="vh" id="voiceStatus" aria-live="polite"></p>
-  <input type="text" placeholder="Keep going…" aria-label="Your message">
-</div>
-<script is:inline src="/js/stage.js"></script>
+<script is:inline src="/js/stage.js" data-sitekey={SITE.TURNSTILE_SITEKEY}></script>
 <script is:inline>
 /* Contact drawer: ribbon "Contact" and the edge tab open it */
 (() => {
@@ -159,8 +156,15 @@ const orgLd = JSON.stringify({
   document.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', () => { opener = b; set(true); }));
   document.querySelectorAll('[data-drawer-close]').forEach(b => b.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) set(false); });
-  d.querySelector('.askForm')?.addEventListener('submit', () => set(false, false));
-  document.querySelectorAll('[data-pending]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  /* Ask boxes: carry the visitor's words into the note form, which really delivers. */
+  document.querySelectorAll('.askForm').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    const a = f.querySelector('.askInput'), txt = a.value.trim(); if (!txt) { a.focus(); return; }
+    d.querySelector('#dm').value = txt; d.querySelector('[data-from]').value = 'ask box';
+    d.querySelector('[data-form-status]').textContent = '';
+    document.getElementById('dr-note').textContent = 'Thank you. Where should we reply?';
+    opener = a; set(true); d.querySelector('#dn').focus();
+  }));
 })();
 /* Mobile menu */
 (() => {
@@ -185,5 +189,7 @@ const orgLd = JSON.stringify({
 })();
 </script>
 <slot name="scripts" />
+<script is:inline src="/js/sms-consent.js" data-sms-consent data-brand="JurisBranded" data-privacy="/privacy-center/privacy-policy/" data-terms="/privacy-center/terms-and-conditions/" defer></script>
+<script is:inline src="/js/analytics.js" defer></script>
 </body>
 </html>

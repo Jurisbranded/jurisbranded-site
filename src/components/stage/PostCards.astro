@@ -1,0 +1,11 @@
+---
+// Card grid of blog posts. Each: { title, description, date, tag, href, tz }.
+import { day } from '../../lib/blog.mjs';
+const { posts } = Astro.props;
+---
+<div class="grid g3" style="margin-top:40px">
+  {posts.map((p) => (
+    <article class="card post"><p class="meta">{day(p.date, p.tz)}{p.tag ? ` · ${p.tag}` : ''}</p>
+      <h3><a class="stretch" href={p.href}>{p.title}</a></h3><p>{p.description}</p></article>
+  ))}
+</div>

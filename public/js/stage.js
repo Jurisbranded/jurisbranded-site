@@ -1,72 +1,8 @@
-/* JurisBranded stage: shared ask box, chat panel, voice prototype and scroll reveal. */
-/* Ask boxes: nav button focuses the hero box; any ask box opens the chat panel */
-document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => {
-  document.getElementById('log').innerHTML = '<p>What brings you here today? The thing that is working, the thing that is not, or where you want the firm to be in five years.</p>';
-  const c = document.getElementById('chat'); c.classList.remove('voice'); c.classList.add('open'); c.querySelector('input').focus();
-}));
-document.querySelectorAll('.askForm').forEach(f => f.addEventListener('submit', e => {
-  e.preventDefault();
-  const a = f.querySelector('.askInput'); const txt = a.value.trim(); if (!txt) { a.focus(); return; }
-  const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  document.getElementById('log').innerHTML = '<p style="color:var(--ink);font-weight:500">' + esc(txt) +
-    '</p><p style="margin-top:10px">That helps. Tell me a little about the firm: practice areas, roughly how many attorneys, and where most of your best work comes from today. (Prototype reply; the live chat goes here.)</p>';
-  a.value = '';
-  const c = document.getElementById('chat'); c.classList.remove('voice'); c.classList.add('open'); c.querySelector('input').focus();
-}));
-/* Voice (prototype): dictate fills the box; talk opens a voice conversation. Live site: faster-whisper on our server + the chat model. */
-document.querySelectorAll('.askForm .dictate').forEach(b => b.addEventListener('click', () => {
-  const t = b.form.querySelector('textarea'); const on = b.getAttribute('aria-pressed') !== 'true';
-  b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Stop listening' : 'Speak instead of typing');
-  if (!t.dataset.ph) t.dataset.ph = t.placeholder;
-  t.placeholder = on ? 'Listening… your words will appear here as you speak.' : t.dataset.ph;
-  document.getElementById('voiceStatus').textContent = on ? 'Listening.' : 'Stopped listening.';
-  if (!on) t.focus();
-}));
-/* Voice conversation panel (prototype): pick a voice, then talk. Live site: faster-whisper in, Claude, voice out. */
-const VOICES = { gefion: { name: 'Gefion', init: 'G' }, jens: { name: 'Jens', init: 'J' } };
-let voicePick = 'gefion';
-function voicePicker() {
-  const opt = k => `<label class="vopt"><input type="radio" name="voice" value="${k}" ${voicePick === k ? 'checked' : ''}>
-      <span class="vface ${k}" aria-hidden="true">${VOICES[k].init}</span><span class="vname">${VOICES[k].name}</span></label>`;
-  document.getElementById('log').innerHTML = `
-    <form class="vpanel" id="vpanel">
-      <fieldset><legend>Who would you like to talk with?</legend>
-        <p class="vsub">Same answers either way. You're only choosing the voice.</p>
-        <div class="vopts">${opt('gefion')}${opt('jens')}</div>
-      </fieldset>
-      <button type="submit" class="pill small vstart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>Start talking</button>
-      <p class="vai">This is AI. Every word is written out here as we go.</p>
-      
-    </form>`;
-  document.getElementById('vpanel').addEventListener('submit', e => {
-    e.preventDefault(); voicePick = new FormData(e.target).get('voice') || 'gefion'; voiceLive();
-  });
-  document.querySelector('#vpanel input:checked').focus();
-}
-function voiceLive() {
-  const v = VOICES[voicePick];
-  document.getElementById('log').innerHTML = `
-    <div class="vlive">
-      <div class="vhead"><span class="vface ${voicePick}" aria-hidden="true">${v.init}</span>
-        <div><p class="vwho">You're talking with ${v.name}</p><p class="vstate"><span class="vdot" aria-hidden="true"></span>Listening…</p></div>
-        <button type="button" class="textlink vchange">Change voice</button></div>
-      <p class="vline">Go ahead. Tell me what you were hoping we could do for your firm.</p>
-      <p class="vai">This is AI. Every word is written out here as we go. (Prototype: the live voice chat goes here.)</p>
-    </div>`;
-  document.getElementById('voiceStatus').textContent = 'Voice conversation with ' + v.name + '. Listening.';
-  document.querySelector('.vchange').addEventListener('click', voicePicker);
-  document.querySelector('.vchange').focus();
-}
-document.querySelectorAll('.askForm .talk').forEach(b => b.addEventListener('click', () => {
-  const c = document.getElementById('chat'); c.classList.add('open','voice'); voicePicker();
-}));
+/* JurisBranded: ask boxes, scroll reveal and forms. */
+/* Enter sends an ask box; the drawer script in Stage.astro carries the words into the contact form. */
 document.querySelectorAll('.askForm textarea').forEach(t => t.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); t.form.requestSubmit(); }
 }));
-function closeChat() { const c = document.getElementById('chat'); if (!c.classList.contains('open')) return;
-  c.classList.remove('open', 'voice'); document.querySelector('.askInput')?.focus({ preventScroll: true }); }
-document.querySelector('.chat-x').addEventListener('click', closeChat);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChat(); });
 
 /* Reveal sections on scroll */
 (() => {
@@ -77,20 +13,55 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChat();
 })();
 
 
-/* Forms: post to the shared handler (works without JavaScript too) */
-document.querySelectorAll('[data-form]').forEach(f => {
-  const ts = f.querySelector('input[name="ts"]'); if (ts) ts.value = String(Date.now());
-  const status = f.querySelector('[data-form-status]');
-  f.addEventListener('submit', async e => {
-    e.preventDefault(); status.textContent = 'Sending…';
-    try {
-      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { f.reset(); status.textContent = 'Got it. Jeff will be in touch personally.'; }
-      else status.textContent = j.error || 'That did not go through. Please try again in a minute.';
-    } catch { status.textContent = 'That did not go through. Please try again in a minute.'; }
+/* Forms: post to /api/contact with a Cloudflare Turnstile token. Turnstile loads only when someone starts on a form. */
+(() => {
+  const sitekey = document.currentScript.dataset.sitekey;
+  let lib = null;
+  const load = () => lib ||= new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.onload = () => ok(window.turnstile); s.onerror = () => { lib = null; no(new Error('turnstile')); }; document.head.appendChild(s);
   });
-});
+  const state = new WeakMap();
+  const widget = async f => {
+    const t = await load(); let w = state.get(f);
+    if (!w) {
+      const box = document.createElement('div'); box.className = 'full ts-box'; f.querySelector('[data-form-status]').before(box);
+      w = { token: '', wait: [] }; state.set(f, w);
+      const done = v => { w.token = v; w.wait.splice(0).forEach(fn => fn(v)); };
+      w.id = t.render(box, { sitekey, appearance: 'interaction-only', callback: done, 'expired-callback': () => { w.token = ''; }, 'error-callback': () => { done(''); return true; } });
+    }
+    return w;
+  };
+  const token = async f => {
+    const w = await widget(f); if (w.token) return w.token;
+    return new Promise(ok => { w.wait.push(ok); setTimeout(() => ok(w.token), 20000); });
+  };
+  /* Sends a form and answers { ok, error }. Also used by ethos.js. */
+  window.jbSend = async f => {
+    try {
+      const body = new FormData(f); body.set('page', location.href);
+      if (sitekey) body.set('cf-turnstile-response', await token(f));
+      const r = await fetch(f.action, { method: 'POST', body, headers: { Accept: 'application/json' } });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) return { ok: true };
+      return { ok: false, error: j.error || 'That did not go through. Please try again in a minute.' };
+    } catch { return { ok: false, error: 'That did not go through. Please try again in a minute.' }; }
+    finally { const w = state.get(f); if (w && window.turnstile) { w.token = ''; window.turnstile.reset(w.id); } }
+  };
+  document.querySelectorAll('form[action="/api/contact"]').forEach(f => {
+    const ts = f.querySelector('input[name="ts"]'); if (ts) ts.value = String(Date.now());
+    f.addEventListener('focusin', () => { if (sitekey) widget(f).catch(() => {}); }, { once: true });
+  });
+  document.querySelectorAll('[data-form]').forEach(f => {
+    const status = f.querySelector('[data-form-status]'), btn = f.querySelector('button[type="submit"]');
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); status.textContent = 'Sending…'; btn.disabled = true;
+      const r = await window.jbSend(f); btn.disabled = false;
+      if (r.ok) { f.reset(); status.textContent = f.elements.form.value === 'newsletter' ? 'You are on the list.' : 'Got it. Jeff will be in touch personally.'; }
+      else status.textContent = r.error;
+    });
+  });
+})();
 
 /* Ethos result taken on /tools/ethos-assessment/ rides along with every other form,
    so the firm never repeats the assessment after it gets in touch. */

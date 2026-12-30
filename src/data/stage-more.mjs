@@ -19,7 +19,7 @@ export const LAYER_EXAMPLE = {
   visibility: 'Each month we check how the firm appears for the matters it wants more of, in the cities it serves, on Google, on maps and in AI answers. Where it is missing, we fix the cause: a thin page, an outdated profile, a directory listing with the wrong suite number.',
   authority: 'A partner mentions a ruling that changes how clients should handle a common problem. That week it becomes an article. The next month it is a short video and a segment of the podcast. By the end of the year it is a chapter in the firm\'s book.',
   reputation: 'After a matter closes well, the client gets a short, polite note that makes leaving a review easy. You see every new review the day it arrives. Once a month, the people who refer to you get a note worth opening.',
-  intake: 'A visitor at 9 PM asks the site whether the firm handles a particular kind of matter. The conversation answers, gathers the basics your team needs, and books a call. By morning the inquiry is in your system with a summary, and the follow-up is already scheduled.',
+  'follow-through': 'A visitor at 9 PM asks the site whether the firm handles a particular kind of matter. The conversation answers, gathers the basics your team needs, and books a call. By morning the inquiry is in your system with a summary, and the follow-up is already scheduled.',
   intelligence: 'Every Monday a short report arrives: what we published, where it went, how visibility moved, which conversations came in and from where. Every 90 days, the next topic plan leans into what is working.',
 };
 

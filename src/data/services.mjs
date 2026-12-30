@@ -109,13 +109,13 @@ export const SERVICES = [
     related: ['law-firm-video-production', 'law-firm-content-marketing', 'law-firm-email-newsletter'],
   },
   {
-    slug: 'law-firm-intake', name: 'Intake, CRM and answering', layer: 'intake',
+    slug: 'law-firm-intake', name: 'Intake, CRM and answering', layer: 'follow-through',
     seoTitle: 'Legal Intake, Law Firm CRM & an Alternative to a Legal Answering Service | JurisBranded',
     desc: 'Legal intake that never sleeps: a chat and voice conversation on your site, a law firm CRM and prompt follow-up, as an alternative to a legal answering service.',
     h1: 'Intake that answers at 9 PM.',
     lead: 'A smarter alternative to a legal answering service: a conversation on your site, a law firm CRM that holds every inquiry, and follow-up that never forgets.',
     usual: 'Many firms pay for an answering service that takes a message, and legal intake software that nobody fully set up. Inquiries slip between the two.',
-    ours: 'Intake is where every other layer pays off, so we build it as part of the system. The conversation answers questions, gathers what your team needs and books the call, and the CRM shows which layer every inquiry came from.',
+    ours: 'Follow-Through is where every other layer pays off, so we build it as part of the system. The conversation answers questions, gathers what your team needs and books the call, and the CRM shows which layer every inquiry came from.',
     includes: [
       { h: 'The conversation', p: 'Chat and voice on your site that answers questions, any hour, and gathers the basics.' },
       { h: 'Law firm CRM', p: 'Every inquiry, client and referrer in one place. Use it, or let us run it.' },

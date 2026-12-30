@@ -4,6 +4,7 @@
 // with stand-in avatars: Tessa/Sanna for Gefion, Neil/Michael for Jens; to be redone).
 // 2026-12-08: the seven layer intros re-rendered on the new avatars (Gefion Vertical 461633, voice Sanna Hartfield;
 // Jens Fjenden 373000, voice Mike Southern) with the spokesperson-script-v1 lines (Gefion opens on Brand).
+// A page can point at a differently named clip with `file` (Follow-Through still plays intake.mp4).
 // When a render arrives, drop it in public/media/avatars/<key>.mp4 (+ <key>.webp poster) and set `video: true`.
 
 export const SPEAKERS = {
@@ -24,7 +25,7 @@ export const AVATAR_INTROS = {
     script: "If you tell people you're the best, you have to prove it. If they tell you, they already believe it. Every week, the system publishes your attorneys' knowledge in your firm's own voice, so search, AI and the people who read it tell your future clients for you, and your reputation confirms it." },
   reputation: { who: 'gefion', step: 'Step 5', video: true,
     script: "Reputation is what the people who've worked with you say about you, and it's earned in the client experience long before anyone writes a review. The system keeps your firm in front of those clients and referrers, asks for the review when the matter closes, and turns the best words into posts and videos your future clients will see. And when one of their referrals picks up the phone, intake is ready." },
-  intake: { who: 'jens', step: 'Step 6', video: true,
+  'follow-through': { who: 'jens', step: 'Step 6', video: true, file: 'intake',
     script: "The system turns a visitor into a conversation, answered in your firm's voice, at any hour. It matters because every call you've earned deserves a real answer. And every conversation feeds intelligence." },
   intelligence: { who: 'gefion', step: 'Step 7', video: true,
     script: "Every Monday, the system shows you what worked, in plain English. It matters because you'll always know your marketing is working. And what it learns sharpens your brand, so The JurisBranded Brand Infrastructure System grows stronger with every turn." },

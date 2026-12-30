@@ -11,14 +11,14 @@ export const LAYER_BENEFITS = {
       items: [
         { h: 'It confirms what they were told', p: 'The referral promised a serious firm. The site proves it in the first few seconds.' },
         { h: 'Fast on every phone', p: 'Plenty of people will look you up on a phone. The site is built and hosted to load fast there.' },
-        { h: 'Nothing to maintain', p: 'No plugins to update, no host to call, no developer to chase. It runs on our servers.' },
+        { h: 'Nothing to maintain', p: 'No plugins to update, no host to call, no developer to chase. It runs on a global edge network, looked after for you.' },
         { h: 'Trust Google can see', p: 'Legal advice is what Google calls “Your Money or Your Life” content. Clear authorship, credentials and compliance are what it looks for, so every page carries them.' },
       ],
     },
     practice: {
       h: 'See the difference, not the promise.',
       steps: [
-        { h: 'Built beside your current site', p: 'The new site takes shape on our servers while the old one keeps running.' },
+        { h: 'Built beside your current site', p: 'The new site takes shape privately while the old one keeps running.' },
         { h: 'Reviewed page by page', p: 'Approve, edit or reject any page before launch.' },
         { h: 'Launched without losing ground', p: 'Every old address points to its new home, so the search standing the firm has earned carries over.' },
       ],
@@ -140,7 +140,7 @@ export const LAYER_BENEFITS = {
       p: 'Marketing can carry a great client experience a long way. It can\'t create one. The reputation that compounds is earned in every returned call, every status update and every matter closed well, and that work belongs to your attorneys and staff. JurisBranded carries it to the people who should hear about it. Firms that run themselves as the firm they intend to become, not the firm they are today, give the system the most to work with.',
     },
   },
-  intake: {
+  'follow-through': {
     src: { label: 'Clio, Legal Trends Report 2019', url: 'https://www.clio.com/about/press/clios-legal-trends-report-reveals-law-firms-struggle-to-respond-to-client-inquiries/' },
     lead: '79% of people expect a reply within a day, and when Clio\'s researchers called 500 law firms, only 56% of calls were answered by a person. The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
     win: {

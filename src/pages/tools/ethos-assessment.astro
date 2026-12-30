@@ -48,7 +48,7 @@ const data = { QUESTIONS, TIEBREAKERS, PROFILES, TRAITS };
         <div class="eth-save">
           <p class="eyebrow">Keep it on file</p>
           <h3 class="eth-saveh">Save your result. Skip this step forever.</h3>
-          <p>We'll send the profile to your inbox and keep your answers on file. If we ever work together, your brand starts from here, not from a questionnaire.</p>
+          <p>Your one-page profile is yours to open above. Send us your answers and we'll keep them on file. If we ever work together, your brand starts from here, not from a questionnaire.</p>
           <form class="form" method="post" action="/api/contact" id="eth-form">
             <input type="hidden" name="form" value="ethos"><input type="hidden" name="_req" value="name,firm,email"><input type="hidden" name="ts" value="">
             <input type="hidden" name="ethos_profile" value=""><input type="hidden" name="ethos_key" value=""><input type="hidden" name="ethos_answers" value=""><input type="hidden" name="ethos_traits" value=""><input type="hidden" name="ethos_tiebreaks" value="">
@@ -58,8 +58,8 @@ const data = { QUESTIONS, TIEBREAKERS, PROFILES, TRAITS };
             <div><label for="ef">Firm</label><input id="ef" name="firm" autocomplete="organization" required></div>
             <div><label for="ee">Email</label><input id="ee" name="email" type="email" autocomplete="email" required></div>
             <div><label for="ep">Practice</label><select id="ep" name="practice"><option value="">Choose one</option>{PRACTICES.map(p => <option>{p.title}</option>)}<option>Other</option></select></div>
-            <div class="full"><button class="pill" type="submit">Send my profile</button></div>
-            <p class="full eth-fine">We use this to send your profile and to keep your result on file. No list rentals, no daily emails. See the <a class="textlink" href="/privacy-center/">Privacy Center</a>.</p>
+            <div class="full"><button class="pill" type="submit">Save my result</button></div>
+            <p class="full eth-fine">We use this to keep your result on file. No list rentals, no daily emails. See the <a class="textlink" href="/privacy-center/">Privacy Center</a>.</p>
             <p class="full" data-form-status aria-live="polite"></p>
           </form>
         </div>

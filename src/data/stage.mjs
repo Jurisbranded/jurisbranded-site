@@ -27,7 +27,7 @@ export const NAV = [
 export const LAYERS = [
   {
     slug: 'brand', title: 'Brand', capsH: 'Your brand, built and kept. Your say on all of it.', does: 'Attracts the clients who help the firm evolve.',
-    lead: 'Without a brand, a firm takes whatever comes over the transom and chases the next client. With one, the firm is presented so clearly that the right clients find it, choose it, and send others like them. You know you want that. Nobody taught you how to build it. That part is ours.',
+    lead: 'Without a brand, a firm takes whatever comes over the transom and works with whoever happens to call. With one, the firm is presented so clearly that the right clients find it, choose it, and send others like them. You know you want that. Nobody taught you how to build it. That part is ours.',
     win: {
       h: 'Lawyers keep lawyering. The brand stays crisp.',
       lead: 'Defining and deploying a brand strategy is hard, and it is not what law school prepared anyone for. Our process makes it easy and fast, without pulling a single attorney off a matter.',
@@ -68,12 +68,12 @@ export const LAYERS = [
     lead: 'Everything else points here. A site that is fast on every phone, secure, compliant and kept current, so the first impression matches the reputation you have earned.',
     caps: [
       { name: 'Website', we: 'Design and build it in your firm\'s voice, and keep it current every week.', you: 'Approve the design and every page.' },
-      { name: 'Hosting on our own servers', we: 'Run it on our machinery, not a shared host, so it stays fast and secure.', you: 'Nothing.' },
+      { name: 'Edge hosting', we: 'Serve it from a global network, from the location nearest each visitor, so it stays fast and secure.', you: 'Nothing.' },
       { name: 'Landing pages', we: 'Build focused pages for a single matter, event or campaign.', you: 'Tell us what you want more of.' },
       { name: 'Conversion optimization', we: 'Watch where visitors hesitate and remove the friction.', you: 'Nothing.' },
       { name: 'Bar-rule and privacy compliance', we: 'Check advertising rules, disclaimers and privacy notices before anything goes live.', you: 'Final say on anything that carries your license.' },
     ],
-    feeds: 'Every other layer sends people here. Visibility brings them, Authority keeps them reading, Intake starts the conversation.',
+    feeds: 'Every other layer sends people here. Visibility brings them, Authority keeps them reading, Follow-Through starts the conversation.',
   },
   {
     slug: 'visibility', title: 'Visibility', capsH: 'Found everywhere. Your approval on what carries your name.', does: 'Be found wherever your future clients look.',
@@ -85,7 +85,7 @@ export const LAYERS = [
       { name: 'Local presence', we: 'Keep every office current on maps and search.', you: 'Tell us when an office opens, moves or changes hours.' },
       { name: 'Mentions and directories', we: 'Get the firm named and linked on the sites clients and search engines trust, with the same details everywhere.', you: 'Nothing.' },
     ],
-    feeds: 'Visibility brings people in. Authority gives search and AI something worth recommending, Reputation lets clients speak for you, and Intake starts the conversation.',
+    feeds: 'Visibility brings people in. Authority gives search and AI something worth recommending, Reputation lets clients speak for you, and Follow-Through starts the conversation.',
   },
   {
     slug: 'authority', title: 'Authority', capsH: 'Your expertise, published weekly. Your approval on every piece.', does: 'Let them tell you.', ask: 'What does the internet say about your firm today?',
@@ -107,17 +107,17 @@ export const LAYERS = [
       { name: 'Social media', we: 'Keep every channel active with the firm\'s own work, shaped for each one.', you: 'Nothing required. Every post is on your calendar ahead of time to edit or stop.' },
       { name: 'Email to clients and referrers', we: 'Send a regular note that keeps the firm top of mind with the people who send you work.', you: 'Approve the first one. After that, each one is on your calendar ahead of time.' },
     ],
-    feeds: 'Happy clients and referrers send people to Intake ready to talk. Great reviews become content that Authority and Visibility carry further.',
+    feeds: 'Happy clients and referrers send people to Follow-Through ready to talk. Great reviews become content that Authority and Visibility carry further.',
   },
   {
-    slug: 'intake', title: 'Intake', capsH: 'Every inquiry answered. Your rules for how.', does: 'Turns interest into a conversation.',
+    slug: 'follow-through', title: 'Follow-Through', capsH: 'Every inquiry answered. Your rules for how.', does: 'Turns interest into a conversation.',
     lead: 'The moment someone is ready, we make the firm easy to talk to, by chat, by voice, by phone or by form, whichever they prefer.',
     caps: [
       { name: 'The conversation', we: 'Put a chat and voice conversation on the site that answers questions and gathers what your team needs.', you: 'Tell us what a good first conversation covers.' },
       { name: 'Client relationship system', we: 'Keep every inquiry, client and referrer in one place.', you: 'Use it, or let us run it for you.' },
       { name: 'Follow-up automation', we: 'Follow up with every inquiry promptly and politely, so no one slips away.', you: 'Approve the messages once.' },
     ],
-    feeds: 'Intake is where the other layers pay off. Intelligence shows which layer each conversation came from.',
+    feeds: 'Follow-Through is where the other layers pay off. Intelligence shows which layer each conversation came from.',
   },
   {
     slug: 'intelligence', title: 'Intelligence', capsH: "Every number, reported. Your direction on what's next.", does: 'Shows what\'s working, in plain English.',

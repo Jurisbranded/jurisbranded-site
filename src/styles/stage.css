@@ -868,3 +868,7 @@ h1 .hl2{font-style:normal;color:var(--orange)}
 
 .proof-more{display:inline-block;margin-top:10px;font-weight:500;color:var(--accent)}
 .calgal-cap a{color:var(--accent);font-weight:500}
+.ts-box:empty{display:none}
+.prose h3{font:600 21px/1.35 var(--sans);color:var(--ink);margin-top:32px}
+.prose img{max-width:100%;height:auto;border-radius:14px}
+.prose .post-hero{display:block;margin-bottom:36px}

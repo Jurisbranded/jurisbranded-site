@@ -56,7 +56,7 @@
     const f = E('form', { className: 'form' }, field('name', 'Your name', { autocomplete: 'name', required: true }), field('email', 'Email', { type: 'email', autocomplete: 'email', required: true }), field('phone', 'Phone (optional)', { type: 'tel', autocomplete: 'tel' }), field('firm', 'Firm (optional)', { autocomplete: 'organization' }), field('notes', 'Anything to know beforehand? (optional)', { maxLength: 2000, rows: 4 }, true),
       E('div', { className: 'hp', ariaHidden: 'true' }, E('label', {}, 'Leave empty', E('input', { name: 'website', tabIndex: -1, autocomplete: 'off' }))), E('div', { className: 'full' }, go));
     f.addEventListener('submit', async e => {
-      e.preventDefault(); const d = Object.fromEntries(new FormData(f)); go.disabled = true; go.textContent = 'Booking…';
+      e.preventDefault(); const d = Object.fromEntries(new FormData(f)); if (d.sms_consent) d.notes = (d.notes + '\n[Text messages: ' + d.sms_consent + ']').trim(); go.disabled = true; go.textContent = 'Booking…';
       const r = await api('book', { type: S.type.id, date: S.date, time: S.time, site: 'jurisbranded.com', ...d });
       if (r.ok && r.body.ok) return show('You’re booked.', E('p', { className: 'lead', textContent: S.type.name + ' with Jeff on ' + long(S.date) + ' at ' + t12(S.time) + ' Eastern Time. A calendar invitation is on its way to ' + d.email + '.' }));
       if (r.status === 409) { S.cache = {}; return month(r.body.message || 'That time was just taken. Please choose another.'); }

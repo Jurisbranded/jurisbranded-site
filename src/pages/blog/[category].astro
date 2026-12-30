@@ -1,6 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import PostCards from '../../components/stage/PostCards.astro';
 import { SITE, CATEGORIES } from '../../site.config.mjs';
 import { allPosts } from '../../lib/posts.mjs';
 export function getStaticPaths() {
@@ -15,15 +16,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
     { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
     { '@type': 'ListItem', position: 3, name: cat.label, item: url }] }];
 ---
-<Base title={`${cat.label} | ${SITE.name} Blog`} description={cat.blurb} jsonLd={jsonLd} noindex={!posts.length}>
-  <section class="band-dark page-head">
-    <div class="wrap">
-      <p class="crumb"><a href="/blog/">Blog</a></p>
-      <h1>{cat.label}</h1>
-      <p class="body-lg">{cat.blurb}</p>
-    </div>
-  </section>
-  <section class="band band-light"><div class="wrap narrow">
-    {posts.length ? <PostList posts={posts} showCategory={false} /> : <p class="body-lg empty">The first article in this category is on its way. <a href="/blog/">See all categories</a></p>}
+<Stage title={`${cat.label} | ${SITE.name} Blog`} description={cat.blurb} jsonLd={jsonLd} noindex={!posts.length}>
+  <PageHero crumbs={[{ label: 'Blog', href: '/blog/' }]} title={cat.label} lead={cat.blurb} />
+  <section class="sec band"><div class="wrap">
+    {posts.length ? <PostCards posts={posts.map((p) => ({ title: p.title, description: p.excerpt, date: p.date, tag: '', href: p.href, tz: 'America/New_York' }))} /> : <p class="lead">The first article in this category is on its way. <a class="textlink" href="/blog/">See the blog</a></p>}
   </div></section>
-</Base>
+</Stage>

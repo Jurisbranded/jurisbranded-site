@@ -1,0 +1,27 @@
+---
+// Privacy Center policy pages, in the stage layout. Bodies live in src/data/privacy/<slug>.html.
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+const files = import.meta.glob('../../data/privacy/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const DESC: Record<string, string> = {
+  'privacy-policy': 'What JurisBranded collects, including texts and chats, and why.',
+  'cookie-policy': 'The cookies this site uses and how to control them.',
+  'opt-out-preferences': 'We do not sell or share your information. Your opt-out controls.',
+  'terms-and-conditions': 'The terms for using jurisbranded.com, including our text-message terms.',
+  'disclaimer': 'JurisBranded is a marketing company, not a law firm. Our notices, in plain words.',
+  'ai': 'How JurisBranded uses AI: managed, checked and approved by people, never left to run on its own.',
+  'imprint': 'Who is responsible for this site.',
+  'media-credits': 'Where the imagery, film and narration on this site come from.',
+};
+export function getStaticPaths() {
+  return ['privacy-policy', 'cookie-policy', 'opt-out-preferences', 'terms-and-conditions', 'disclaimer', 'ai', 'imprint', 'media-credits'].map(slug => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const raw = files[`../../data/privacy/${slug}.html`];
+const title = (raw.match(/<!-- title: (.*?) -->/) || [])[1] || slug;
+const body = raw.replace(/<!-- title: .*? -->\n?/, '');
+---
+<Stage title={`${title} | JurisBranded Privacy Center`} description={DESC[slug as string]}>
+  <PageHero crumbs={[{ label: 'Privacy Center', href: '/privacy-center/' }]} title={title} />
+  <section class="sec" style="padding-top:0"><div class="narrow legal" set:html={body} /></section>
+</Stage>

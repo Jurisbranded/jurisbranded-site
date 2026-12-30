@@ -5,7 +5,9 @@ import { CATEGORIES } from '../site.config.mjs';
 
 const files = import.meta.glob('../data/posts/*.json', { eager: true, import: 'default' });
 const TZ = 'America/New_York';
-const RESERVED = ['blog', 'privacy-center', 'privacy', 'privacy-policy', 'data-deletion', 'media', 'js', 'api', '404'];
+const RESERVED = ['blog', 'privacy-center', 'privacy', 'privacy-policy', 'data-deletion', 'media', 'js', 'api', '404', 'img',
+  'about', 'chrysalis', 'faq', 'how-it-works', 'infrastructure', 'insights', 'results', 'services', 'talk', 'tools', 'who-we-serve',
+  'new-client', 'catch-up-cgh', 'demo', 'assets', 'video', 'wp-content'];   // the last line still answers from the previous site
 const wall = (d) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value]));

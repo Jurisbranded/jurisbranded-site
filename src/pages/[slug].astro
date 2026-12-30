@@ -1,6 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import PostList from '../components/PostList.astro';
+import Stage from '../layouts/Stage.astro';
+import PageHero from '../components/stage/PageHero.astro';
+import Conversation from '../components/stage/Conversation.astro';
+import PostCards from '../components/stage/PostCards.astro';
 import { SITE } from '../site.config.mjs';
 import { allPosts, faqOf, fmtDate } from '../lib/posts.mjs';
 export function getStaticPaths() {
@@ -25,19 +27,14 @@ const jsonLd = [
     mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
 ];
 ---
-<Base title={post.seoTitle || `${post.title} | ${SITE.name}`} description={post.description} jsonLd={jsonLd} ogType="article" ogImage={image}>
-  <article>
-    <header class="band-dark page-head page-head--post">
-      <div class="wrap narrow">
-        <p class="crumb"><a href="/blog/">Blog</a> / <a href={`/blog/${post.cat.slug}/`}>{post.cat.label}</a></p>
-        <h1>{post.title}</h1>
-        <p class="post-meta"><time datetime={post.date.toISOString()}>{fmtDate(post.date)}</time></p>
-      </div>
-    </header>
-    <div class="band-light post-body"><div class="wrap narrow">
-      {f && <img class="post-hero" src={f.src} srcset={f.srcset} sizes="(max-width: 1040px) 100vw, 960px" width={f.w} height={f.h} alt={f.alt || ''} fetchpriority="high" decoding="async" />}
-      <div class="prose" set:html={post.html} />
-    </div></div>
-  </article>
-  {more.length > 0 && <section class="band band-light more" aria-labelledby="more-h"><div class="wrap narrow"><p class="kicker" id="more-h">More from the blog</p><PostList posts={more} /></div></section>}
-</Base>
+<Stage title={post.seoTitle || `${post.title} | ${SITE.name}`} description={post.description} jsonLd={jsonLd} ogType="article" ogImage={image}>
+  <PageHero crumbs={[{ label: 'Blog', href: '/blog/' }, { label: post.cat.label, href: `/blog/${post.cat.slug}/` }]} eyebrow={fmtDate(post.date)} title={post.title} />
+  <section class="sec band" aria-label="Article">
+    <article class="prose">
+      {f && <img class="post-hero" src={f.src} srcset={f.srcset} sizes="(max-width: 720px) 100vw, 680px" width={f.w} height={f.h} alt={f.alt || ''} fetchpriority="high" decoding="async" />}
+      <Fragment set:html={post.html} />
+    </article>
+  </section>
+  {more.length > 0 && <section class="sec" aria-labelledby="more-h"><div class="wrap"><h2 id="more-h">More from the blog</h2><PostCards posts={more.map((p) => ({ title: p.title, description: p.excerpt, date: p.date, tag: p.cat.label, href: p.href, tz: 'America/New_York' }))} /></div></section>}
+  <Conversation heading="Got a reaction? We'd love it." lead="Agree, disagree, or have a story of your own. A real person reads every one." band={false} />
+</Stage>

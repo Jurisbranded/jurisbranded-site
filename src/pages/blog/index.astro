@@ -1,27 +1,30 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
-import { SITE, CATEGORIES } from '../../site.config.mjs';
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import PostCards from '../../components/stage/PostCards.astro';
+import { blogList } from '../../lib/blog.mjs';
+import { CATEGORIES } from '../../site.config.mjs';
 import { allPosts } from '../../lib/posts.mjs';
-const posts = allPosts();
-const cats = Object.values(CATEGORIES);
-const description = 'Articles for established law firms on AI and automation, firm identity, authorship, public speaking and carrying a respected name into its next stage.';
-const jsonLd = { '@context': 'https://schema.org', '@type': 'Blog', name: `${SITE.name} Blog`, url: `${SITE.url}/blog/`, description, publisher: { '@id': `${SITE.url}/#org` } };
+import { ARTICLES } from '../../data/stage-more.mjs';
+const posts = await blogList();
+const used = new Set(allPosts().map((p) => p.cat.slug));
+const cats = Object.values(CATEGORIES).filter((c) => used.has(c.slug));   // a category shows once it has an article
 ---
-<Base title={`Blog | ${SITE.name}`} description={description} jsonLd={jsonLd} noindex={!posts.length}>
-  <section class="band-dark page-head">
+<Stage title="Blog | JurisBranded" description="The JurisBranded blog: what we're building, what we're learning, and what's working for law firms right now.">
+  <PageHero eyebrow="The blog" title="Fresh every week." lead="What we're building, what we're learning, and what's working for law firms right now. Less polished than Insights. More often." />
+  <section class="sec band" aria-labelledby="latest">
     <div class="wrap">
-      <h1>For firms that have <em>already built something.</em></h1>
-      <p class="body-lg">AI and automation, brand, and the work that carries a firm’s name further. New articles Monday, Wednesday and Friday.</p>
+      <div class="narrow rv"><p class="eyebrow">Latest</p><h2 id="latest">From the blog.</h2></div>
+      <PostCards posts={posts} />
+      {cats.length > 0 && <p style="margin-top:32px">By topic: {cats.map((c, i) => <>{i > 0 && ', '}<a class="textlink" href={`/blog/${c.slug}/`}>{c.label}</a></>)}</p>}
     </div>
   </section>
-  {posts.length > 0 && <section class="band band-light"><div class="wrap narrow"><PostList posts={posts} /></div></section>}
-  <section class="band band-dark" aria-labelledby="cats-h">
+  <section class="sec" aria-labelledby="ins">
     <div class="wrap">
-      <h2 id="cats-h" class="cats-h">What we write about</h2>
-      <ul class="cat-list">
-        {cats.map((c) => <li><h3><a href={`/blog/${c.slug}/`}>{c.label}</a></h3><p>{c.blurb}</p></li>)}
-      </ul>
+      <div class="narrow rv"><p class="eyebrow">Insights</p><h2 id="ins">The longer reads.</h2></div>
+      <div class="grid g3 rv" style="margin-top:40px">
+        {ARTICLES.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3><a class="stretch" href={`/insights/${p.slug}/`}>{p.title}</a></h3><p>{p.dek}</p></article>)}
+      </div>
     </div>
   </section>
-</Base>
+</Stage>

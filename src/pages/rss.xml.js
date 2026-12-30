@@ -1,7 +1,9 @@
 import rss from '@astrojs/rss';
 import { SITE } from '../site.config.mjs';
-import { allPosts } from '../lib/posts.mjs';
-export function GET(context) {
-  return rss({ title: SITE.name, description: SITE.tagline, site: context.site,
-    items: allPosts().map((p) => ({ title: p.title, pubDate: p.date, link: p.href, description: p.description, categories: [p.cat.label] })) });
+import { ARTICLES } from '../data/stage-more.mjs';
+import { blogList } from '../lib/blog.mjs';
+export async function GET(context) {
+  return rss({ title: SITE.name, description: 'Law firm marketing that compounds. Articles and notes from JurisBranded.', site: context.site,
+    items: [...(await blogList()).map((p) => ({ title: p.title, description: p.description, pubDate: p.date, link: p.href, categories: p.tag ? [p.tag] : [] })),
+      ...ARTICLES.map((a) => ({ title: a.title, description: a.dek, link: `/insights/${a.slug}/` }))] });
 }

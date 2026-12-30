@@ -1,38 +1,33 @@
-// EVERY per-site value lives here. jurisbranded.com (JurisBranded, CLID JB). STAGE: not yet on the real domain.
+// EVERY per-site value lives here. jurisbranded.com (JurisBranded, CLID JB). Production site config.
 export const SITE = {
   url: 'https://jurisbranded.com',
   domain: 'jurisbranded.com',
   name: 'JurisBranded',
   legalName: 'JurisBranded',
-  tagline: 'Every town has one GOAT. Might as well be you.',
+  tagline: 'Infrastructure compounds. Campaigns expire.',
   lang: 'en-US',
   logo: '',
   favicon: '/favicon.svg',
-  ogImage: '/media/office_poster.jpg',
-  contactPath: '/#inside',
-  analyticsTags: [],           // none on the stage
-  social: [],
-  // Main menu. Anchors on the home page until the inner pages exist.
-  nav: [
-    { label: 'The secret', href: '/#secret' },
-    { label: 'Where you get found', href: '/#find' },
-    { label: 'Who we serve', href: '/#serve', children: [
-      { label: 'Personal injury', href: '/#serve' },
-      { label: "Creditors' rights & collections", href: '/#serve' },
-      { label: 'Family law', href: '/#serve' },
-      { label: 'Estate planning & probate', href: '/#serve' },
-      { label: 'Criminal defense', href: '/#serve' },
-      { label: 'Business & corporate', href: '/#serve' },
-    ] },
-    { label: 'The Code', href: '/#code' },
-    { label: 'The founder', href: '/#founder' },
-  ],
-  cta: { label: 'Get the inside track', href: '/#inside' },
-  // Cloudflare Turnstile: set a real sitekey before forms go live. The matching secret is TURNSTILE_SECRET on the Pages project.
-  TURNSTILE_SITEKEY: '',
+  ogImage: '/media/stage/jb-poster.jpg',
+  // The menu, footer and contact details live in src/data/stage.mjs and src/data/stage-more.mjs. Analytics: public/js/analytics.js.
+  // Cloudflare Turnstile (widget "fjendenlawfirm.com + jurisbranded.com forms"; the account is at its 20 widget limit). The matching secret is TURNSTILE_SECRET on the Pages project.
+  TURNSTILE_SITEKEY: '0x4AAAAAAG00HiCc-F-PO7pH',
 };
 // Hand-mapped redirects (old URL -> new URL). Empty on a fresh stage.
-export const PAGE_REDIRECTS = {};
+// A target may carry an #anchor. /infrastructure/intake/ became Follow-Through at launch (2026-12-30).
+export const PAGE_REDIRECTS = {
+  '/infrastructure/intake/': '/infrastructure/follow-through/',
+  '/privacy/': '/privacy-center/',
+  '/privacy-policy/': '/privacy-center/privacy-policy/',
+  '/data-deletion/': '/privacy-center/privacy-policy/#data-deletion',
+};
+// Pages of the previous site that people still have links to (prospect audits, client onboarding, a demo). They stay on the
+// old server; the worker fetches them from there, so their addresses on jurisbranded.com keep working (tools/make-worker.mjs).
+export const LEGACY = {
+  origin: 'https://legacy.jurisbranded.com',
+  paths: ['/wp-content/audits/*', '/new-client/*', '/catch-up-CGH/*', '/demo/*', '/assets/*', '/video/*', '/generated/*',
+    '/js/chrysalis-*', '/juris-brain.php', '/momentum.html', '/favicon.ico', '/favicon-192.png', '/favicon-512.png', '/apple-touch-icon.png'],
+};
 export const SPLAT_REDIRECTS = [];
 // Blog categories, in posting order: Mon / Wed / Fri, two-week cycle. The numbers and slugs match practice_areas (firm JB)
 // and content_rotation in the n8n_jurisbranded database. Change one, change the other.

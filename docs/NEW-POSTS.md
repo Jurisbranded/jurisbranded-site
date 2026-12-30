@@ -1,7 +1,7 @@
 # New articles
 
 One JSON file per article in `src/data/posts/<slug>.json`, pictures in `public/img/YYYY/MM/` (WebP). The article shows at `/<slug>/`,
-on `/blog/`, on its category page and in the RSS feed. The menu gets a Blog link by itself with the first published article.
+on `/blog/`, on its category page and in the RSS feed.
 
 | Field | Meaning |
 |---|---|

@@ -4,6 +4,7 @@
 // Reason: dashboard zip upload does not compile /functions but honours _worker.js.
 import fs from 'node:fs';
 import path from 'node:path';
+import { LEGACY } from '../src/site.config.mjs';
 const DIR = 'functions/api';
 if (!fs.existsSync(DIR)) { console.log('no functions/api: no worker'); process.exit(0); }
 const names = fs.readdirSync(DIR).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, ''));
@@ -18,9 +19,26 @@ for (const n of names) {
   out += `const __${n}_handlers = { ${[...new Set(methods)].map((m) => `${m ? m.toUpperCase() : 'ANY'}: __${n}_onRequest${m}`).join(', ')} };\n`;
 }
 out += `
+const LEGACY = ${JSON.stringify(LEGACY)};
+const isLegacy = (p) => LEGACY.paths.some((x) => x.endsWith('*') ? p.startsWith(x.slice(0, -1)) || p + '/' === x.slice(0, -1) : p === x);
+async function legacy(request, url) {
+  const headers = new Headers(request.headers);
+  headers.delete('host');
+  let r;
+  try {
+    r = await fetch(LEGACY.origin + url.pathname + url.search, { method: request.method, headers, redirect: 'manual',
+      body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body });
+  } catch { return new Response('This page is taking a break. Please try again in a few minutes.', { status: 502 }); }
+  const out = new Response(r.body, r);
+  const to = r.headers.get('Location');
+  if (to) { const l = new URL(to, LEGACY.origin); if (l.host === new URL(LEGACY.origin).host) out.headers.set('Location', url.origin + l.pathname + l.search); }
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (isLegacy(url.pathname)) return legacy(request, url);
     const m = url.pathname.match(/^\\/api\\/([a-z0-9-]+)\\/?$/);
     const routes = { ${names.map((n) => `'${n}': __${n}_handlers`).join(', ')} };
     if (m && routes[m[1]]) {
@@ -34,5 +52,5 @@ export default {
 };
 `;
 fs.writeFileSync('dist/_worker.js', out);
-fs.writeFileSync('dist/_routes.json', JSON.stringify({ version: 1, include: ['/api/*'], exclude: [] }));
+fs.writeFileSync('dist/_routes.json', JSON.stringify({ version: 1, include: ['/api/*', ...LEGACY.paths, ...LEGACY.paths.filter((p) => p.endsWith('/*')).map((p) => p.slice(0, -2))], exclude: [] }));
 console.log(`_worker.js: ${names.join(', ')}`);

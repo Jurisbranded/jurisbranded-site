@@ -2,6 +2,17 @@
 
 Repo `Jurisbranded/jurisbranded-site`, branch `main`. Cloudflare Pages project `jurisbranded`, git-connected: every push to `main` deploys.
 
+## Launch (2026-12-30)
+
+The new design (branch `stage`) replaced the GOAT build on `main` and went to jurisbranded.com. Jeff: "let's make it live, and iterate".
+
+- Layer 6 is now **Follow-Through** (`/infrastructure/follow-through/`; the old `/infrastructure/intake/` redirects). The service page `/services/law-firm-intake/` keeps the searched phrase. Its clip is still `public/media/avatars/intake.mp4`.
+- Articles: `src/data/posts/*.json` (docs/NEW-POSTS.md) and the notes in `src/content/blog/*.md` share one blog index and feed (`src/lib/blog.mjs`).
+- Forms: Turnstile, then `/api/contact`, then the n8n form handler v3. The ask boxes carry their text into the contact panel. The chat and voice prototypes are gone until the real ones exist.
+- Previous site: still running on the old server, also as legacy.jurisbranded.com. `LEGACY` in `src/site.config.mjs` lists the old addresses the worker fetches from there. Do not shut it down while that list is in use.
+- Hidden, not deleted: proof items with a `pending` note in `src/data/layer-benefits.mjs`, and social networks without a link in `src/data/stage-more.mjs`. Each shows by itself once filled in.
+- Way back: remove the custom domains from the Pages project and restore the two A records (jurisbranded.com and www) to the old server, not proxied.
+
 ## Status (2026-10-16)
 
 **First pass of the home page + menu is up for Jeff's review.** Built from new, Astro-native (nothing carried from the old site). 404, RSS, sitemap, redirects builder, worker builder, shared contact handler (`functions/api/contact.js`, SITE key `jurisbranded.com`, not yet in the n8n SITES table; Turnstile not set, so the form answers "not connected yet").

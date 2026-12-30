@@ -1,214 +1,294 @@
 ---
-// Home page. Writing system: AIDA spine + challenger reframe, in the IYKYK insider voice (BUILD-LOG.md, 2026-10-16).
-// Attention = hero (the wink). Interest = the secret, said plainly. Desire = the four places, the Code, the founder. Action = the inside track.
-import Base from '../layouts/Base.astro';
-
-const places = [
-  { name: 'Search', line: 'Page one for the cases you want, in the towns you serve. Not for your firm name. Anyone can rank for that.' },
-  { name: 'AI answers', line: 'People now ask ChatGPT, Gemini and Google’s AI who to call. Those answers are being written right now. We make sure they name you.' },
-  { name: 'Maps', line: 'Three firms show on the map. Those three get the calls. You will be one of them.' },
-  { name: 'The feed', line: 'Your face in their feed long before they need a lawyer, so on the worst day of their year, yours is the name they already trust.' },
-];
-
-const practices = ['Personal injury', 'Creditors’ rights & collections', 'Family law', 'Estate planning & probate', 'Criminal defense', 'Business & corporate'];
-
-const code = [
-  { head: 'We report cases, not clicks.', body: 'Traffic charts are how agencies hide. You get the calls, the cases and where each one came from. That’s the report.' },
-  { head: 'One price. Everything in it.', body: 'Search, AI, maps, social, video and the site itself. We will never call you with an upsell.' },
-  { head: 'We are not the cheapest.', body: 'We are the last agency you will hire. Our longest client stayed with us twenty-seven years and left only to retire.' },
-  { head: 'Nothing goes live without your yes.', body: 'Every article, post and page passes your approval first. Your name, your license, your call.' },
-  { head: 'We own our machinery.', body: 'Our servers, our automation, our AI. When a platform changes the rules, you never notice.' },
-  { head: 'Your competitors are not our clients.', body: 'We do not sell your market to the firm across the street.' },
-];
+// STAGE home page (new arc: Managed Brand Infrastructure, guided by Google Antigravity).
+// Beats 1-2 (hero, film) are Jeff's. Beats 3-14 follow the arc in the "Site Arc and Page Skeleton" doc.
+import Stage from '../layouts/Stage.astro';
+import LayerGrid from '../components/stage/LayerGrid.astro';
+import Faq from '../components/stage/Faq.astro';
+import Conversation from '../components/stage/Conversation.astro';
+import { PRACTICES, FAQ } from '../data/stage.mjs';
+import { ARTICLES } from '../data/stage-more.mjs';
+import { FACTOIDS } from '../data/factoids.mjs';
 ---
-<Base
-  title="JurisBranded | The inside track for law firms"
-  description="Every town has one firm everyone calls. Search, AI answers, maps and the feed all name it first. JurisBranded is how it got there. If you know, you know."
-  preload="/media/office_poster.webp"
->
-  <!-- ATTENTION -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-sky" id="sky">
-      <video id="office" autoplay muted loop playsinline preload="auto" poster="/media/office_poster.webp" aria-hidden="true">
-        <source src="/media/office_loop.webm" type="video/webm" />
-        <source src="/media/office_loop.mp4" type="video/mp4" />
-      </video>
-    </div>
-    <div class="hero-veil"></div>
-    <div class="goat" id="goat">
-      <img src="/media/tg_wink_first.webp" width="960" height="960" alt="Tanngrisnir, the JurisBranded goat, in a pinstripe suit in his corner office" />
-      <video id="tgv" muted playsinline preload="auto" aria-hidden="true"><source src="/media/tg_wink.webm" type="video/webm" /></video>
-    </div>
-    <div class="wrap hero-copy">
-      <h1 id="hero-h">
-        <span class="quiet">Every town has one</span>
-        <span class="loud">GOAT.<svg class="stroke draw" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#B8752E"/><stop offset=".55" stop-color="#E2A93F"/><stop offset="1" stop-color="#F5D488"/></linearGradient></defs><path pathLength="1" d="M6 34 L188 26 L168 46 L394 18"/></svg></span>
-      </h1>
-      <p class="lede">The firm everyone calls. The name that comes up first, every time, everywhere they look. There’s a secret to it. <strong>If you know, you know.</strong></p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="#inside">Get the inside track</a>
-        <a class="text-link" href="#secret">Or hear the secret first</a>
+<Stage title="Law Firm Marketing & SEO | Managed Brand Infrastructure | JurisBranded" description="Managed Brand Infrastructure, engineered specifically for law firms. Website, SEO, branding, video, publishing, reviews and intake, run every week as one Managed Brand Infrastructure System, for one price." home>
+    <section class="hero" aria-label="Introduction">
+      <canvas id="dawn" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="lockup" role="img" aria-label="JurisBranded">
+          <img src="/media/stage/jb-goat.webp" width="222" height="192" alt="">
+          <span class="wm" aria-hidden="true"><span class="j">Juris</span> <span class="b">Branded</span></span>
+        </div>
+        <h1 id="headline"><span class="hl hl1">LAW FIRM MARKETING</span> <span class="hl hl2">Compounded.</span></h1>
+        <p class="sub">For the firms that have already earned their seat at the table.</p>
+        <form class="cta askForm" action="/talk/#site" autocomplete="off">
+          <label class="asklabel askhero" for="ask"><span class="pw"><span class="pw1">In a perfect world,</span> <span class="pw2">what were you hoping we could do for your firm today?</span></span></label>
+          <div class="ask">
+            <textarea class="askInput" id="ask" rows="3" placeholder="Type it in your own words."></textarea>
+            <div class="tools"><button type="submit" class="send send-pill" title="Send (Enter)">Let’s make that world</button></div>
+          </div>
+          <p class="hint">A real person reads every one.</p>
+        </form>
+        <a class="alt" href="/talk/#site">Watch your site go from 50 to 100 →</a>
       </div>
-    </div>
-  </section>
+    </section>
+<!-- SIGNATURE VIDEO: 15s silent loop + click-to-play film -->
+    <section class="stage" id="film-band" aria-label="JurisBranded film">
+      <div class="stage-row">
+      <div class="tg-stage tg-home" id="tgHome">
+        <img id="tgStill" src="/media/stage/tg_wink_first.webp" width="960" height="960" alt="Tanngrisnir, the JurisBranded goat, in a pinstripe suit">
+        <video id="tgWink" muted playsinline preload="none" aria-hidden="true"><source data-src="/media/stage/tg_wink.webm" type="video/webm"></video>
+        <div class="stage-bar">
+          <button class="pill" id="filmOpen" data-film><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch the film · 1:50</button>
+          <span class="stage-note">Sound on. <a href="/privacy-center/ai/" style="text-decoration:underline">Made with AI.</a></span>
+        </div>
+      </div>
+      <div class="stage-frame">
+        <video id="stageLoop" src="/media/stage/jb-loop.mp4" poster="/media/stage/jb-poster.jpg" muted loop playsinline preload="auto" aria-label="Short silent preview of the JurisBranded film"></video>
+      </div>
+      </div>
+    </section>
 
-  <!-- INTEREST: the secret, said plainly -->
-  <section class="band band-light reframe" id="secret" aria-labelledby="reframe-h">
-    <div class="wrap narrow">
-      <p class="kicker">Here’s the secret</p>
-      <h2 id="reframe-h" class="statement">The best lawyer in town doesn’t get the call. <em>The one they find first does.</em></h2>
-      <p class="body-lg">Your competitors are not better lawyers. They are easier to find. That’s it. That’s the whole secret. Everything else an agency tells you is a slide deck with your logo on it.</p>
-      <p class="body-lg">The firms at the top already know this. They stopped arguing with it and started owning every place a client looks.</p>
-    </div>
-  </section>
+    <!-- 3. RECOGNITION -->
+    <section class="sec" aria-labelledby="s3">
+      <div class="narrow center rv">
+        <h2 id="s3">Is your law firm marketing strategy as mature as the firm you've built?</h2>
+        <p class="lead">A reputation earned over years. Relationships that took a career to build. Attorneys whose names carry weight with the people who matter.</p>
+        <p class="lead">The question is no longer how to put your firm on the map. It is how to make the most of the position you have earned, and carry it forward as the firm evolves. That is where our work begins.</p>
+      </div>
+    </section>
 
-  <!-- DESIRE: the four places -->
-  <section class="band band-dark places" id="find" aria-labelledby="find-h">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2 id="find-h">Four places. <em>One name.</em></h2>
-        <p>A person with a legal problem checks four places before they pick up the phone. The GOAT shows up in all four. We put you there and keep you there.</p>
-      </header>
-      <ul class="place-list">
-        {places.map((p) => (
-          <li><h3>{p.name}</h3><p>{p.line}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    <!-- 4. EARLY PROOF -->
+    <section class="sec band" id="proof" aria-labelledby="s4">
+      <div class="wrap grid g2 rv ralph">
+        <figure class="ralph-photo has-img"><img src="/media/stage/ralph-watercolor.webp" width="667" height="828" loading="lazy" alt="Watercolor portrait of Ralph, smiling, in a dark suit and red tie"></figure>
+        <div>
+          <p class="eyebrow">Thirty years, one client</p>
+          <h2 id="s4">Meet Ralph.</h2>
+          <p class="lead">Ralph runs a creditors' rights firm in Florida, and he has been our client for thirty years. In that time our quintuplets grew up, and his firm blossomed into the name that comes up in city after city across the state.</p>
+          <p class="lead">That is relationship-based growth. No campaigns, no reinventions, no starting over each spring. The same best practices, done every week, by people who know the firm the way you know family. A competitor can buy a campaign. Nobody can buy thirty years.</p>
+          <p class="cite">Ralph, creditors' rights attorney, Florida. Client for thirty years. To preserve client confidentiality, firm name withheld.</p>
+        </div>
+      </div>
+    </section>
+    <section class="sec facts" id="facts" aria-labelledby="sF">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">Worth knowing</p>
+          <h2 id="sF">What agencies get wrong about law firm marketing.</h2>
+          <p class="lead">Tap a card to turn it. Every answer is sourced, and you will see different ones on each visit.</p>
+        </div>
+        <div class="ft-grid rv" id="ftGrid">
+          {FACTOIDS.slice(0,3).map((f) => (
+            <div class="ft">
+              <div class="ft-in">
+                <button class="ft-face ft-front" type="button" aria-expanded="false"><span class="ft-k">Question</span><span class="ft-q">{f.q}</span><span class="ft-hint">Tap to see the answer</span></button>
+                <div class="ft-face ft-back" inert>
+                  <p class="ft-bq">{f.q}</p>
+                  <p class="ft-a">{f.a}</p>
+                  <p class="ft-b">{f.body}</p>
+                  <p class="ft-src">Source: <a href={f.url} target="_blank" rel="noopener">{f.src}</a><span class="ft-src2" hidden={!f.src2}>; <a href={f.url2 || '#'} target="_blank" rel="noopener">{f.src2}</a></span></p>
+                  <button class="ft-back-btn" type="button">Turn back</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="center rv"><button class="textlink ft-more" type="button" id="ftMore">Show me more →</button></div>
+      </div>
+      <script is:inline type="application/json" id="ftPool" set:html={JSON.stringify(FACTOIDS)}></script>
+    </section>
 
-  <!-- ACTION, early: the inside track -->
-  <section class="band band-gold gaps" id="inside" aria-labelledby="inside-h">
-    <div class="wrap gaps-grid">
-      <div class="gaps-copy">
-        <h2 id="inside-h">We’ve got this. <em>You don’t have to.</em></h2>
-        <p>You didn’t go to law school to learn algorithms, ad auctions and whatever Google changed this week. Good. That’s our job, and it’s the only job we do.</p>
-        <ul class="ticks">
-          <li>One conversation with the founder, not a sales team</li>
-          <li>Straight answers about your market, including the ones you won’t like</li>
-          <li>If we’re not the right fit, we’ll say so</li>
+    <!-- 5. THE REFRAME -->
+    <section class="sec" aria-labelledby="s5">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">Not an agency. A new category.</p>
+          <h2 id="s5">Infrastructure compounds. Campaigns expire.</h2>
+          <p class="lead">A typical marketing campaign has a beginning and an end. You launch an ad series, a social push or a podcast, measure it, stop, and start the next one from scratch. When it ends, it's like turning off a faucet: no more ads, no more traffic.</p>
+          <p class="lead">Brand infrastructure never shuts off. It runs a continuous series of campaigns, often several a week, and each one builds on the last and sets up the next. Three years from now, today's work is still bringing in new clients, and every week since has made it stronger.</p>
+          <p class="lead">That's the difference between spending on marketing and investing in it. The return compounds year after year, like generational wealth for your firm's name.</p>
+          <div class="naming rv">
+            <svg class="naming-bg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="nb-camp" pathLength="1" d="M0 290 C 50 290, 70 150, 95 150 S 130 290, 175 290 S 250 290, 275 290 C 300 290, 315 160, 340 160 S 375 290, 420 290 S 495 290, 520 290 C 545 290, 560 140, 585 140 S 620 290, 665 290 S 740 290, 765 290 C 790 290, 805 155, 830 155 S 865 290, 910 290 S 970 290, 1000 290"/>
+              <path class="nb-infra" pathLength="1" d="M0 292 C 90 262, 190 205, 290 165 S 640 70, 1000 18"/>
+            </svg>
+            <p class="naming-k">Nobody had a name for it. So we named it.</p>
+            <p class="naming-n">The Managed Brand Infrastructure System.</p>
+            <p class="naming-d">Engineered specifically for law firms.</p>
+            <figure class="naming-q"><blockquote>&ldquo;To name something&hellip; is to make it.&rdquo;</blockquote><figcaption>John and Adele Algeo, <cite>Onomastics as an Interdisciplinary Study</cite>, 2000</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE INFRASTRUCTURE -->
+    <section class="sec dawnfield" id="infrastructure" aria-labelledby="s6">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">The Infrastructure</p>
+          <h2 id="s6">Seven layers. One firm runs all of them.</h2>
+          <p class="lead">Law firm branding, website design, SEO, publishing, reviews, intake and reporting: everything a firm's reputation needs to be found, believed and chosen, built and run under one roof, for one price. Nothing à la carte.</p>
+        </div>
+        <LayerGrid />
+        <div class="center rv"><a class="textlink" href="/infrastructure/">See everything included →</a></div>
+      </div>
+    </section>
+
+    <!-- 6b. ONE IDEA, MANY USES -->
+    <section class="sec" aria-labelledby="s6b">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">The compounding effect</p>
+          <h2 id="s6b">One idea. Many lasting uses.</h2>
+          <p class="lead">Say one of your partners has a sharp view on an issue your clients care about. That one idea can go to work in many places.</p>
+        </div>
+        <figure class="seedfilm rv">
+          <video src="/media/stage/jb-seed.mp4?v=3" poster="/media/stage/jb-seed.webp?v=3" controls playsinline preload="none" width="1280" height="720" aria-label="From a seed: a one-minute film showing one legal insight growing into a core asset, authority everywhere and a compounding network, narrated by Gefion and Jens"></video>
+          <figcaption>From a seed. Under a minute, sound on.</figcaption>
+        </figure>
+        <div class="grid g3 ideas rv" style="margin-top:56px">
+          <div class="card"><span class="n">Authority</span><h3>A talk to industry peers</h3><p>Presented at the meetings your clients and referrers attend.</p></div>
+          <div class="card"><span class="n">Brand</span><h3>A short film</h3><p>The partner, in their own words, on the firm's site and channels.</p></div>
+          <div class="card"><span class="n">Authority</span><h3>A chapter in the firm's book</h3><p>Part of a body of work that carries the firm's name.</p></div>
+          <div class="card"><span class="n">Visibility</span><h3>An article search can find</h3><p>The kind of answer Google and AI assistants point people to.</p></div>
+          <div class="card"><span class="n">Reputation</span><h3>A note to your referrers</h3><p>A reason for the people who send you work to think of you this month.</p></div>
+          <div class="card"><span class="n">Follow-Through</span><h3>A reason to call</h3><p>A prospective client who read it arrives already halfway to yes.</p></div>
+        </div>
+        <div class="narrow center rv" style="margin-top:48px">
+          <p class="lead">The point is not to make more things. It is to give the value already inside your firm more ways to work. Every layer makes the next piece of work easier, and over time the firm has more to work with than it did when it began.</p>
+          <span class="wf">Illustrative example</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6c. IT'S FUN -->
+    <section class="sec funband" aria-labelledby="s6c">
+      <div class="wrap">
+        <div class="narrow rv">
+          <p class="eyebrow">Fair warning</p>
+          <h2 id="s6c">Being our client is fun. Nobody told you marketing could be fun.</h2>
+          <p class="lead">Something new goes out under your name every day, in your voice and spot on in character. And the work from last year keeps working. And here is the strange part: the client who calls you this week may have found a post you published two years ago.</p>
+        </div>
+        <ul class="week rv">
+          <li><b>Monday</b><p>A new article goes live. Search starts reading it before lunch.</p></li>
+          <li><b>Tuesday</b><p>A short video of your partner, in character, hits every channel.</p></li>
+          <li><b>Wednesday</b><p>A colleague mentions the post you published last spring.</p></li>
+          <li><b>Thursday</b><p>A referrer shares it with a friend who needs exactly you.</p></li>
+          <li><b>Friday</b><p>The podcast drops, and the weekly report shows it all adding up.</p></li>
         </ul>
+        <p class="wink rv">You become the center of attention without begging for the next intake. Side effects may include being recognized at the bar luncheon.</p>
       </div>
-      <form class="gap-form" method="post" action="/api/contact" data-form>
-        <input type="hidden" name="form" value="inside-track" />
-        <input type="hidden" name="_req" value="name,firm,email" />
-        <input type="hidden" name="ts" value="" />
-        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <label>Your name<input id="i-name" name="name" type="text" autocomplete="name" required /></label>
-        <label>Firm<input id="i-firm" name="firm" type="text" autocomplete="organization" required /></label>
-        <label>Email<input id="i-email" name="email" type="email" autocomplete="email" required /></label>
-        <label>Phone<input id="i-phone" name="phone" type="tel" autocomplete="tel" /></label>
-        <label class="wide">Where do you want to be the GOAT?<input id="i-where" name="market" type="text" placeholder="Practice area and city, e.g. personal injury in Tampa" /></label>
-        <button class="btn btn-ink wide" type="submit">Get the inside track</button>
-        <p class="form-note wide" role="status" data-form-status></p>
-      </form>
-    </div>
-  </section>
+    </section>
 
-  <!-- DESIRE: who we serve -->
-  <section class="band band-light serve" id="serve" aria-labelledby="serve-h">
-    <div class="wrap">
-      <h2 id="serve-h" class="statement small">Built for firms that intend <em>to win.</em></h2>
-      <ul class="practice-flow">
-        {practices.map((p) => <li>{p}</li>)}
-      </ul>
-      <p class="body-lg">If people search for the help you give, there’s a GOAT in your market. The only question is whether it’s you.</p>
-    </div>
-  </section>
-
-  <!-- DESIRE: the Code -->
-  <section class="band band-dark code" id="code" aria-labelledby="code-h">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2 id="code-h">The <em>Code.</em></h2>
-        <p>No agency nonsense. How we work, in writing, so you can hold us to it.</p>
-      </header>
-      <div class="code-grid">
-        {code.map((c) => (
-          <div class="code-item"><h3>{c.head}</h3><p>{c.body}</p></div>
-        ))}
+    <!-- 7. WHAT FIRMS ASKED FOR -->
+    <section class="sec band" aria-labelledby="s7">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">In their own words</p>
+          <h2 id="s7">What firms like yours asked the ABA for.</h2>
+          <p class="lead">Attorneys at firms your size told their own association how their marketing is really going. Here is what they said, and how we answer it.</p>
+        </div>
+        <div class="grid g2 wants rv" style="margin-top:56px">
+          <div class="card"><h3>To know it's working.</h3><p>A plain report every week: what was done, where it went, and how things moved. Written to be read aloud in a partners' meeting.</p><p class="src">Lawyers rate how well their firm's marketing works at 3 out of 5, and only about one in five get regular performance reports. ABA, 2023 Websites &amp; Marketing TechReport (2023 Legal Technology Survey).</p></div>
+          <div class="card"><h3>To keep their lawyers lawyering.</h3><p>We research, write, produce and publish. Your attorneys see it all a month ahead, step in when they choose, and never start from a blank page.</p><p class="src">58% of lawyers say attorneys still do the marketing at their firm. ABA, 2023 Websites &amp; Marketing TechReport (2023 Legal Technology Survey).</p></div>
+          <div class="card"><h3>To build a name, not a list.</h3><p>Your website, your visibility and your body of work: assets that gain value the longer they are kept up.</p><p class="src">Firms hire outside help for their website (42%), SEO (28%) and social (27%); only 9% hire it out for leads. ABA, 2023 Websites &amp; Marketing TechReport (2023 Legal Technology Survey).</p></div>
+          <div class="card"><h3>A site worthy of the firm.</h3><p>Fast on every phone, secure and kept current, so the first impression matches the reputation you have earned.</p><p class="src">69% of lawyers at 10 to 49 attorney firms say their site is mobile friendly; 48% don't know whether their site is secured. ABA, 2023 Websites &amp; Marketing TechReport (2023 Legal Technology Survey).</p></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- DESIRE: the founder -->
-  <section class="band band-light founder" id="founder" aria-labelledby="founder-h">
-    <div class="wrap founder-grid">
-      <h2 id="founder-h" class="statement">Fifty years in. <em>Still early.</em></h2>
-      <div class="founder-copy">
-        <p class="body-lg">Jeff Folkersen was there when the web began. He wrote documentation for HotDog, one of the first visual web editors. He spent seventeen years running the retail systems behind HSN, and sat across the table from Google over the hsn.com product feed.</p>
-        <p class="body-lg">Now he builds the machine that puts law firms in front of the people who need them: search, AI, maps, social and video, run on his own servers, answerable to one person. You.</p>
-        <p class="sign">Jeff Folkersen, founder</p>
+    <!-- 8. WHO WE SERVE -->
+    <section class="sec" id="serve" aria-labelledby="s8">
+      <div class="narrow center rv">
+        <p class="eyebrow">Who we serve</p>
+        <h2 id="s8">Focused firms with a clear practice.</h2>
+        <p class="lead">Usually ten to fifty attorneys. Established, respected, and mostly built on referrals. These are practices we know well, and we are eager to champion yours, whatever it is.</p>
+        <div class="chips">
+          {PRACTICES.map((p, i) => <a class={`chip${i === 0 ? ' lead-chip' : ''}`} href={`/who-we-serve/${p.slug}/`}>{p.title}</a>)}<a class="chip specialty-chip" href="/talk/">Your specialty →</a>
+        </div>
+        <a class="textlink" href="/who-we-serve/marketing-team/">Already have a marketing team? Here's how we work with them →</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ACTION -->
-  <section class="close" aria-labelledby="close-h">
-    <div class="wrap narrow close-inner">
-      <h2 id="close-h">Every town has one GOAT. <em>Might as well be you.</em></h2>
-      <p>Now you know.</p>
-      <a class="btn btn-gold" href="#inside">Get the inside track</a>
-    </div>
-  </section>
-</Base>
+    <!-- 9. HOW IT RUNS -->
+    <section class="sec band" aria-labelledby="s9">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">Moving to us</p>
+          <h2 id="s9">You don't have to start over.</h2>
+          <p class="lead">Your firm has already invested in its brand, its site and its relationships. We start by understanding what you have. Some of it deserves to stay exactly as it is. Our first job is to know the difference.</p>
+          <p class="lead">From there, you are fully running in four weeks.</p>
+        </div>
+        <div class="timeline rv">
+          <div class="tl"><h3>Week 1</h3><p>Your accounts set up. We handle the logins and create anything that's missing.</p></div>
+          <div class="tl"><h3>Week 2</h3><p>Work begins on your new site, or on moving your current one.</p></div>
+          <div class="tl"><h3>Week 3</h3><p>Publishing and promotion of your firm's work begins.</p></div>
+          <div class="tl"><h3>Week 4</h3><p>Your site is ready for your review. Once you approve it, everything is live.</p></div>
+          <div class="tl"><h3>Every week after</h3><p>Every layer runs, and the weekly report shows you what moved.</p></div>
+        </div>
+      </div>
+    </section>
 
-<script>
-  // Office video: play unless reduced motion.
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const office = document.getElementById('office') as HTMLVideoElement | null;
-  if (office) { if (reduce) office.pause(); else office.play().catch(() => {}); }
+    <!-- 10. ONE CLIENT STORY -->
+    <section class="sec" aria-labelledby="s10">
+      <div class="wrap grid g2 rv" style="align-items:center;gap:56px">
+        <div>
+          <p class="eyebrow">One client's story</p>
+          <h2 id="s10">Thirty years in, still compounding.</h2>
+          <p class="lead">A Florida creditors' rights firm that works in every city in the state. Where they were when we started, what we built, and what changed.</p>
+          <a class="textlink" href="/results/">Read the full story →</a>
+        </div>
+        <div class="grid" style="gap:14px">
+          <div class="card"><h3>Where they were</h3><p>A respected statewide practice, built on referrals, with a web presence that had not kept pace with the firm's reputation.</p></div>
+          <div class="card"><h3>What we built</h3><p>A site, a body of published work and a local presence for every city where the firm appears in court, kept current every week for years.</p></div>
+          <div class="card"><h3>What changed</h3><p>The firm became the name that comes up wherever its clients look, and it stays there because the fundamentals never stopped.</p></div>
+        </div>
+      </div>
+    </section>
 
-  // Tanngrisnir: turn + wink once, then hold the stare. Safari cannot show transparent WebM, so it keeps the still.
-  const gw = document.getElementById('goat') as HTMLElement;
-  const tg = document.getElementById('tgv') as HTMLVideoElement | null;
-  const ua = navigator.userAgent;
-  const isSafari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|Firefox|FxiOS)\//.test(ua);
-  if (tg && !reduce && !isSafari) {
-    let started = false;
-    const go = () => {
-      if (started) return; started = true;
-      setTimeout(() => { tg.play().then(() => gw.classList.add('live')).catch(() => {}); }, 400);
-    };
-    // Play once, when the visitor gets to him. On phones he sits under the headline,
-    // so wait for the visitor's first scroll there; on desktop he is the hero, so play on view.
-    const ready = () => { if (tg.readyState >= 3) go(); else tg.addEventListener('canplaythrough', go, { once: true }); };
-    const phone = window.matchMedia('(max-width: 900px)').matches;
-    let scrolled = !phone, seen = false;
-    const tryGo = () => { if (scrolled && seen) { io.disconnect(); removeEventListener('scroll', onScroll); ready(); } };
-    const onScroll = () => { if (scrollY > 40) { scrolled = true; tryGo(); } };
-    const io = new IntersectionObserver((es) => { seen = es.some((e) => e.intersectionRatio >= 0.6); tryGo(); }, { threshold: [0, 0.6, 1] });
-    io.observe(gw);
-    if (phone) addEventListener('scroll', onScroll, { passive: true });
-  }
+    <!-- 11. THE FOUNDER -->
+    <section class="sec band" aria-labelledby="s11">
+      <div class="wrap founder rv">
+        <figure class="portrait has-img"><img src="/media/stage/jeff-watercolor.webp" width="667" height="828" loading="lazy" alt="Watercolor portrait of Jeff Folkersen, smiling, with glasses and a white beard, in a dark blazer"></figure>
+        <div>
+          <p class="eyebrow">The founder</p>
+          <h2 id="s11">Fifty years in. Still early.</h2>
+          <p class="lead">Jeff Folkersen was there when the web began. He wrote documentation for HotDog, one of the first visual web editors. He spent seventeen years running the retail systems behind HSN, and sat across the table from Google over the hsn.com product feed.</p>
+          <p class="lead">Now he builds and runs the infrastructure that puts law firms in front of the people who need them, on his own servers, answerable to one person. You.</p>
+          <a class="textlink" href="/about/founder/">Jeff's story →</a>
+        </div>
+      </div>
+    </section>
 
-  // Subtle parallax between the goat and the room.
-  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-    const sky = document.getElementById('sky') as HTMLElement;
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-    window.addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
-    const frame = () => {
-      cx += (tx - cx) * .05; cy += (ty - cy) * .05;
-      gw.style.translate = `${(cx * 14).toFixed(2)}px ${(cy * 6).toFixed(2)}px`;
-      sky.style.transform = `translate3d(${(cx * -10).toFixed(2)}px, ${(cy * -5).toFixed(2)}px, 0) scale(1.02)`;
-      requestAnimationFrame(frame);
-    };
-    frame();
-  }
+    <!-- 12. QUESTIONS -->
+    <Faq items={FAQ} heading="What people ask first." />
 
-  // Gap-check form: posts to the shared handler; works without JavaScript too (303 to a thanks page later).
-  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => {
-    const ts = f.querySelector<HTMLInputElement>('input[name="ts"]'); if (ts) ts.value = String(Date.now());
-    const status = f.querySelector('[data-form-status]') as HTMLElement;
-    f.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      status.textContent = 'Sending…';
-      try {
-        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) { f.reset(); status.textContent = 'Got it. Jeff will be in touch personally.'; }
-        else status.textContent = j.error || 'That did not go through. Please try again in a minute.';
-      } catch { status.textContent = 'That did not go through. Please try again in a minute.'; }
-    });
-  });
-</script>
+    <!-- 13. LATEST INSIGHTS -->
+    <section class="sec band" aria-labelledby="s13">
+      <div class="wrap">
+        <div class="narrow center rv">
+          <p class="eyebrow">Insights</p>
+          <h2 id="s13">The engine, running.</h2>
+          <p class="lead">What we publish for ourselves, the same way we publish for our clients.</p>
+        </div>
+        <div class="grid g3 rv" style="margin-top:56px">
+          {ARTICLES.map(p => <article class="card post"><p class="meta">{p.topic}</p><h3><a class="stretch" href={`/insights/${p.slug}/`}>{p.title}</a></h3><p>{p.dek}</p></article>)}
+        </div>
+        <div class="center rv"><a class="textlink" href="/insights/">All insights →</a></div>
+      </div>
+    </section>
+
+    <!-- 14. THE CONVERSATION -->
+    <Conversation band={false} />
+
+  <script is:inline src="/js/stage-home.js" slot="scripts"></script>
+  <script is:inline src="/js/facts.js" slot="scripts"></script>
+  <script is:inline slot="scripts">
+  (() => { const v = document.getElementById('tgWink'); if (!v) return;
+    const ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|Firefox|FxiOS)\//.test(ua);
+    if (safari || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
+      v.querySelectorAll('source[data-src]').forEach(x => x.src = x.dataset.src); v.load();
+      v.addEventListener('canplaythrough', () => setTimeout(() => { v.play().then(() => v.parentNode.classList.add('live')).catch(() => {}); }, 900), { once: true }); }, { threshold: .6 });
+    io.observe(v); })();
+  </script>
+</Stage>

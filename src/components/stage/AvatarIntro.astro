@@ -9,8 +9,8 @@ const intro = AVATAR_INTROS[id];
 const sp = intro ? SPEAKERS[intro.who] : null;
 const file = intro?.video ? (intro.file || id) : sp?.sample;
 const isSample = !intro?.video && !!sp?.sample;
-const src = file ? `/media/avatars/${file}.mp4?v=lead3` : null; // ?v= busts the 1-year /media cache; bump when clips are re-rendered
-const poster = file ? `/media/avatars/${file}.webp` : null;
+const src = file ? `/media/avatars/${file}.mp4?v=v2` : null; // ?v= busts the 1-year /media cache; bump when clips are re-rendered
+const poster = file ? `/media/avatars/${file}.webp?v=v2` : null;
 ---
 {intro ? (
 <div class="wrap av-row">

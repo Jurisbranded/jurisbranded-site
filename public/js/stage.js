@@ -57,7 +57,7 @@ document.querySelectorAll('.askForm textarea').forEach(t => t.addEventListener('
     f.addEventListener('submit', async e => {
       e.preventDefault(); status.textContent = 'Sending…'; btn.disabled = true;
       const r = await window.jbSend(f); btn.disabled = false;
-      if (r.ok) { f.reset(); status.textContent = f.elements.form.value === 'newsletter' ? 'You are on the list.' : 'Got it. Jeff will be in touch personally.'; }
+      if (r.ok) { f.reset(); f.dispatchEvent(new CustomEvent('jb:sent', { bubbles: true })); status.textContent = f.elements.form.value === 'newsletter' ? 'You are on the list.' : 'Got it. Jeff will be in touch personally.'; }
       else status.textContent = r.error;
     });
   });

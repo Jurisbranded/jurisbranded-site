@@ -1,0 +1,14 @@
+---
+// Booking, on this site. Calendar and bookings come from Odoo through /api/booking (functions/api/booking.js).
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import '../../styles/tools.css';
+---
+<Stage title="Book a Call | JurisBranded" description="Choose a day and time to talk with JurisBranded about your law firm: a 15-minute intro call or a one-hour discovery call. Live calendar, Eastern Time.">
+  <PageHero crumbs={[{ label: 'Tools', href: '/tools/' }]} eyebrow="Book a call" title="Choose a time that suits you." lead="Fifteen minutes to see if there's a fit, or an hour to look at your firm properly. You'll talk with Jeff." />
+  <section class="sec" aria-label="Booking">
+    <div class="narrow"><div class="tool-card" id="bk" aria-live="polite"><h2>Loading the calendar…</h2></div>
+    <noscript><p class="lead">Booking needs JavaScript. You can also <a class="textlink" href="/talk/">send a note</a>.</p></noscript></div>
+  </section>
+  <script is:inline src="/js/booking.js" defer></script>
+</Stage>

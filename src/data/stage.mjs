@@ -9,11 +9,16 @@ export const NAV = [
   { label: 'Services', href: '/services/', children: 'services' },
   { label: 'Who we serve', href: '/who-we-serve/', children: 'practices' },
   { label: 'Results', href: '/results/' },
-  { label: 'Resources', href: '/tools/ethos-assessment/', children: [
+  { label: 'Tools', href: '/tools/', children: [
     { label: 'Ethos assessment', href: '/tools/ethos-assessment/' },
-    { label: 'The seven firm voices', href: '/chrysalis/profiles/' },
+    { label: 'Five-week content plan', href: '/tools/content-plan/' },
+    { label: 'Book a call', href: '/tools/book-a-call/' },
+    { label: 'All tools', href: '/tools/' },
+  ] },
+  { label: 'Resources', href: '/blog/', children: [
     { label: 'The blog', href: '/blog/' },
     { label: 'Insights', href: '/insights/' },
+    { label: 'The seven firm voices', href: '/chrysalis/profiles/' },
   ] },
   { label: 'About', href: '/about/', children: [
     { label: 'Our story', href: '/about/' },

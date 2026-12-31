@@ -26,7 +26,7 @@ export const PAGE_REDIRECTS = {
 export const LEGACY = {
   origin: 'https://legacy.jurisbranded.com',
   paths: ['/wp-content/audits/*', '/new-client/*', '/catch-up-CGH/*', '/demo/*', '/assets/*', '/video/*', '/generated/*',
-    '/js/chrysalis-*', '/juris-brain.php', '/momentum.html', '/favicon.ico', '/favicon-192.png', '/favicon-512.png', '/apple-touch-icon.png'],
+    '/js/chrysalis-*', '/juris-brain.php', '/juris-schedule.php', '/juris-brief.php', '/CGH/lets-go/*', '/momentum.html', '/favicon.ico', '/favicon-192.png', '/favicon-512.png', '/apple-touch-icon.png'],
 };
 export const SPLAT_REDIRECTS = [];
 // Blog categories, in posting order: Mon / Wed / Fri, two-week cycle. The numbers and slugs match practice_areas (firm JB)

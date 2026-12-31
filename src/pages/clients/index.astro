@@ -1,0 +1,17 @@
+---
+// Client tools. Not in any menu or the sitemap; clients get the link from JurisBranded.
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import '../../styles/tools.css';
+const tools = [
+  { h: 'Client intake', href: 'https://n8n.hofthink.com/webhook/client-intake', p: 'Your firm, offices, contacts, practice areas and profiles, in one place. Sign in with the code JurisBranded sent you.', go: 'Open intake' },
+  { h: 'Brand voice deep dive', href: '/new-client/', p: 'Each partner answers alone, on first instinct. It takes about three minutes, and it shapes how everything is written.', go: 'Start' },
+  { h: 'Avatar Studio', href: 'https://assets.jurisbranded.com/studio/index.html', p: 'Record or upload the short videos your on-screen presenter is made from.', go: 'Open the studio' },
+  { h: 'Client portal', href: 'https://portal.jurisbranded.com/', p: 'Your account with JurisBranded.', go: 'Sign in' },
+  { h: 'Book time with Jeff', href: 'https://book.jurisbranded.com/', p: 'Every meeting type, including consultations and working sessions.', go: 'Choose a time' },
+];
+---
+<Stage title="Client Tools | JurisBranded" description="Tools for JurisBranded clients: intake, brand voice, Avatar Studio, client portal and booking." noindex>
+  <PageHero eyebrow="For clients" title="Everything you need, in one place." lead="Bookmark this page. If a tool asks for a code you don't have, reply to your last JurisBranded email and you'll get one." />
+  <section class="sec" aria-label="Client tools"><div class="wrap"><div class="tool-grid" style="margin-top:0">{tools.map(t => <a class="tool-tile" href={t.href}><h2>{t.h}</h2><p>{t.p}</p><span class="go">{t.go}</span></a>)}</div></div></section>
+</Stage>

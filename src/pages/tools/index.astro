@@ -1,0 +1,17 @@
+---
+// The tools menu page. Public tools only; client tools are on /clients/.
+import Stage from '../../layouts/Stage.astro';
+import PageHero from '../../components/stage/PageHero.astro';
+import '../../styles/tools.css';
+const tools = [
+  { h: 'Ethos assessment', href: '/tools/ethos-assessment/', p: 'Seven questions, about three minutes. Find the voice your firm already has, and get a one-page profile to share with your partners.', go: 'Find our voice' },
+  { h: 'Five-week content plan', href: '/tools/content-plan/', p: 'Name three problems your clients bring you. See five weeks of articles, videos and posts built around them, in your firm\'s voice.', go: 'Build our plan' },
+  { h: 'Book a call', href: '/tools/book-a-call/', p: 'Choose a day and a time that suits you. Fifteen minutes to see if there\'s a fit, or an hour to look at your firm properly.', go: 'Choose a time' },
+];
+---
+<Stage title="Law Firm Marketing Tools | JurisBranded" description="Free tools for law firms: find your firm's voice, build a five-week content plan from the problems your clients bring you, and book a call.">
+  <PageHero eyebrow="Tools" title="Try it before you talk to anyone." lead="Find your firm's voice, see what it could publish, and pick a time to talk when you're ready. Whatever you make here is yours to keep." />
+  <section class="sec" aria-label="The tools">
+    <div class="wrap"><div class="tool-grid" style="margin-top:0">{tools.map(t => <a class="tool-tile" href={t.href}><h2>{t.h}</h2><p>{t.p}</p><span class="go">{t.go}</span></a>)}</div></div>
+  </section>
+</Stage>

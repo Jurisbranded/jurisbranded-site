@@ -544,6 +544,8 @@
 .dr-fine{margin-top:18px;font-size:13px;color:var(--muted)}
 .dr-fine a{text-decoration:underline}
 body.drawer-open{overflow:hidden}
+.sent{position:fixed;left:50%;bottom:32px;z-index:40;width:max-content;max-width:calc(100% - 32px);padding:18px 26px;border-radius:16px;background:var(--navy);color:#fff;font-weight:500;box-shadow:0 20px 50px -20px rgba(10,22,40,.6);opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity .3s,transform .3s,visibility .3s}
+.sent.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}}
 
 /* ===== Privacy Center ===== */

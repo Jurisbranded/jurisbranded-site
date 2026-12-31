@@ -117,6 +117,7 @@ const orgLd = JSON.stringify({
 
 <button type="button" class="edge-tab" data-drawer aria-controls="drawer" aria-expanded="false">Contact</button>
 <div class="drawer-veil" data-drawer-close hidden></div>
+<div class="sent" id="sent" role="status"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h" hidden>
   <button type="button" class="drawer-x" data-drawer-close aria-label="Close contact panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p class="eyebrow">Reach us your way</p>
@@ -156,6 +157,15 @@ const orgLd = JSON.stringify({
   document.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', () => { opener = b; set(true); }));
   document.querySelectorAll('[data-drawer-close]').forEach(b => b.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) set(false); });
+  /* Sent: close the drawer and confirm on the page. A failed send leaves it open with the words kept. */
+  const note = document.getElementById('dr-note'), noteText = note.textContent, sent = document.getElementById('sent'); let timer;
+  d.addEventListener('jb:sent', () => {
+    set(false); note.textContent = noteText; d.querySelector('[data-from]').value = 'contact panel';
+    document.querySelectorAll('.askForm').forEach(f => f.reset());
+    sent.textContent = 'Got it. Jeff will be in touch personally.'; sent.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => { sent.classList.remove('on'); }, 6000);
+    setTimeout(() => { d.querySelector('[data-form-status]').textContent = ''; });
+  });
   /* Ask boxes: carry the visitor's words into the note form, which really delivers. */
   document.querySelectorAll('.askForm').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
